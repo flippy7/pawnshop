@@ -17,7 +17,7 @@ def address(cls, token):
 original = (ROOT / "docs/class.mmd").read_text(encoding="utf-8")
 diagram = original.replace("  +prepare() void", "  ~getId() String\n  ~getPrincipal() BigDecimal\n  ~getRepaymentAmount() BigDecimal\n  ~getDueDate() LocalDate\n  +prepare() void", 1)
 diagram += "\nclass Main {\n"
-for line in sources["Main"]:
+for line_index, line in enumerate(sources["Main"]):
     if re.match(r"    private (\S+) (\w+)(?: =|;)", line):
         match = re.match(r"    private (\S+) (\w+)", line)
         if match:
@@ -25,7 +25,12 @@ for line in sources["Main"]:
     match = re.match(r"    (public|private) (static )?([\w<>]+) (\w+)\((.*)", line)
     if match:
         # Багаторядкову сигнатуру createAgreement деталізовано в примітці.
-        args = match[5].split(")")[0].rstrip(" {")
+        signature = line
+        continuation = line_index + 1
+        while ")" not in signature:
+            signature += " " + sources["Main"][continuation].strip()
+            continuation += 1
+        args = signature.split("(", 1)[1].split(")", 1)[0]
         if match[4] == "createAgreement":
             args = "CollateralItem item, BigDecimal principal, BigDecimal repayment, LocalDate due, IStolenItemCheck service"
         args = args.replace("Class<? extends RuntimeException>", "Class~? extends RuntimeException~")
@@ -76,7 +81,7 @@ for number, line in enumerate(original.splitlines(), 1):
         members += 1
 
 ranges = {"PawnshopParticipant":"A3:B5", "Borrower":"A3:B6", "Appraiser":"A3:B5", "Cashier":"A3:B7", "CollateralItem":"A3:B6", "LoanAgreement":"A3:B8", "StolenItemCheckService":"A3:B5", "ICollateralAppraisal":"A3:B5", "IStolenItemCheck":"A3:B5"}
-mainrefs = {"main":"sequence: складальник; FR-011/015", "money":"class: BigDecimal; FR-004", "date":"class: LocalDate; FR-008", "createItem":"class: примітка композиції; FR-018", "createAgreement":"sequence: створення договору; FR-004/018", "fresh":"sequence: передумови й альтернативи; FR-011", "demonstrate":"usecase: сім операцій; sequence: alt/loop; FR-011", "check":"state: умови переходів; SC-002", "expect":"sequence: очікувані відмови; FR-009", "field":"state: контроль стану; research §7", "snapshot":"state: незмінність даних; SC-002", "capture":"class: фінансові повідомлення після успіху; SC-003", "unchanged":"state: заборони; FR-009", "occurrences":"sequence: одноразові фінансові дії; SC-003", "verify":"state: усі умови; SC-002", "verifyItems":"class/CRC Appraiser, CollateralItem; FR-002/003/004/018", "verifyAgreements":"class/CRC LoanAgreement; FR-004/005/018", "verifyRedemption":"state: Active → Redeemed; FR-007", "verifyExtension":"state: Active → Active; FR-008", "verifyStates":"state: п’ять станів, заборони; FR-009"}
+mainrefs = {"main":"sequence: складальник; FR-011/015", "money":"class: BigDecimal; FR-004", "date":"class: LocalDate; FR-008", "createItem":"class: примітка композиції; FR-018", "createAgreement":"sequence: створення договору; FR-004/018", "fresh":"sequence: передумови й альтернативи; FR-011", "demonstrate":"usecase: сім операцій; sequence: alt/loop; FR-011", "check":"state: умови переходів; SC-002", "expect":"sequence: очікувані відмови; FR-009", "field":"state: контроль стану; research §7", "snapshot":"state: незмінність даних; SC-002", "capture":"class: фінансові повідомлення після успіху; SC-003", "unchanged":"state: заборони; FR-009", "occurrences":"sequence: одноразові фінансові дії; SC-003", "verify":"state: усі умови; SC-002", "verifyItems":"class/CRC Appraiser, CollateralItem; FR-002/003/004/018", "verifyAgreements":"class/CRC LoanAgreement; FR-004/005/018", "verifyRedemption":"state: Active → Redeemed; FR-007", "verifyExtension":"state: Active → Active; FR-008", "verifyStates":"state: п’ять станів, заборони; FR-009", "verifyRefusalMessages":"console: зміст відмов; FR-009/010, SC-006, T055", "refusal":"console: сутність, числа, стан і причина відмови; T055"}
 report += ["", "## Код → модель: декларації й службові члени", "", "| Місце | Декларація | Відповідник / статус |", "| --- | --- | --- |"]
 declarations = 0
 for cls, lines in sources.items():
@@ -136,5 +141,11 @@ for cls, lines in sources.items():
                 calls += 1
 
 report += ["", "## Порядок, межі та винятки", "", "Повернення sequence не є окремими методами: це BigDecimal/boolean, завершення void або очікуваний виняток. Стрілка конструктора — дія складальника. alt/opt/loop відтворено demonstrate й verify. Submitted/Appraised — етапи до договору. Усі оцінювання основних маршрутів завершені до createAgreement; verifyItems змінює ще не передану річ. Контрольна копія Terms створена напряму лише для доказу блокування другої передачі за id; це негативний тест, а не дозволений бізнес-маршрут. Rejected — погоджений виняток до незмінності стану після відмови.", "", "## Конституція, ООП і SOLID", "", "| Принцип | Доказ | Статус |", "| --- | --- | --- |", "| I: простота | 10 Java-файлів, один пакет, тільки JDK | підтверджено |", "| II / SRP | LoanAgreement — правила/стан; Cashier — координація/фінансові імітації; Main — сценарії/перевірки | підтверджено |", "| III: імітація | Фінансовий println після успіху; unchanged перевіряє відсутність імітацій після відмов | підтверджено |", "| IV: javac/java | compile/clean-compile та clean-* логи, без готового out | підтверджено |", "| V / DIP / DI | Конструктори Cashier і LoanAgreement; alternative/interrupted у Main | підтверджено |", "| VI: імена/мова | Англійські ідентифікатори, українські коментарі/повідомлення; UTF-8 PowerShell | підтверджено |", "| VII: UML | Окрема docs/practice2/class.mmd; вихідні моделі захищено SHA-256 | підтверджено |", "| VIII: документація | README і документи українською, назви API збережено | підтверджено |", "| LSP / наслідування | getRole через PawnshopParticipant, final getId та override трьох ролей | підтверджено |", "| OCP / ISP | Контрольна реалізація оцінювання дає 900 без зміни Cashier; два вузькі інтерфейси | підтверджено |", "| Інкапсуляція / overload | private поля, дві appraise; verify перевіряє рівно чотири пакетні getters договору | підтверджено |", "", "## Відмінності діаграми №2", "", "Додано чотири пакетні (~) getters, технічний Main з полями/методами/залежностями та пояснення двох анонімних тестових реалізаторів. Предметні типи, вихідні операції, атрибути й кратності збережено. Нові бізнес-правила не вводилися. Mermaid-джерело зберігається в docs; рендер не є залежністю запуску.", "", "## Підсумок", "", f"Вихідних UML-членів: {members}; декларацій коду у зворотному переліку: {declarations}; бізнес-викликів: {calls}; непорожніх CRC-клітинок обов’язків/співпраці: {cells}. Охоплено 5/5 джерел і 9/9 карток. У наведеному інвентарі неперевірених елементів — 0, невирішених розбіжностей — 0. Висновок про відповідність стосується навчального обсягу й погодженої деталізації I2/N1; оригінальні UML не містять додаткових getters."]
+summary_path = FEATURE / "logs/t055-summary.json"
+if summary_path.exists():
+    import json
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    report += ["", "## T055 — контекст очікуваних відмов", "",
+               f"Після F1 фактично пройдено {summary['checks']} перевірки. Нові verifyRefusalMessages/refusal перевіряють id, стан, суми/дати та причини негативних повідомлень, незмінність даних і відсутність фінансових імітацій. Доказ регресії до виправлення — logs/t055-red.stderr.log (код 1 через відсутній id); після виправлення — logs/t055-verify.stdout.log (код 0). Повний набір кодів та чистий PowerShell — logs/results.json, записи T055. Getters та бізнес-сигнатури збережено; два нові приватні методи Main відображено лише на діаграмі №2. Повідомлення для некоректної точності зберігає початкове число, без округлення. F1 усунено; остаточний висновок converge є окремим наступним етапом."]
 (FEATURE / "model-code-review.md").write_text("\n".join(report) + "\n", encoding="utf-8")
 print(f"Audit: {members} UML members, {declarations} declarations, {calls} calls, {cells} CRC cells")

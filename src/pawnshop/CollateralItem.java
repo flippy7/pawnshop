@@ -9,14 +9,20 @@ public class CollateralItem {
     private BigDecimal appraisedValue;
     public CollateralItem(String id, String description) {
         if (id == null || id.isEmpty() || id.codePoints().anyMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c)))
-            throw new IllegalArgumentException("Некоректний ідентифікатор");
-        if (description == null || description.isBlank()) throw new IllegalArgumentException("Опис не задано");
+            throw new IllegalArgumentException("Створення речі; id " + id + "; Некоректний ідентифікатор");
+        if (description == null || description.isBlank()) throw new IllegalArgumentException("Річ " + id + ": подання; Опис не задано");
         this.id = id; this.description = description;
     }
     public void setAppraisedValue(BigDecimal value) {
-        if (value == null || value.signum() <= 0) throw new IllegalArgumentException("Оцінка має бути додатною");
+        String shown = "не задано";
+        if (value != null) {
+            try { shown = value.setScale(2, RoundingMode.UNNECESSARY).toPlainString() + " грн"; }
+            catch (ArithmeticException e) { shown = value.toPlainString() + " грн (недопустима точність)"; }
+        }
+        String context = "Річ " + id + ": оцінювання; запропоновано " + shown + "; ";
+        if (value == null || value.signum() <= 0) throw new IllegalArgumentException(context + "Оцінка має бути додатною");
         try { value = value.setScale(2, RoundingMode.UNNECESSARY); }
-        catch (ArithmeticException e) { throw new IllegalArgumentException("Частки копійки заборонені"); }
+        catch (ArithmeticException e) { throw new IllegalArgumentException(context + "Частки копійки заборонені"); }
         appraisedValue = value;
     }
     public BigDecimal getAppraisedValue() { return appraisedValue; }
