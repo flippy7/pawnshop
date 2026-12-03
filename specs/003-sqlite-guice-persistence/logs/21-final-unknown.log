@@ -1,0 +1,30 @@
+COMMAND: mvn exec:exec '-Dexec.args=-Dfile.encoding=UTF-8 -cp %classpath pawnshop.Main unknown'
+DIRECTORY: C:\Users\pusto\Desktop\ооп\prak1\pawnshop
+UTC: 2026-12-03T15:20:51.7676807Z
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+[INFO] Scanning for projects...
+[INFO] Loaded 24729 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< ua.edu.pawnshop:pawnshop >----------------------
+[INFO] Building pawnshop 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec:3.8.0:exec (default-cli) @ pawnshop ---
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+Допустимі режими: all, verify, fault-check; не більше одного аргументу
+[ERROR] Command execution failed: Process exited with an error: 2 (Exit value: 2)
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.610 s
+[INFO] Finished at: 2026-12-03T17:20:56+02:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.codehaus.mojo:exec-maven-plugin:3.8.0:exec (default-cli) on project pawnshop: Command execution failed. Process exited with an error: 2 (Exit value: 2) -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+EXIT CODE: 1

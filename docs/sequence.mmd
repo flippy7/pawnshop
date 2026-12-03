@@ -7,12 +7,39 @@ config:
     noteAlign: left
 ---
 sequenceDiagram
+    participant m as Main
+    participant pm as PawnshopModule
+    participant g as Guice
+    participant root as root: Injector
+    participant am as AgreementModule
+    participant child as child: Injector
+    participant storage as SqliteCollateralItemStorage
+    participant db as Connection / SQLite
+    participant report as CollateralHtmlReport
+    m->>pm: new PawnshopModule()
+    m->>g: createInjector(pm)
+    g->>pm: configure(): binding ICollateralItemStorage → SQLite singleton
+    g-->>m: root Injector
+    m->>root: getInstance(ICollateralItemStorage.class)
+    root->>pm: provideConnection() / Provides Singleton
+    pm->>db: відкрити target/pawnshop.db
+    root->>storage: new SqliteCollateralItemStorage(Connection)
+    m->>storage: initialize()
+    storage->>db: integrity_check та сумісність метаданих до DDL
+    alt Пошкоджений файл або несумісна схема
+        storage-->>m: помилка ініціалізації
+        m->>pm: close()
+        Note over m,db: Код 1 до сценаріїв, без записів, читання, HTML і ремонту
+    else Сховище сумісне або відсутнє
+        storage->>db: створити лише відсутню collateral_items
+    end
+    Note over m,report: Подальші кроки виконуються лише після успішного initialize
     participant b as b: Borrower (Позичальник)
     participant c as c: Cashier (Касир)
     participant a as a: Appraiser (Оцінювач)
     participant i as i: CollateralItem (Річ)
     participant s as s: StolenItemCheckService (Перевірка)
-    Note over b,s: Початкові об’єкти створені складальником сценарію.<br/>Cashier(id, name, a) отримав ICollateralAppraisal через конструктор.<br/>Сервіс отримав локальний stolenItemIds. Усі дані в пам’яті.
+    Note over b,s: Початкові об’єкти створені складальником сценарію.<br/>Cashier(id, name, a) отримав ICollateralAppraisal через конструктор.<br/>Сервіс отримав локальний stolenItemIds. Старі залежності передаються вручну.
     Note over b,i: Непорожній опис перевірено в CollateralItem(id, description).<br/>За порожнього опису подання заблоковане, договір не створюється.
     b->>b: submitItem(i)
     Note over b,i: Подання прийнято: Submitted.
@@ -24,9 +51,14 @@ sequenceDiagram
     a-->>c: 1000
     Note over c,i: Appraised. Оцінка ≤ 0 відхиляється без зміни вартості.<br/>Без оцінки або appraisal наступні дії заблоковані.
     Note over b,s: Складальник перевіряє виключне володіння річчю і створює договір.<br/>Передумови: principal додатна і не перевищує оцінку, repaymentAmount ≥ principal,<br/>коректний строк, borrower, item та checkService наявні.<br/>Інакше чернетка не створюється, подвійна передача речі заборонена.
-    create participant l as l: LoanAgreement (Договір)
-    c->>l: LoanAgreement("L1", b, i, 800, 840, "2026-12-15", s)
-    Note over c,l: Стрілка створення представляє дію складальника, а не factory-метод Cashier.<br/>Дати в повідомленнях — скорочений запис значень LocalDate.<br/>Конструктор отримав s як IStolenItemCheck. Початковий стан Draft.
+    m->>am: new AgreementModule(id, b, i, principal, repaymentAmount, dueDate, s)
+    m->>root: createChildInjector(am)
+    root-->>m: child Injector
+    m->>child: getInstance(LoanAgreement.class)
+    child->>am: provideLoanAgreement(ICollateralItemStorage storage)
+    create participant l as l: LoanAgreement
+    am->>l: new LoanAgreement(id, b, i, principal, repaymentAmount, dueDate, s, storage)
+    Note over am,l: Constructor Injection, договір не singleton, storage спільний.<br/>Реєстр містить лише успішно створені договори, включно з Rejected.
     c->>c: prepareAgreement(l)
     c->>l: prepare()
     l->>s: isStolen(i)
@@ -83,3 +115,49 @@ sequenceDiagram
             Note over b,l: Так само відхиляються activate та extend.<br/>Немає повторної імітації платежу або повернення.
         end
     end
+
+    Note over m,report: Після всіх старих сценаріїв all/verify
+    m->>storage: saveCollateralItems(callback)
+    storage->>db: setAutoCommit(false)
+    storage->>m: callback синхронно один раз
+    loop Кожен успішно створений договір
+        m->>l: saveCollateralItem()
+        l->>storage: saveCollateralItem(власний item)
+        storage->>db: параметризований UPSERT
+    end
+    alt Помилка callback або запису
+        storage->>db: rollback()
+        alt Успішний rollback
+            storage->>db: setAutoCommit(true)
+            storage-->>m: первинна помилка, без читання/HTML
+        else Невдалий rollback
+            storage->>db: close() без auto-commit
+            storage-->>m: непідтверджений результат, потрібна окрема перевірка БД
+        end
+    else Усі записи виконано
+        storage->>db: commit()
+        alt Виняток commit, результат невизначений
+            storage->>db: спроба rollback()
+            storage->>db: close() без auto-commit навіть за успіху rollback
+            storage-->>m: код 1, окрема перевірка БД, без повтору/читання/HTML
+        else Commit підтверджений
+            storage->>db: setAutoCommit(true)
+            m->>storage: findAllCollateralItems()
+            storage->>db: SELECT усіх записів
+            alt Збій повного читання
+                storage-->>m: помилка, код 1, commit лишається
+            else Повний список прочитано
+                storage-->>m: нові незалежні CollateralItem
+                m->>report: writeReport(повний список, target/collateral-items.html)
+                report->>report: копія, Unicode code points, екранування, UTF-8
+                report->>report: записати й закрити тимчасовий файл
+                alt Збій запису або атомарного переміщення
+                    report-->>m: код 1, старий HTML незмінний, commit лишається
+                else Успішна атомарна заміна
+                    report-->>m: завершено
+                    m->>m: повідомити успіх нового звіту
+                end
+            end
+        end
+    end
+    m->>pm: close() перед System.exit

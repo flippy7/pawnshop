@@ -1,0 +1,6 @@
+COMMAND: javac -version
+DIRECTORY: C:\Users\pusto\Desktop\ооп\prak1\pawnshop
+UTC: 2026-12-03T15:20:19.1329403Z
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+javac 25.0.4
+EXIT CODE: 0

@@ -1,6 +1,6 @@
 # Швидка перевірка після реалізації 003
 
-**Статус**: майбутній посібник приймання. Планування й формування 35 завдань завершено; POM і нові класи не реалізовано, команди збирання нижче на цьому проєкті ще не перевірені.
+**Статус**: реалізовано; фактичні результати приймання та обмеження наведено у [validation.md](validation.md), повні журнали — у [logs/](logs/).
 
 ## Середовище
 
@@ -12,6 +12,7 @@
 Set-Location -LiteralPath 'C:\Users\pusto\Desktop\ооп\prak1\pawnshop'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $OutputEncoding = [Console]::OutputEncoding
+$env:JAVA_TOOL_OPTIONS = '-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8'
 java -version
 javac -version
 mvn -version
@@ -24,9 +25,9 @@ $env:Path = 'C:\Users\pusto\AppData\Local\Programs\Apache\Maven\apache-maven-3.1
 mvn -version
 ```
 
-## Передбачене налаштування Maven
+## Налаштування Maven
 
-Майбутній POM задає release=21, UTF-8, версії з [plan.md](plan.md), executable Exec Plugin `${java.home}/bin/java` і default arguments `-Dfile.encoding=UTF-8 -cp %classpath pawnshop.Main`. Тоді mvn exec:exec запускає Main без аргументів, exec.args нижче замінює повний список. Окреме execution `persistence-check` у фазі test запускає `pawnshop.PersistenceVerification` з test classpath; ненульовий результат робить mvn test невдалим. Це перевірки на стандартній бібліотеці без нового тестового фреймворку, в ізольованих тимчасових каталогах.
+POM задає release=21, UTF-8, версії з [plan.md](plan.md), executable Exec Plugin `${java.home}/bin/java` і default arguments `-Dfile.encoding=UTF-8 -cp %classpath pawnshop.Main`. Тоді mvn exec:exec запускає Main без аргументів, exec.args нижче замінює повний список. Окреме execution `persistence-check` у фазі test запускає `pawnshop.PersistenceVerification` з test classpath; ненульовий результат робить mvn test невдалим. Це перевірки на стандартній бібліотеці без нового тестового фреймворку, в ізольованих тимчасових каталогах.
 
 ## Збирання й демонстрація
 
@@ -102,11 +103,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Перевірки збереження та �
 
 Звірити [модель](data-model.md) та [контракт](contracts/persistence.md), відсутність SQL поза сервісами й нових Guice bindings для старих залежностей. Перевірити README: реальні Maven-команди, режими/коди, точні шляхи, наслідок clean. На docs/class.mmd і docs/sequence.mmd простежити композицію, сервіс, Constructor Injection, AbstractModule, binding, Connection, Injector/getInstance, бізнес-взаємодії, збереження, читання й HTML.
 
-Зафіксувати фактично виконані команди й результати після реалізації; наведені очікування не є вже пройденими тестами.
+Фактично виконані команди й результати наведено у validation.md. Таблиці тут описують критерії відтворення; повні журнали зберігаються у logs/.
 
 ## Додаткове майбутнє приймання CHK020 та CHK023
 
-Ці сценарії заплановано; їх ще не виконано.
+Ці сценарії виконуються PersistenceVerification; докази та фактичні результати — у validation.md.
 
 | Сценарій | Дії | Очікування |
 | --- | --- | --- |

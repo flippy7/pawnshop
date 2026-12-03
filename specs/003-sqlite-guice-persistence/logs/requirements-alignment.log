@@ -1,0 +1,5 @@
+python -c "from pathlib import Path; import re; r=Path('specs/003-sqlite-guice-persistence'); s=(r/'checklists/persistence.md').read_text(encoding='utf-8'); t=(r/'tasks.md').read_text(encoding='utf-8'); assert len(re.findall(r'^- \[x\] CHK\d{3}',s,re.M))==30; assert len(re.findall(r'^- \[ \] T\d{3}',t,re.M))==35; print('PASS: checklist 30/30; implementation tasks 0/35')"
+PASS: checklist 30/30; implementation tasks 0/35
+Exit code: 0
+git diff --check
+Exit code: 0

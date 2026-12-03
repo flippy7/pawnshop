@@ -1,0 +1,5 @@
+COMMAND: .tools/node_modules/.bin/mmdc.cmd -i docs/sequence.mmd -o target/sequence.svg -p .tools/puppeteer.json
+DIRECTORY: C:\Users\pusto\Desktop\ооп\prak1\pawnshop
+UTC: 2026-12-03T15:21:36.9018818Z
+Generating single mermaid chart
+EXIT CODE: 0

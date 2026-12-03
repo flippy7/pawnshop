@@ -9,6 +9,12 @@ import java.nio.charset.StandardCharsets;
 
 /** Складальник сценаріїв і локальні перевірки навчальних інваріантів. */
 public class Main {
+    private final com.google.inject.Injector injector;
+    private final ICollateralItemStorage storage;
+    private final List<LoanAgreement> agreements = new ArrayList<>();
+    Main(com.google.inject.Injector injector, ICollateralItemStorage storage) {
+        this.injector = injector; this.storage = storage;
+    }
     private Set<String> createdItemIds = new HashSet<>();
     private Set<String> assignedItemIds = new HashSet<>();
     private Borrower borrower = new Borrower("B1", "Олена");
@@ -18,23 +24,53 @@ public class Main {
     private int checks;
 
     public static void main(String[] args) {
+        int code = 0;
         try {
             if (args.length > 1 || (args.length == 1 && !Set.of("all", "verify", "fault-check").contains(args[0]))) {
                 System.err.println("Допустимі режими: all, verify, fault-check; не більше одного аргументу");
-                System.exit(2);
-                return;
+                code = 2;
+            } else {
+                String mode = args.length == 0 ? "all" : args[0];
+                if (mode.equals("fault-check")) {
+                    System.out.println("Контроль неочікуваної помилки");
+                    throw new IllegalStateException("Контрольована аварія");
+                }
+                try (PawnshopModule module = new PawnshopModule()) {
+                    com.google.inject.Injector root = com.google.inject.Guice.createInjector(module);
+                    ICollateralItemStorage storage = root.getInstance(ICollateralItemStorage.class);
+                    storage.initialize();
+                    new Main(root, storage).run(mode);
+                }
             }
-            Main demonstration = new Main();
-            String mode = args.length == 0 ? "all" : args[0];
-            if (mode.equals("fault-check")) {
-                System.out.println("Контроль неочікуваної помилки");
-                throw new IllegalStateException("Контрольована аварія");
-            }
-            if (mode.equals("verify")) demonstration.verify();
-            else demonstration.demonstrate();
-        } catch (RuntimeException | AssertionError e) {
+        } catch (Exception | AssertionError e) {
             System.err.println("Неочікувана помилка: " + e.getMessage());
-            System.exit(1);
+            e.printStackTrace(System.err);
+            code = 1;
+        }
+        if (code != 0) System.exit(code);
+    }
+
+    /** Послідовність запуску: сценарії, один commit, повне читання, публікація. */
+    void run(String mode) throws IOException {
+        if (mode.equals("verify")) verify(); else demonstrate();
+        storage.saveCollateralItems(() -> agreements.forEach(LoanAgreement::saveCollateralItem));
+        List<CollateralItem> saved = storage.findAllCollateralItems();
+        new CollateralHtmlReport().writeReport(saved, java.nio.file.Path.of("target", "collateral-items.html"));
+        System.out.println("Збереження завершено. Звіт створено: target/collateral-items.html");
+    }
+
+    private LoanAgreement obtainAgreement(String id, Borrower owner, CollateralItem item,
+            BigDecimal principal, BigDecimal repayment, LocalDate due, IStolenItemCheck service) {
+        try {
+            return injector.createChildInjector(new AgreementModule(id, owner, item, principal, repayment, due, service))
+                    .getInstance(LoanAgreement.class);
+        } catch (com.google.inject.ProvisionException e) {
+            if (e.getErrorMessages().size() == 1) {
+                Throwable cause = e.getErrorMessages().iterator().next().getCause();
+                if (cause != null && cause.getClass() == IllegalArgumentException.class)
+                    throw (IllegalArgumentException) cause;
+            }
+            throw e;
         }
     }
 
@@ -49,7 +85,8 @@ public class Main {
     private LoanAgreement createAgreement(CollateralItem item, BigDecimal principal,
             BigDecimal repayment, LocalDate due, IStolenItemCheck service) {
         if (item != null && assignedItemIds.contains(item.getId())) throw new IllegalStateException("Річ уже передано договору; нове оформлення; id речі " + item.getId());
-        LoanAgreement agreement = new LoanAgreement("L" + (++serial), borrower, item, principal, repayment, due, service);
+        LoanAgreement agreement = obtainAgreement("L" + (++serial), borrower, item, principal, repayment, due, service);
+        agreements.add(agreement);
         assignedItemIds.add(item.getId());
         return agreement;
     }
@@ -207,7 +244,7 @@ public class Main {
         check(transferred.contains(((CollateralItem) field(active, "item")).getId())
                 && transferred.contains("нове оформлення"), "Контекст повторної передачі речі");
         String terms = capture(() -> expect(IllegalArgumentException.class, "Некоректні суми",
-                () -> new LoanAgreement("RefusedTerms", borrower, item, money("1200"), money("1300"),
+                () -> obtainAgreement("RefusedTerms", borrower, item, money("1200"), money("1300"),
                         date("2026-12-15"), new StolenItemCheckService(Set.of()))));
         check(terms.contains("Договір RefusedTerms") && terms.contains("Річ RefusalItem")
                 && terms.contains("позика 1200.00 грн") && terms.contains("належна сума 1300.00 грн")
@@ -267,7 +304,11 @@ public class Main {
                 "Заміна оцінювання через DI без зміни касира");
         try {
             Set<String> getters = new HashSet<>();
-            for (Method method : LoanAgreement.class.getDeclaredMethods()) {
+            // Порядок reflection не гарантований; зберігаємо порядок повідомлень журналу 002.
+            List<Method> methods = new ArrayList<>(List.of(LoanAgreement.class.getDeclaredMethods()));
+            List<String> getterOrder = List.of("getId", "getRepaymentAmount", "getDueDate", "getPrincipal");
+            methods.sort(Comparator.comparingInt(method -> getterOrder.indexOf(method.getName())));
+            for (Method method : methods) {
                 if (method.getName().startsWith("get")) {
                     getters.add(method.getName());
                     check((method.getModifiers() & (Modifier.PUBLIC | Modifier.PROTECTED | Modifier.PRIVATE)) == 0,
@@ -293,7 +334,7 @@ public class Main {
             expect(IllegalArgumentException.class, "початковий строк", () -> createAgreement(item, money("800"), money("840"), due, service));
         expect(IllegalArgumentException.class, "Залежності", () -> createAgreement(null, money("800"), money("840"), date("2026-12-15"), service));
         expect(IllegalArgumentException.class, "Залежності", () -> createAgreement(item, money("800"), money("840"), date("2026-12-15"), null));
-        expect(IllegalArgumentException.class, "Залежності", () -> new LoanAgreement("NullBorrower", null, item, money("800"), money("840"), date("2026-12-15"), service));
+        expect(IllegalArgumentException.class, "Залежності", () -> obtainAgreement("NullBorrower", null, item, money("800"), money("840"), date("2026-12-15"), service));
         LoanAgreement agreement = createAgreement(item, money("1000"), money("1000"), date("2026-12-15"), service);
         check(field(agreement, "status").equals("Draft"), "Межі principal=оцінка і repayment=principal");
         unchanged(agreement, IllegalStateException.class, "Річ уже", () -> createAgreement(item, money("800"), money("840"), date("2026-12-15"), service));

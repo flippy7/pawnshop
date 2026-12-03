@@ -1,0 +1,1 @@
+COMMAND: Start-Process -FilePath (Resolve-Path -LiteralPath 'target/collateral-items.html').Path; відкрито локальний HTML

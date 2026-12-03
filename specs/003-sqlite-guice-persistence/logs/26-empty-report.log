@@ -1,0 +1,26 @@
+COMMAND: mvn exec:exec '-Dexec.classpathScope=test' '-Dexec.args=-Dfile.encoding=UTF-8 -cp %classpath pawnshop.PersistenceVerification empty-report'
+DIRECTORY: C:\Users\pusto\Desktop\ооп\prak1\pawnshop
+UTC: 2026-12-03T15:22:08.2379745Z
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+[INFO] Scanning for projects...
+[INFO] Loaded 24729 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< ua.edu.pawnshop:pawnshop >----------------------
+[INFO] Building pawnshop 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec:3.8.0:exec (default-cli) @ pawnshop ---
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.941 s
+[INFO] Finished at: 2026-12-03T17:22:16+02:00
+[INFO] ------------------------------------------------------------------------
+EXIT CODE: 0

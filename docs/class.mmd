@@ -39,6 +39,7 @@ class CollateralItem {
   +setAppraisedValue(BigDecimal value) void
   +getAppraisedValue() BigDecimal
   +getId() String
+  +getDescription() String
 }
 class LoanAgreement {
   -String id
@@ -49,7 +50,13 @@ class LoanAgreement {
   -BigDecimal repaymentAmount
   -LocalDate dueDate
   -String status
-  +LoanAgreement(String id, Borrower borrower, CollateralItem item, BigDecimal principal, BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService)
+  -ICollateralItemStorage storage
+  +LoanAgreement(String id, Borrower borrower, CollateralItem item, BigDecimal principal, BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService, ICollateralItemStorage storage)
+  +saveCollateralItem() void
+  ~getId() String
+  ~getPrincipal() BigDecimal
+  ~getRepaymentAmount() BigDecimal
+  ~getDueDate() LocalDate
   +prepare() void
   +activate() void
   +redeem(BigDecimal payment) void
@@ -93,3 +100,63 @@ note for Cashier "OCP: інше оцінювання через ICollateralAppra
 note for IStolenItemCheck "ISP: окремий вузький контракт перевірки; ICollateralAppraisal — лише оцінювання.<br/>DIP: LoanAgreement використовує поведінку StolenItemCheckService через цей контракт.<br/>Прямого створення сервісу в договорі немає."
 note for LoanAgreement "Композиція: один договір володіє одним об’єктом застави; річ має 0..1 власника.<br/>Виключне володіння забезпечує складальник сценарію; подвійна передача заборонена.<br/>Викуп повертає фізичну річ, а не знищує її.<br/>Статуси: Draft, Ready, Active, Rejected, Redeemed.<br/>SRP: договір — правила і стан; Cashier — координація та фінансові імітації."
 note for CollateralItem "SRP: CollateralItem — дані й оцінка; Appraiser — визначення вартості;<br/>Borrower — ініціювання запитів; PawnshopParticipant — ідентифікація;<br/>StolenItemCheckService — локальна перевірка та її консольна імітація.<br/>Стандартні String, BigDecimal, LocalDate, Set не є модельними вузлами."
+
+class ICollateralItemStorage {
+  <<interface>>
+  +initialize() void
+  +saveCollateralItems(Runnable saveActions) void
+  +saveCollateralItem(CollateralItem item) void
+  +findAllCollateralItems() List~CollateralItem~
+}
+class SqliteCollateralItemStorage {
+  -Connection connection
+  +SqliteCollateralItemStorage(Connection connection)
+  +initialize() void
+  +saveCollateralItems(Runnable saveActions) void
+  +saveCollateralItem(CollateralItem item) void
+  +findAllCollateralItems() List~CollateralItem~
+}
+class AbstractModule
+class PawnshopModule {
+  -Connection connection
+  #configure() void
+  ~provideConnection() Connection
+  +close() void
+}
+class AgreementModule {
+  +AgreementModule(String id, Borrower borrower, CollateralItem item, BigDecimal principal, BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService)
+  ~provideLoanAgreement(ICollateralItemStorage storage) LoanAgreement
+}
+class Main {
+  -Injector injector
+  -ICollateralItemStorage storage
+  -List~LoanAgreement~ agreements
+  +main(String[] args)$ void
+  ~run(String mode) void
+}
+class Guice
+class Injector
+class Connection {
+  <<interface>>
+}
+class CollateralHtmlReport {
+  +writeReport(List~CollateralItem~ savedItems, Path reportPath) void
+}
+AbstractModule <|-- PawnshopModule
+AbstractModule <|-- AgreementModule
+ICollateralItemStorage <|.. SqliteCollateralItemStorage
+LoanAgreement --> ICollateralItemStorage : Constructor Injection
+SqliteCollateralItemStorage --> Connection : Constructor Injection
+PawnshopModule ..> ICollateralItemStorage : binding до SQLite singleton
+PawnshopModule ..> Connection : нестатичний Provides Singleton і закриття
+AgreementModule ..> LoanAgreement : нестатичний Provides без singleton
+Main ..> PawnshopModule : ресурсний блок
+Main ..> AgreementModule : сценарні значення
+Main ..> Guice : createInjector
+Guice ..> Injector : створює root
+Main --> Injector : createChildInjector і getInstance
+Main ..> ICollateralItemStorage : initialize та транзакційний callback
+Main ..> CollateralHtmlReport : повний результат читання
+CollateralHtmlReport ..> CollateralItem : тільки дані прочитаних речей
+note for SqliteCollateralItemStorage "SQL і PRAGMA тільки тут: integrity_check, метадані, DDL, UPSERT, повне читання.<br/>Одна транзакція callback, commit/rollback; невизначеність закриває Connection без auto-commit."
+note for CollateralHtmlReport "SRP: екранування, порядок Unicode code points, UTF-8 HTML.<br/>Тимчасовий файл і атомарна заміна, без SQL та Guice."

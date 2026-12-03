@@ -13,8 +13,10 @@ public class LoanAgreement {
     private BigDecimal repaymentAmount;
     private LocalDate dueDate;
     private String status;
+    private final ICollateralItemStorage storage;
     public LoanAgreement(String id, Borrower borrower, CollateralItem item, BigDecimal principal,
-                         BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService) {
+                         BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService,
+                         ICollateralItemStorage storage) {
         String[] shownAmounts = new String[2];
         BigDecimal[] amounts = {principal, repaymentAmount};
         for (int i = 0; i < amounts.length; i++) {
@@ -30,7 +32,7 @@ public class LoanAgreement {
                 + "; строк " + (dueDate == null ? "не задано" : dueDate) + "; ";
         if (id == null || id.isEmpty() || id.codePoints().anyMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c)))
             throw new IllegalArgumentException(context + "Некоректний ідентифікатор");
-        if (borrower == null || item == null || checkService == null) throw new IllegalArgumentException(context + "Залежності договору не задано");
+        if (borrower == null || item == null || checkService == null || storage == null) throw new IllegalArgumentException(context + "Залежності договору не задано");
         if (principal == null || repaymentAmount == null || item.getAppraisedValue() == null)
             throw new IllegalArgumentException(context + "Суми або оцінку не задано");
         try {
@@ -42,7 +44,10 @@ public class LoanAgreement {
         if (dueDate == null || !dueDate.isAfter(LocalDate.of(2026, 11, 15))) throw new IllegalArgumentException(context + "Некоректний початковий строк");
         this.id = id; this.borrower = borrower; this.item = item; this.checkService = checkService;
         this.principal = principal; this.repaymentAmount = repaymentAmount; this.dueDate = dueDate; status = "Draft";
+        this.storage = storage;
     }
+    /** Делегує власну річ рівно один раз; бізнес-стан не змінюється. */
+    public void saveCollateralItem() { storage.saveCollateralItem(item); }
     public void prepare() {
         if (!status.equals("Draft")) throw new IllegalStateException("Договір " + id + ": оформлення; стан " + status + "; Оформлення дозволено лише з Draft");
         boolean stolen = checkService.isStolen(item);

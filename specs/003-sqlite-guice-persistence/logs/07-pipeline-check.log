@@ -1,0 +1,364 @@
+COMMAND: mvn test
+DIRECTORY: C:\Users\pusto\Desktop\ооп\prak1\pawnshop
+UTC: 2026-12-03T15:13:52.5742921Z
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< ua.edu.pawnshop:pawnshop >----------------------
+[INFO] Building pawnshop 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24729 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ pawnshop ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ pawnshop ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ pawnshop ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ pawnshop ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ pawnshop ---
+[INFO] 
+[INFO] --- exec:3.8.0:exec (persistence-check) @ pawnshop ---
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+PASS 1: Запис поза кроком заборонений
+PASS 2: Частки копійки відхилено
+PASS 3: Нове Connection: точні атрибути, великі суми, I1/i1
+PASS 4: Відновлені об'єкти незалежні
+PASS 5: UPSERT без дублікатів, сторонні рядки збережені
+PASS 6: Пошкоджений рядок відхиляє повне читання
+PASS 7: Реальний збій третього запису: повний rollback оновлення й вставлення
+PASS 8: Вкладені кроки заборонені
+PASS 9: Ручний повтор після rollback без clean
+PASS 10: Невизначений результат before: закриття без auto-commit
+PASS 11: Діагностика окремої перевірки БД: before
+PASS 12: Збережено suppressed-помилки очищення: before
+PASS 13: Окрема перевірка фактичного стану: before
+PASS 14: Невизначений результат after: закриття без auto-commit
+PASS 15: Діагностика окремої перевірки БД: after
+PASS 16: Збережено suppressed-помилки очищення: after
+PASS 17: Окрема перевірка фактичного стану: after
+PASS 18: Невизначений результат rollback: закриття без auto-commit
+PASS 19: Діагностика окремої перевірки БД: rollback
+PASS 20: Збережено suppressed-помилки очищення: rollback
+PASS 21: Окрема перевірка фактичного стану: rollback
+PASS 22: Збій читання не скасовує commit
+PASS 23: Ручний повтор читання без clean
+PASS 24: Блокування SQLite та повтор після звільнення
+PASS 25: Недоступна БД: шлях є каталогом
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, all]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\schema-0
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Неочікувана помилка: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+java.lang.IllegalStateException: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:42)
+	at pawnshop.Main.main(Main.java:41)
+Caused by: java.sql.SQLException: collateral_items не є таблицею
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:35)
+	... 1 more
+JAVA EXIT CODE 1
+PASS 26: Несумісна схема: initialize до сценаріїв, код 1, старий HTML: 1
+PASS 27: Схему не перебудовано: 1
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, all]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\schema-1
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Неочікувана помилка: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+java.lang.IllegalStateException: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:42)
+	at pawnshop.Main.main(Main.java:41)
+Caused by: java.sql.SQLException: Неповна схема collateral_items
+	at pawnshop.SqliteCollateralItemStorage.validateSchema(SqliteCollateralItemStorage.java:55)
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:37)
+	... 1 more
+JAVA EXIT CODE 1
+PASS 28: Несумісна схема: initialize до сценаріїв, код 1, старий HTML: 2
+PASS 29: Схему не перебудовано: 2
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, all]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\schema-2
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Неочікувана помилка: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+java.lang.IllegalStateException: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:42)
+	at pawnshop.Main.main(Main.java:41)
+Caused by: java.sql.SQLException: Несумісні колонки collateral_items
+	at pawnshop.SqliteCollateralItemStorage.validateSchema(SqliteCollateralItemStorage.java:52)
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:37)
+	... 1 more
+JAVA EXIT CODE 1
+PASS 30: Несумісна схема: initialize до сценаріїв, код 1, старий HTML: 3
+PASS 31: Схему не перебудовано: 3
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, all]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\schema-3
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Неочікувана помилка: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+java.lang.IllegalStateException: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:42)
+	at pawnshop.Main.main(Main.java:41)
+Caused by: java.sql.SQLException: Несумісні колонки collateral_items
+	at pawnshop.SqliteCollateralItemStorage.validateSchema(SqliteCollateralItemStorage.java:52)
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:37)
+	... 1 more
+JAVA EXIT CODE 1
+PASS 32: Несумісна схема: initialize до сценаріїв, код 1, старий HTML: 4
+PASS 33: Схему не перебудовано: 4
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, all]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\schema-4
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Неочікувана помилка: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+java.lang.IllegalStateException: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:42)
+	at pawnshop.Main.main(Main.java:41)
+Caused by: java.sql.SQLException: Несумісні колонки collateral_items
+	at pawnshop.SqliteCollateralItemStorage.validateSchema(SqliteCollateralItemStorage.java:52)
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:37)
+	... 1 more
+JAVA EXIT CODE 1
+PASS 34: Несумісна схема: initialize до сценаріїв, код 1, старий HTML: 5
+PASS 35: Схему не перебудовано: 5
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, all]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\schema-5
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Неочікувана помилка: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+java.lang.IllegalStateException: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:42)
+	at pawnshop.Main.main(Main.java:41)
+Caused by: java.sql.SQLException: Несумісні колонки collateral_items
+	at pawnshop.SqliteCollateralItemStorage.validateSchema(SqliteCollateralItemStorage.java:52)
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:37)
+	... 1 more
+JAVA EXIT CODE 1
+PASS 36: Несумісна схема: initialize до сценаріїв, код 1, старий HTML: 6
+PASS 37: Схему не перебудовано: 6
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, all]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\schema-6
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Неочікувана помилка: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+java.lang.IllegalStateException: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:42)
+	at pawnshop.Main.main(Main.java:41)
+Caused by: java.sql.SQLException: PRIMARY KEY потребує точного BINARY id
+	at pawnshop.SqliteCollateralItemStorage.validateSchema(SqliteCollateralItemStorage.java:66)
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:37)
+	... 1 more
+JAVA EXIT CODE 1
+PASS 38: Несумісна схема: initialize до сценаріїв, код 1, старий HTML: 7
+PASS 39: Схему не перебудовано: 7
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, all]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\corrupt
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Неочікувана помилка: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+java.lang.IllegalStateException: Ініціалізація SQLite: пошкоджене або несумісне сховище; автоматичний ремонт не виконується
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:42)
+	at pawnshop.Main.main(Main.java:41)
+Caused by: org.sqlite.SQLiteException: [SQLITE_NOTADB] File opened that is not a database file (file is not a database)
+	at org.sqlite.core.DB.newSQLException(DB.java:1182)
+	at org.sqlite.core.DB.newSQLException(DB.java:1193)
+	at org.sqlite.core.DB.throwex(DB.java:1153)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:265)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$executeQuery$1(JDBC3Statement.java:87)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:464)
+	at org.sqlite.jdbc3.JDBC3Statement.executeQuery(JDBC3Statement.java:85)
+	at pawnshop.SqliteCollateralItemStorage.initialize(SqliteCollateralItemStorage.java:29)
+	... 1 more
+JAVA EXIT CODE 1
+PASS 40: Пошкоджений файл і старий HTML не замінено
+PASS 41: Інший порядок колонок, стороння таблиця, відсутня таблиця
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, fault-check]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\cli
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+Контроль неочікуваної помилки
+Неочікувана помилка: Контрольована аварія
+java.lang.IllegalStateException: Контрольована аварія
+	at pawnshop.Main.main(Main.java:36)
+JAVA EXIT CODE 1
+PASS 42: Аварійні/некоректні режими без доступу до БД
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, unknown]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\cli
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+Допустимі режими: all, verify, fault-check; не більше одного аргументу
+JAVA EXIT CODE 2
+PASS 43: Аварійні/некоректні режими без доступу до БД
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main, all, extra]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\cli
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+Допустимі режими: all, verify, fault-check; не більше одного аргументу
+JAVA EXIT CODE 2
+PASS 44: Аварійні/некоректні режими без доступу до БД
+PROCESS [C:\Program Files\Java\jdk-25.0.4\bin\java, -Dfile.encoding=UTF-8, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -cp, C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\test-classes;C:\Users\pusto\Desktop\ооп\prak1\pawnshop\target\classes;C:\Users\pusto\.m2\repository\com\google\inject\guice\7.0.0\guice-7.0.0.jar;C:\Users\pusto\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\pusto\.m2\repository\aopalliance\aopalliance\1.0\aopalliance-1.0.jar;C:\Users\pusto\.m2\repository\com\google\guava\guava\31.0.1-jre\guava-31.0.1-jre.jar;C:\Users\pusto\.m2\repository\com\google\guava\failureaccess\1.0.1\failureaccess-1.0.1.jar;C:\Users\pusto\.m2\repository\com\google\guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar;C:\Users\pusto\.m2\repository\com\google\code\findbugs\jsr305\3.0.2\jsr305-3.0.2.jar;C:\Users\pusto\.m2\repository\org\checkerframework\checker-qual\3.12.0\checker-qual-3.12.0.jar;C:\Users\pusto\.m2\repository\com\google\errorprone\error_prone_annotations\2.7.1\error_prone_annotations-2.7.1.jar;C:\Users\pusto\.m2\repository\com\google\j2objc\j2objc-annotations\1.3\j2objc-annotations-1.3.jar;C:\Users\pusto\.m2\repository\org\xerial\sqlite-jdbc\3.54.1.0\sqlite-jdbc-3.54.1.0.jar, pawnshop.Main]
+DIRECTORY C:\Users\pusto\AppData\Local\Temp\pawnshop-check-5000455150731257193\cli
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Учасник B1: Позичальник
+Учасник A1: Оцінювач
+Учасник C1: Касир
+Маршрут 1: оформлення та викуп
+Позичальник B1: подано річ I1
+Оцінювання речі I1: 1000.00 грн
+Локальна перевірка речі I1: викрадення не виявлено
+Договір L2: оформлено, Ready
+Договір L2: видано 800.00 грн, Active
+Перевірка 1: Початковий стан Active — успішно
+Договір L2: запропоновано 840.00 грн, належить 840.00 грн; погашення виконано
+Договір L2: повернено річ, Redeemed
+Перевірка 2: Безпосередній викуп — успішно
+Маршрут 2: два продовження та викуп
+Позичальник B1: подано річ I3
+Оцінювання речі I3: 1000.00 грн
+Локальна перевірка речі I3: викрадення не виявлено
+Договір L4: оформлено, Ready
+Договір L4: видано 800.00 грн, Active
+Перевірка 3: Початковий стан Active — успішно
+Договір L4: продовжено до 2027-01-15
+Договір L4: продовжено до 2027-02-15
+Перевірка 4: Належна сума незмінна — успішно
+Договір L4: запропоновано 840.00 грн, належить 840.00 грн; погашення виконано
+Договір L4: повернено річ, Redeemed
+Маршрут 3: відмова через викрадення
+Позичальник B1: подано річ I5
+Оцінювання речі I5: 1000.00 грн
+Локальна перевірка речі I5: викрадення виявлено
+Перевірка 5: Очікувана відмова: Річ викрадена; договір Rejected; Договір L6; Річ I5; оформлення; стан Rejected — успішно
+Перевірка 6: Початковий стан Rejected — успішно
+Маршрут 4: некоректні дії
+Позичальник B1: подано річ I7
+Оцінювання речі I7: 1000.00 грн
+Перевірка 7: Початковий стан Draft — успішно
+Перевірка 8: Очікувана відмова: Договір L8: видача; стан Draft; позика 800.00 грн; Видача дозволена лише з Ready — успішно
+Перевірка 9: Дані й стан після відмови незмінні — успішно
+Перевірка 10: Після відмови фінансових імітацій немає — успішно
+Локальна перевірка речі I7: викрадення не виявлено
+Договір L8: оформлено, Ready
+Договір L8: видано 800.00 грн, Active
+Перевірка 11: Очікувана відмова: Договір L8: видача; стан Active; позика 800.00 грн; Видача дозволена лише з Ready — успішно
+Перевірка 12: Дані й стан після відмови незмінні — успішно
+Перевірка 13: Після відмови фінансових імітацій немає — успішно
+Перевірка 14: Очікувана відмова: Договір L8: викуп; стан Active; платіж 839.00 грн; належить 840.00 грн; Платіж менше належної суми — успішно
+Перевірка 15: Дані й стан після відмови незмінні — успішно
+Перевірка 16: Після відмови фінансових імітацій немає — успішно
+Перевірка 17: Очікувана відмова: Договір L8: продовження; стан Active; запитано 2026-12-15; поточний строк 2026-12-15; Новий строк має бути пізнішим — успішно
+Перевірка 18: Дані й стан після відмови незмінні — успішно
+Перевірка 19: Після відмови фінансових імітацій немає — успішно
+Перевірка 20: Очікувана відмова: Договір L8: продовження; стан Active; запитано 2026-12-14; поточний строк 2026-12-15; Новий строк має бути пізнішим — успішно
+Перевірка 21: Дані й стан після відмови незмінні — успішно
+Перевірка 22: Після відмови фінансових імітацій немає — успішно
+Договір L8: запропоновано 840.00 грн, належить 840.00 грн; погашення виконано
+Договір L8: повернено річ, Redeemed
+Перевірка 23: Очікувана відмова: Договір L8: викуп; стан Redeemed; платіж 840.00 грн; належить 840.00 грн; Викуп дозволено лише з Active — успішно
+Перевірка 24: Дані й стан після відмови незмінні — успішно
+Перевірка 25: Після відмови фінансових імітацій немає — успішно
+Демонстрацію завершено успішно: 4 маршрути
+Збереження завершено. Звіт створено: target/collateral-items.html
+JAVA EXIT CODE 0
+PASS 45: Main без аргументів: чотири маршрути, код 0
+Exception in thread "main" java.lang.IllegalStateException: Перевірка не пройдена: 100% старих повідомлень all збережено в тому самому порядку
+	at pawnshop.PersistenceVerification.check(PersistenceVerification.java:16)
+	at pawnshop.PersistenceVerification.processes(PersistenceVerification.java:164)
+	at pawnshop.PersistenceVerification.main(PersistenceVerification.java:36)
+[ERROR] Command execution failed: Process exited with an error: 1 (Exit value: 1)
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.210 s
+[INFO] Finished at: 2026-12-03T17:14:09+02:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.codehaus.mojo:exec-maven-plugin:3.8.0:exec (persistence-check) on project pawnshop: Command execution failed. Process exited with an error: 1 (Exit value: 1) -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+EXIT CODE: 1

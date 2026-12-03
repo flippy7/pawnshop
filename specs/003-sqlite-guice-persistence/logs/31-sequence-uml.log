@@ -1,0 +1,23 @@
+COMMAND: .tools/node_modules/.bin/mmdc.cmd -i docs/sequence.mmd -o target/sequence.svg -p .tools/puppeteer.json
+DIRECTORY: C:\Users\pusto\Desktop\ооп\prak1\pawnshop
+UTC: 2026-12-03T15:21:04.8541543Z
+Generating single mermaid chart
+
+Error: Parse error on line 24:
+...енаріїв; без записів, читання, HTML і ре
+-----------------------^
+Expecting '()', 'SOLID_OPEN_ARROW', 'DOTTED_OPEN_ARROW', 'SOLID_ARROW', 'SOLID_ARROW_TOP', 'SOLID_ARROW_BOTTOM', 'STICK_ARROW_TOP', 'STICK_ARROW_BOTTOM', 'SOLID_ARROW_TOP_DOTTED', 'SOLID_ARROW_BOTTOM_DOTTED', 'STICK_ARROW_TOP_DOTTED', 'STICK_ARROW_BOTTOM_DOTTED', 'SOLID_ARROW_TOP_REVERSE', 'SOLID_ARROW_BOTTOM_REVERSE', 'STICK_ARROW_TOP_REVERSE', 'STICK_ARROW_BOTTOM_REVERSE', 'SOLID_ARROW_TOP_REVERSE_DOTTED', 'SOLID_ARROW_BOTTOM_REVERSE_DOTTED', 'STICK_ARROW_TOP_REVERSE_DOTTED', 'STICK_ARROW_BOTTOM_REVERSE_DOTTED', 'BIDIRECTIONAL_SOLID_ARROW', 'DOTTED_ARROW', 'BIDIRECTIONAL_DOTTED_ARROW', 'SOLID_CROSS', 'DOTTED_CROSS', 'SOLID_POINT', 'DOTTED_POINT', got ','
+Parser.parseError (https://mermaid-cli-intercept.invalid/C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/mermaid/dist/chunks/mermaid.esm/sequenceDiagram-YUTGG2KN.mjs:410:21)
+Parser.parse (https://mermaid-cli-intercept.invalid/C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/mermaid/dist/chunks/mermaid.esm/sequenceDiagram-YUTGG2KN.mjs:482:16)
+    at #evaluate (file:///C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:402:19)
+    at async ExecutionContext.evaluate (file:///C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:288:16)
+    at async IsolatedWorld.evaluate (file:///C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/puppeteer-core/lib/puppeteer/cdp/IsolatedWorld.js:104:16)
+    at async CdpJSHandle.evaluate (file:///C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/puppeteer-core/lib/puppeteer/api/JSHandle.js:154:20)
+    at async CdpElementHandle.evaluate (file:///C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/puppeteer-core/lib/puppeteer/api/ElementHandle.js:344:20)
+    at async CdpElementHandle.$eval (file:///C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/puppeteer-core/lib/puppeteer/api/ElementHandle.js:498:24)
+    at async CdpFrame.$eval (file:///C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/puppeteer-core/lib/puppeteer/api/Frame.js:469:20)
+    at async CdpPage.$eval (file:///C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:467:20)
+    at async renderMermaid (file:///C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/@mermaid-js/mermaid-cli/src/index.js:690:22)
+    at fromText (https://mermaid-cli-intercept.invalid/C:/Users/pusto/Desktop/%D0%BE%D0%BE%D0%BF/prak1/pawnshop/.tools/node_modules/mermaid/dist/mermaid.esm.mjs:1337:17)
+
+EXIT CODE: 1

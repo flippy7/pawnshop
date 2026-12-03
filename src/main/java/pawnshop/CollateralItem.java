@@ -27,4 +27,5 @@ public class CollateralItem {
     }
     public BigDecimal getAppraisedValue() { return appraisedValue; }
     public String getId() { return id; }
+    public String getDescription() { return description; }
 }

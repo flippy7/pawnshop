@@ -1,0 +1,72 @@
+COMMAND: mvn test
+DIRECTORY: C:\Users\pusto\Desktop\ооп\prak1\pawnshop
+UTC: 2026-12-03T15:12:14.2873359Z
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< ua.edu.pawnshop:pawnshop >----------------------
+[INFO] Building pawnshop 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24729 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ pawnshop ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ pawnshop ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ pawnshop ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ pawnshop ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 21] to target\test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[215,64] cannot find symbol
+  symbol:   class CollateralHtmlReport
+  location: class pawnshop.PersistenceVerification
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[227,13] cannot find symbol
+  symbol:   class CollateralHtmlReport
+  location: class pawnshop.PersistenceVerification
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[227,47] cannot find symbol
+  symbol:   class CollateralHtmlReport
+  location: class pawnshop.PersistenceVerification
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[228,17] method does not override or implement a method from a supertype
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[230,21] non-static variable super cannot be referenced from a static context
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[230,26] cannot find symbol
+  symbol: method writeContent(java.nio.file.Path,java.lang.String)
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[232,17] method does not override or implement a method from a supertype
+[INFO] 7 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.124 s
+[INFO] Finished at: 2026-12-03T17:12:18+02:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project pawnshop: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[215,64] cannot find symbol
+[ERROR]   symbol:   class CollateralHtmlReport
+[ERROR]   location: class pawnshop.PersistenceVerification
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[227,13] cannot find symbol
+[ERROR]   symbol:   class CollateralHtmlReport
+[ERROR]   location: class pawnshop.PersistenceVerification
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[227,47] cannot find symbol
+[ERROR]   symbol:   class CollateralHtmlReport
+[ERROR]   location: class pawnshop.PersistenceVerification
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[228,17] method does not override or implement a method from a supertype
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[230,21] non-static variable super cannot be referenced from a static context
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[230,26] cannot find symbol
+[ERROR]   symbol: method writeContent(java.nio.file.Path,java.lang.String)
+[ERROR] /C:/Users/pusto/Desktop/ооп/prak1/pawnshop/src/test/java/pawnshop/PersistenceVerification.java:[232,17] method does not override or implement a method from a supertype
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+EXIT CODE: 1

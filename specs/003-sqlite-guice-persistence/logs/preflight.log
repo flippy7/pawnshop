@@ -1,0 +1,3 @@
+Команда: python .specify/scripts/python/check_prerequisites.py --json --require-tasks --include-tasks
+{"FEATURE_DIR":"C:\\Users\\pusto\\Desktop\\���\\prak1\\pawnshop\\specs\\003-sqlite-guice-persistence","AVAILABLE_DOCS":["research.md","data-model.md","contracts/","quickstart.md","tasks.md"]}
+Код завершення: 0

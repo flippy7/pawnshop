@@ -1,0 +1,25 @@
+COMMAND: python -X utf8 specs/003-sqlite-guice-persistence/logs/audit.py
+DIRECTORY: C:\Users\pusto\Desktop\ооп\prak1\pawnshop
+UTC: 2026-12-03T15:28:19.3418178Z
+target/pawnshop.db
+PASS завдання T001–T035: 35/35 виконано після перевірки
+PASS локальні посилання: README.md
+PASS локальні посилання: specs/003-sqlite-guice-persistence/quickstart.md
+PASS локальні посилання: specs/003-sqlite-guice-persistence/validation.md
+PASS локальні посилання: specs/003-sqlite-guice-persistence/tasks.md
+PASS чекліст persistence.md: 30/30
+PASS чекліст requirements.md: 16/16
+PASS незмінна поведінка перенесеного типу: Appraiser
+PASS незмінна поведінка перенесеного типу: Borrower
+PASS незмінна поведінка перенесеного типу: Cashier
+PASS незмінна поведінка перенесеного типу: ICollateralAppraisal
+PASS незмінна поведінка перенесеного типу: IStolenItemCheck
+PASS незмінна поведінка перенесеного типу: PawnshopParticipant
+PASS незмінна поведінка перенесеного типу: StolenItemCheckService
+PASS 15 виробничих типів, SQL лише в сервісі, new LoanAgreement лише у provider
+PASS SQL-фікстури лише у VerificationStorageService, поза тестовим сценарієм
+PASS pom.xml синтаксично коректний
+PASS git diff --check; target не відстежується; журнали 003 не ігноруються
+PASS історичні 001/002 та інші матеріали docs не змінено
+PASS pre/post hooks відсутні: .specify/extensions.yml не існує
+EXIT CODE: 0
