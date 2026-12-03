@@ -114,3 +114,25 @@ Chrome відкрив file:///.../target/collateral-items.html без серве
 | T035 | Локальні посилання, diff --check, ignore, захищені файли, статуси; 35/39 |
 
 Статус: **35/35 виконано й перевірено**. Заключний аудит [35](logs/35-final-audit.log), повтор після оновлення статусів [39](logs/39-completion-audit.log). У поточному target залишено основну БД і звіт із 31 записом після verify; порожній браузерний приклад та SVG створювалися тільки в ігнорованому target і видаляються clean. Зміни не комічено.
+
+
+## Повторна перевірка speckit-converge — 2026-12-03
+
+**Результат: converged.** Реалізація відповідає spec.md, plan.md і tasks.md; невиконаних робіт у визначеному обсязі не виявлено. Перевірено 22 FR, 8 SC, 13 сценаріїв приймання (US1: 5, US2: 4, US3: 4), 35 завдань і 8 принципів конституції. Класифікація прогалин missing / partial / contradicts / unrequested: 0 / 0 / 0 / 0; CRITICAL / HIGH / MEDIUM / LOW: 0 / 0 / 0 / 0.
+
+Зіставлено 10 груп рішень плану: Maven/версії; перенесення пакета; композиція та делегування; root/child Guice; ручні старі залежності; initialize перед сценаріями; одна транзакція та очищення; повне читання після commit; автономний HTML з атомарною заміною; CLI/README/UML. Виробничі SQL зосереджені у SqliteCollateralItemStorage, new LoanAgreement — у provider AgreementModule. LoanAgreement залежить від інтерфейсу й отримує storage через конструктор. Main зберігає реєстр успішних договорів, включно з Rejected; читання та HTML виконуються після збереження.
+
+| Фактична команда з кореня | Результат | Новий журнал |
+| --- | --- | --- |
+| `mvn test` | BUILD SUCCESS, Maven 0, 121 перевірка збереження | [40](logs/40-converge-test.log) |
+| `.tools/node_modules/.bin/mmdc.cmd -i docs/class.mmd -o target/converge-class.svg -p .tools/puppeteer.json` | генерація успішна, код 0 | [41](logs/41-converge-class-uml.log) |
+| `.tools/node_modules/.bin/mmdc.cmd -i docs/sequence.mmd -o target/converge-sequence.svg -p .tools/puppeteer.json` | генерація успішна, код 0 | [42](logs/42-converge-sequence-uml.log) |
+| `mvn -o exec:exec` | BUILD SUCCESS, код 0, 4 маршрути, звіт опубліковано без мережі | [43](logs/43-converge-offline-all.log) |
+
+Перед Maven встановлено JAVA_TOOL_OPTIONS=-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8. Контрольний клас перевіряє точний stdout all/verify за фікстурами, коди окремих JVM 0/1/2, незалежне читання SQLite, UPSERT зі сторонніми записами, усі п'ять станів для делегування, initialize для пошкодженого/несумісного сховища, rollback, невизначений commit, збій rollback, збереження commit при помилці читання/HTML і ручні повтори. Число 120 у попередніх журналах є історичним; у цьому запуску фактично виконано 121 перевірку.
+
+README актуальний: JDK/Maven, команди й режими, шляхи БД/HTML, коди Maven та Java, clean, автономність, ручний повтор і межі гарантій. Обидві UML зіставлено з кодом: модулі/AbstractModule, binding, Connection provider, createInjector/createChildInjector/getInstance, Constructor Injection, композиція, старі взаємодії, initialize, callback/commit/rollback, повне читання та HTML. Повторний рендер підтверджує синтаксис, зміст перевірено окремим читанням.
+
+Після автономного запуску незалежне читання через Python sqlite3 дало 31 запис; HTML містить 31 рядок даних. Нового візуального огляду браузера в цьому проході не виконано: попередній результат залишається у журналі 34, поточний прохід перевіряє джерела UML, їх рендер, HTML та автоматичні сценарії. `mvn clean verify` повторно не запускався; попередні докази 36/38 збережено, новий запуск mvn test виконав контрольний клас у тимчасових каталогах. Числове покриття коду не вимірювалося; модельовані інфраструктурні відмови не є доказом поведінки кожної можливої ОС/файлової системи.
+
+Виправлено лише застаріле речення про незавершеність реалізації у spec.md; вимоги не змінено. Це документування фактичного стану за прямим дорученням користувача. Код застосунку, plan.md і наявні завдання не змінювалися; tasks.md залишено побайтово незмінним, порожню Convergence-фазу не додано. Додатковий прохід speckit-implement не потрібний; можна переходити до рев'ю. Файл .specify/extensions.yml відсутній, hooks немає.
