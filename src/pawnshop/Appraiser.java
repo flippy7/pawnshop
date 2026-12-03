@@ -7,7 +7,7 @@ public class Appraiser extends PawnshopParticipant implements ICollateralApprais
     @Override public String getRole() { return "Оцінювач"; }
     @Override public BigDecimal appraise(CollateralItem item) { return appraise(item, new BigDecimal("1000")); }
     @Override public BigDecimal appraise(CollateralItem item, BigDecimal proposedValue) {
-        if (item == null) throw new IllegalArgumentException("Річ не задано");
+        if (item == null) throw new IllegalArgumentException("Оцінювання: Річ не задано");
         item.setAppraisedValue(proposedValue);
         System.out.println("Оцінювання речі " + item.getId() + ": " + item.getAppraisedValue() + " грн");
         return item.getAppraisedValue();

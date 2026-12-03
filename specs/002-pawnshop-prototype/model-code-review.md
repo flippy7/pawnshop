@@ -35,8 +35,8 @@
 | docs/class.mmd:37 `BigDecimal appraisedValue` | src/pawnshop/CollateralItem.java:9 `private BigDecimal appraisedValue;` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:38 `CollateralItem(String id, String description)` | src/pawnshop/CollateralItem.java:10 `public CollateralItem(String id, String description) {` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:39 `setAppraisedValue(BigDecimal value) void` | src/pawnshop/CollateralItem.java:16 `public void setAppraisedValue(BigDecimal value) {` | FR-016; підтверджено декларацією та javap |
-| docs/class.mmd:40 `getAppraisedValue() BigDecimal` | src/pawnshop/CollateralItem.java:22 `public BigDecimal getAppraisedValue() { return appraisedValue; }` | FR-016; підтверджено декларацією та javap |
-| docs/class.mmd:41 `getId() String` | src/pawnshop/CollateralItem.java:23 `public String getId() { return id; }` | FR-016; підтверджено декларацією та javap |
+| docs/class.mmd:40 `getAppraisedValue() BigDecimal` | src/pawnshop/CollateralItem.java:28 `public BigDecimal getAppraisedValue() { return appraisedValue; }` | FR-016; підтверджено декларацією та javap |
+| docs/class.mmd:41 `getId() String` | src/pawnshop/CollateralItem.java:29 `public String getId() { return id; }` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:44 `String id` | src/pawnshop/LoanAgreement.java:8 `private String id;` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:45 `Borrower borrower` | src/pawnshop/LoanAgreement.java:9 `private Borrower borrower;` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:46 `CollateralItem item` | src/pawnshop/LoanAgreement.java:10 `private CollateralItem item;` | FR-016; підтверджено декларацією та javap |
@@ -46,10 +46,10 @@
 | docs/class.mmd:50 `LocalDate dueDate` | src/pawnshop/LoanAgreement.java:14 `private LocalDate dueDate;` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:51 `String status` | src/pawnshop/LoanAgreement.java:15 `private String status;` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:52 `LoanAgreement(String id, Borrower borrower, CollateralItem item, BigDecimal principal, BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService)` | src/pawnshop/LoanAgreement.java:16 `public LoanAgreement(String id, Borrower borrower, CollateralItem item, BigDecimal principal,                          BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService) {` | FR-016; підтверджено декларацією та javap |
-| docs/class.mmd:53 `prepare() void` | src/pawnshop/LoanAgreement.java:33 `public void prepare() {` | FR-016; підтверджено декларацією та javap |
-| docs/class.mmd:54 `activate() void` | src/pawnshop/LoanAgreement.java:39 `public void activate() {` | FR-016; підтверджено декларацією та javap |
-| docs/class.mmd:55 `redeem(BigDecimal payment) void` | src/pawnshop/LoanAgreement.java:43 `public void redeem(BigDecimal payment) {` | FR-016; підтверджено декларацією та javap |
-| docs/class.mmd:56 `extend(LocalDate newDueDate) void` | src/pawnshop/LoanAgreement.java:51 `public void extend(LocalDate newDueDate) {` | FR-016; підтверджено декларацією та javap |
+| docs/class.mmd:53 `prepare() void` | src/pawnshop/LoanAgreement.java:46 `public void prepare() {` | FR-016; підтверджено декларацією та javap |
+| docs/class.mmd:54 `activate() void` | src/pawnshop/LoanAgreement.java:52 `public void activate() {` | FR-016; підтверджено декларацією та javap |
+| docs/class.mmd:55 `redeem(BigDecimal payment) void` | src/pawnshop/LoanAgreement.java:56 `public void redeem(BigDecimal payment) {` | FR-016; підтверджено декларацією та javap |
+| docs/class.mmd:56 `extend(LocalDate newDueDate) void` | src/pawnshop/LoanAgreement.java:71 `public void extend(LocalDate newDueDate) {` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:59 `Set~String~ stolenItemIds` | src/pawnshop/StolenItemCheckService.java:7 `private Set<String> stolenItemIds;` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:60 `StolenItemCheckService(Set~String~ stolenItemIds)` | src/pawnshop/StolenItemCheckService.java:8 `public StolenItemCheckService(Set<String> stolenItemIds) {` | FR-016; підтверджено декларацією та javap |
 | docs/class.mmd:61 `isStolen(CollateralItem item) boolean` | src/pawnshop/StolenItemCheckService.java:12 `@Override public boolean isStolen(CollateralItem item) {` | FR-016; підтверджено декларацією та javap |
@@ -87,8 +87,8 @@
 | src/pawnshop/CollateralItem.java:9 | `private BigDecimal appraisedValue;` | class: CollateralItem; CRC CollateralItem!A3:B6; FR-016/017; підтверджено |
 | src/pawnshop/CollateralItem.java:10 | `public CollateralItem(String id, String description) {` | class: CollateralItem; CRC CollateralItem!A3:B6; FR-016/017; підтверджено |
 | src/pawnshop/CollateralItem.java:16 | `public void setAppraisedValue(BigDecimal value) {` | class: CollateralItem; CRC CollateralItem!A3:B6; FR-016/017; підтверджено |
-| src/pawnshop/CollateralItem.java:22 | `public BigDecimal getAppraisedValue() { return appraisedValue; }` | class: CollateralItem; CRC CollateralItem!A3:B6; FR-016/017; підтверджено |
-| src/pawnshop/CollateralItem.java:23 | `public String getId() { return id; }` | class: CollateralItem; CRC CollateralItem!A3:B6; FR-016/017; підтверджено |
+| src/pawnshop/CollateralItem.java:28 | `public BigDecimal getAppraisedValue() { return appraisedValue; }` | class: CollateralItem; CRC CollateralItem!A3:B6; FR-016/017; підтверджено |
+| src/pawnshop/CollateralItem.java:29 | `public String getId() { return id; }` | class: CollateralItem; CRC CollateralItem!A3:B6; FR-016/017; підтверджено |
 | src/pawnshop/ICollateralAppraisal.java:5 | `public interface ICollateralAppraisal {` | class: ICollateralAppraisal; CRC ICollateralAppraisal!A3:B5; FR-016/017; підтверджено |
 | src/pawnshop/ICollateralAppraisal.java:6 | `BigDecimal appraise(CollateralItem item);` | class: ICollateralAppraisal; CRC ICollateralAppraisal!A3:B5; FR-016/017; підтверджено |
 | src/pawnshop/ICollateralAppraisal.java:7 | `BigDecimal appraise(CollateralItem item, BigDecimal proposedValue);` | class: ICollateralAppraisal; CRC ICollateralAppraisal!A3:B5; FR-016/017; підтверджено |
@@ -103,14 +103,14 @@
 | src/pawnshop/LoanAgreement.java:14 | `private LocalDate dueDate;` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
 | src/pawnshop/LoanAgreement.java:15 | `private String status;` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
 | src/pawnshop/LoanAgreement.java:16 | `public LoanAgreement(String id, Borrower borrower, CollateralItem item, BigDecimal principal,` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
-| src/pawnshop/LoanAgreement.java:33 | `public void prepare() {` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
-| src/pawnshop/LoanAgreement.java:39 | `public void activate() {` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
-| src/pawnshop/LoanAgreement.java:43 | `public void redeem(BigDecimal payment) {` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
-| src/pawnshop/LoanAgreement.java:51 | `public void extend(LocalDate newDueDate) {` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
-| src/pawnshop/LoanAgreement.java:57 | `String getId() { return id; }` | I2: однойменний атрибут class; CRC LoanAgreement!A3, Cashier!A7; FR-010/016; підтверджено |
-| src/pawnshop/LoanAgreement.java:58 | `BigDecimal getPrincipal() { return principal; }` | I2: однойменний атрибут class; CRC LoanAgreement!A3, Cashier!A7; FR-010/016; підтверджено |
-| src/pawnshop/LoanAgreement.java:59 | `BigDecimal getRepaymentAmount() { return repaymentAmount; }` | I2: однойменний атрибут class; CRC LoanAgreement!A3, Cashier!A7; FR-010/016; підтверджено |
-| src/pawnshop/LoanAgreement.java:60 | `LocalDate getDueDate() { return dueDate; }` | I2: однойменний атрибут class; CRC LoanAgreement!A3, Cashier!A7; FR-010/016; підтверджено |
+| src/pawnshop/LoanAgreement.java:46 | `public void prepare() {` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
+| src/pawnshop/LoanAgreement.java:52 | `public void activate() {` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
+| src/pawnshop/LoanAgreement.java:56 | `public void redeem(BigDecimal payment) {` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
+| src/pawnshop/LoanAgreement.java:71 | `public void extend(LocalDate newDueDate) {` | class: LoanAgreement; CRC LoanAgreement!A3:B8; FR-016/017; підтверджено |
+| src/pawnshop/LoanAgreement.java:80 | `String getId() { return id; }` | I2: однойменний атрибут class; CRC LoanAgreement!A3, Cashier!A7; FR-010/016; підтверджено |
+| src/pawnshop/LoanAgreement.java:81 | `BigDecimal getPrincipal() { return principal; }` | I2: однойменний атрибут class; CRC LoanAgreement!A3, Cashier!A7; FR-010/016; підтверджено |
+| src/pawnshop/LoanAgreement.java:82 | `BigDecimal getRepaymentAmount() { return repaymentAmount; }` | I2: однойменний атрибут class; CRC LoanAgreement!A3, Cashier!A7; FR-010/016; підтверджено |
+| src/pawnshop/LoanAgreement.java:83 | `LocalDate getDueDate() { return dueDate; }` | I2: однойменний атрибут class; CRC LoanAgreement!A3, Cashier!A7; FR-010/016; підтверджено |
 | src/pawnshop/Main.java:11 | `public class Main {` | class/sequence: технічний складальник, залежності й набори id; FR-011/018; підтверджено |
 | src/pawnshop/Main.java:12 | `private Set<String> createdItemIds = new HashSet<>();` | class/sequence: технічний складальник, залежності й набори id; FR-011/018; підтверджено |
 | src/pawnshop/Main.java:13 | `private Set<String> assignedItemIds = new HashSet<>();` | class/sequence: технічний складальник, залежності й набори id; FR-011/018; підтверджено |
@@ -134,14 +134,16 @@
 | src/pawnshop/Main.java:135 | `private void unchanged(LoanAgreement agreement, Class<? extends RuntimeException> type, String reason, Runnable action) {` | state: заборони; FR-009; підтверджено |
 | src/pawnshop/Main.java:141 | `private long occurrences(String text, String part) { return text.split(java.util.regex.Pattern.quote(part), -1).length - 1; }` | sequence: одноразові фінансові дії; SC-003; підтверджено |
 | src/pawnshop/Main.java:143 | `private void verify() {` | state: усі умови; SC-002; підтверджено |
-| src/pawnshop/Main.java:155 | `private void verifyItems() {` | class/CRC Appraiser, CollateralItem; FR-002/003/004/018; підтверджено |
-| src/pawnshop/Main.java:185 | `@Override public BigDecimal appraise(CollateralItem i) { return appraise(i, money("900")); }` | class/sequence: технічний складальник, залежності й набори id; FR-011/018; підтверджено |
-| src/pawnshop/Main.java:186 | `@Override public BigDecimal appraise(CollateralItem i, BigDecimal value) { i.setAppraisedValue(value); return i.getAppraisedValue(); }` | class/sequence: технічний складальник, залежності й набори id; FR-011/018; підтверджено |
-| src/pawnshop/Main.java:206 | `private void verifyAgreements() {` | class/CRC LoanAgreement; FR-004/005/018; підтверджено |
-| src/pawnshop/Main.java:232 | `@Override public boolean isStolen(CollateralItem i) { throw new IllegalStateException("Контрольована незавершена перевірка"); }` | class/sequence: технічний складальник, залежності й набори id; FR-011/018; підтверджено |
-| src/pawnshop/Main.java:238 | `private void verifyRedemption() {` | state: Active → Redeemed; FR-007; підтверджено |
-| src/pawnshop/Main.java:253 | `private void verifyExtension() {` | state: Active → Active; FR-008; підтверджено |
-| src/pawnshop/Main.java:268 | `private void verifyStates() {` | state: п’ять станів, заборони; FR-009; підтверджено |
+| src/pawnshop/Main.java:157 | `private void verifyRefusalMessages() {` | console: зміст відмов; FR-009/010, SC-006, T055; підтверджено |
+| src/pawnshop/Main.java:223 | `private void refusal(LoanAgreement agreement, Class<? extends RuntimeException> type,` | console: сутність, числа, стан і причина відмови; T055; підтверджено |
+| src/pawnshop/Main.java:232 | `private void verifyItems() {` | class/CRC Appraiser, CollateralItem; FR-002/003/004/018; підтверджено |
+| src/pawnshop/Main.java:262 | `@Override public BigDecimal appraise(CollateralItem i) { return appraise(i, money("900")); }` | class/sequence: технічний складальник, залежності й набори id; FR-011/018; підтверджено |
+| src/pawnshop/Main.java:263 | `@Override public BigDecimal appraise(CollateralItem i, BigDecimal value) { i.setAppraisedValue(value); return i.getAppraisedValue(); }` | class/sequence: технічний складальник, залежності й набори id; FR-011/018; підтверджено |
+| src/pawnshop/Main.java:283 | `private void verifyAgreements() {` | class/CRC LoanAgreement; FR-004/005/018; підтверджено |
+| src/pawnshop/Main.java:309 | `@Override public boolean isStolen(CollateralItem i) { throw new IllegalStateException("Контрольована незавершена перевірка"); }` | class/sequence: технічний складальник, залежності й набори id; FR-011/018; підтверджено |
+| src/pawnshop/Main.java:315 | `private void verifyRedemption() {` | state: Active → Redeemed; FR-007; підтверджено |
+| src/pawnshop/Main.java:330 | `private void verifyExtension() {` | state: Active → Active; FR-008; підтверджено |
+| src/pawnshop/Main.java:345 | `private void verifyStates() {` | state: п’ять станів, заборони; FR-009; підтверджено |
 | src/pawnshop/PawnshopParticipant.java:4 | `public abstract class PawnshopParticipant {` | class: PawnshopParticipant; CRC PawnshopParticipant!A3:B5; FR-016/017; підтверджено |
 | src/pawnshop/PawnshopParticipant.java:5 | `private String id;` | class: PawnshopParticipant; CRC PawnshopParticipant!A3:B5; FR-016/017; підтверджено |
 | src/pawnshop/PawnshopParticipant.java:6 | `private String name;` | class: PawnshopParticipant; CRC PawnshopParticipant!A3:B5; FR-016/017; підтверджено |
@@ -193,7 +195,7 @@
 | CollateralItem!B3: LoanAgreement — композиційний власник: одна річ у договорі, 0..1 власника речі. | src/pawnshop/CollateralItem.java:6, LoanAgreement.java | підтверджено; FR-013/017, декларації, all/verify |
 | CollateralItem!A4: setAppraisedValue(value) — приймати лише додатну заставну вартість. | src/pawnshop/CollateralItem.java:16 | підтверджено; FR-013/017, декларації, all/verify |
 | CollateralItem!B4: Borrower — подає річ; Cashier — передає її на оцінювання (вхідні залежності). | src/pawnshop/CollateralItem.java:6, Borrower.java, Cashier.java | підтверджено; FR-013/017, декларації, all/verify |
-| CollateralItem!A5: getAppraisedValue(): BigDecimal та getId(): String — надавати оцінку й ідентифікатор. | src/pawnshop/CollateralItem.java:22, src/pawnshop/CollateralItem.java:23 | підтверджено; FR-013/017, декларації, all/verify |
+| CollateralItem!A5: getAppraisedValue(): BigDecimal та getId(): String — надавати оцінку й ідентифікатор. | src/pawnshop/CollateralItem.java:28, src/pawnshop/CollateralItem.java:29 | підтверджено; FR-013/017, декларації, all/verify |
 | CollateralItem!B5: Appraiser та ICollateralAppraisal — запис оцінки й параметр контракту оцінювання. | src/pawnshop/CollateralItem.java:6, Appraiser.java, ICollateralAppraisal.java | підтверджено; FR-013/017, декларації, all/verify |
 | CollateralItem!A6: Бути об’єктом застави не більш ніж одного договору. Повернення речі не означає фізичне знищення. | src/pawnshop/CollateralItem.java:6 | підтверджено; FR-013/017, декларації, all/verify |
 | CollateralItem!B6: StolenItemCheckService та IStolenItemCheck — локальна перевірка і параметр її контракту. | src/pawnshop/CollateralItem.java:6, IStolenItemCheck.java, StolenItemCheckService.java | підтверджено; FR-013/017, декларації, all/verify |
@@ -201,11 +203,11 @@
 | LoanAgreement!B3: Borrower — один позичальник договору; позичальник може мати 0..* договорів. | src/pawnshop/LoanAgreement.java:7, Borrower.java | підтверджено; FR-013/017, декларації, all/verify |
 | LoanAgreement!A4: Перевіряти оцінку, 0 < principal ≤ оцінки, repaymentAmount ≥ principal, строк і залежності. Початковий статус Draft. | src/pawnshop/LoanAgreement.java:7 | підтверджено; FR-013/017, декларації, all/verify |
 | LoanAgreement!B4: CollateralItem — одна складова композиції; складальник сценарію забороняє подвійного власника. | src/pawnshop/LoanAgreement.java:7, CollateralItem.java | підтверджено; FR-013/017, декларації, all/verify |
-| LoanAgreement!A5: prepare() — перевіряти річ через isStolen: false переводить у Ready, true — у Rejected без виплати. | src/pawnshop/LoanAgreement.java:33 | підтверджено; FR-013/017, декларації, all/verify |
+| LoanAgreement!A5: prepare() — перевіряти річ через isStolen: false переводить у Ready, true — у Rejected без виплати. | src/pawnshop/LoanAgreement.java:46 | підтверджено; FR-013/017, декларації, all/verify |
 | LoanAgreement!B5: IStolenItemCheck — асоціація checkService, передана конструктором, виклик isStolen до видачі. | src/pawnshop/LoanAgreement.java:7, IStolenItemCheck.java | підтверджено; FR-013/017, декларації, all/verify |
-| LoanAgreement!A6: activate() — лише з Ready переводити в Active, блокувати повторну видачу. | src/pawnshop/LoanAgreement.java:39 | підтверджено; FR-013/017, декларації, all/verify |
+| LoanAgreement!A6: activate() — лише з Ready переводити в Active, блокувати повторну видачу. | src/pawnshop/LoanAgreement.java:52 | підтверджено; FR-013/017, декларації, all/verify |
 | LoanAgreement!B6: StolenItemCheckService — лише опосередкована співпраця через IStolenItemCheck, без прямого створення чи залежності від конкретного класу. | src/pawnshop/LoanAgreement.java:7, IStolenItemCheck.java, StolenItemCheckService.java | підтверджено; FR-013/017, декларації, all/verify |
-| LoanAgreement!A7: redeem(payment) — лише в Active за повного погашення переводити в Redeemed; extend(newDueDate) — залишати Active з пізнішим строком. | src/pawnshop/LoanAgreement.java:43, src/pawnshop/LoanAgreement.java:51 | підтверджено; FR-013/017, декларації, all/verify |
+| LoanAgreement!A7: redeem(payment) — лише в Active за повного погашення переводити в Redeemed; extend(newDueDate) — залишати Active з пізнішим строком. | src/pawnshop/LoanAgreement.java:56, src/pawnshop/LoanAgreement.java:71 | підтверджено; FR-013/017, декларації, all/verify |
 | LoanAgreement!B7: Cashier — викликає операції договору й імітує фінансові дії після їх успіху (вхідна залежність). | src/pawnshop/LoanAgreement.java:7, Cashier.java | підтверджено; FR-013/017, декларації, all/verify |
 | LoanAgreement!A8: Відхиляти неповний платіж, неправильний строк і дії після завершення без зміни стану. SRP: фінансові консольні повідомлення залишати касиру. | src/pawnshop/LoanAgreement.java:7 | підтверджено; FR-013/017, декларації, all/verify |
 | LoanAgreement!B8: Borrower — передає договір у запитах на викуп і продовження (вхідна залежність). | src/pawnshop/LoanAgreement.java:7, Borrower.java | підтверджено; FR-013/017, декларації, all/verify |
@@ -317,7 +319,9 @@
 | src/pawnshop/Appraiser.java:12 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Appraiser.java:13 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Borrower.java:11 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Borrower.java:14 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Borrower.java:15 | `redeemItem` | class/sequence: операція redeemItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Borrower.java:18 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Borrower.java:19 | `extendAgreement` | class/sequence: операція extendAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Cashier.java:14 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Cashier.java:17 | `prepare` | class/sequence: операція prepare; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
@@ -332,9 +336,12 @@
 | src/pawnshop/Cashier.java:33 | `extend` | class/sequence: операція extend; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Cashier.java:34 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Cashier.java:34 | `getDueDate` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
-| src/pawnshop/LoanAgreement.java:21 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/LoanAgreement.java:27 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/LoanAgreement.java:35 | `isStolen` | class/sequence: операція isStolen; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/LoanAgreement.java:28 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/LoanAgreement.java:34 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/LoanAgreement.java:40 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/LoanAgreement.java:48 | `isStolen` | class/sequence: операція isStolen; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/LoanAgreement.java:50 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:51 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Main.java:51 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Main.java:53 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Main.java:58 | `submitItem` | class/sequence: операція submitItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
@@ -360,56 +367,75 @@
 | src/pawnshop/Main.java:94 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Main.java:95 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Main.java:96 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:163 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:164 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:166 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:168 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:170 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:171 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:172 | `setAppraisedValue` | class/sequence: операція setAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:173 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:175 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:176 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:177 | `submitItem` | class/sequence: операція submitItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:164 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:165 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:169 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:170 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:173 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:174 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:177 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:178 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/Main.java:181 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:182 | `isStolen` | class/sequence: операція isStolen; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:183 | `isStolen` | class/sequence: операція isStolen; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:186 | `setAppraisedValue` | class/sequence: операція setAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:186 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:189 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:202 | `getRole` | class/sequence: операція getRole; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:202 | `getRole` | class/sequence: операція getRole; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:210 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:226 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:228 | `getPrincipal` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
-| src/pawnshop/Main.java:228 | `getRepaymentAmount` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
-| src/pawnshop/Main.java:230 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:235 | `prepareAgreement` | class/sequence: операція prepareAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:236 | `issueFunds` | class/sequence: операція issueFunds; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:242 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:243 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:247 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:256 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:257 | `getPrincipal` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
-| src/pawnshop/Main.java:257 | `getRepaymentAmount` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
-| src/pawnshop/Main.java:259 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:260 | `getDueDate` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
-| src/pawnshop/Main.java:261 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:262 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:264 | `getDueDate` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
-| src/pawnshop/Main.java:265 | `getPrincipal` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
-| src/pawnshop/Main.java:265 | `getRepaymentAmount` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
-| src/pawnshop/Main.java:266 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:271 | `prepareAgreement` | class/sequence: операція prepareAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:272 | `issueFunds` | class/sequence: операція issueFunds; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:274 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:275 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:278 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:279 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:280 | `prepareAgreement` | class/sequence: операція prepareAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:281 | `issueFunds` | class/sequence: операція issueFunds; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:282 | `redeemItem` | class/sequence: операція redeemItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
-| src/pawnshop/Main.java:283 | `extendAgreement` | class/sequence: операція extendAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:183 | `prepareAgreement` | class/sequence: операція prepareAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:185 | `issueFunds` | class/sequence: операція issueFunds; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:188 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:191 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:196 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:198 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:207 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:216 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:217 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:218 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:240 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:241 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:243 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:245 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:247 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:248 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:249 | `setAppraisedValue` | class/sequence: операція setAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:250 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:252 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:253 | `appraise` | class/sequence: операція appraise; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:254 | `submitItem` | class/sequence: операція submitItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:258 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:259 | `isStolen` | class/sequence: операція isStolen; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:260 | `isStolen` | class/sequence: операція isStolen; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:263 | `setAppraisedValue` | class/sequence: операція setAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:263 | `getAppraisedValue` | class/sequence: операція getAppraisedValue; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:266 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:279 | `getRole` | class/sequence: операція getRole; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:279 | `getRole` | class/sequence: операція getRole; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:287 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:303 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:305 | `getPrincipal` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
+| src/pawnshop/Main.java:305 | `getRepaymentAmount` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
+| src/pawnshop/Main.java:307 | `appraiseItem` | class/sequence: операція appraiseItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:312 | `prepareAgreement` | class/sequence: операція prepareAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:313 | `issueFunds` | class/sequence: операція issueFunds; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:319 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:320 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:324 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:333 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:334 | `getPrincipal` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
+| src/pawnshop/Main.java:334 | `getRepaymentAmount` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
+| src/pawnshop/Main.java:336 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:337 | `getDueDate` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
+| src/pawnshop/Main.java:338 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:339 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:341 | `getDueDate` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
+| src/pawnshop/Main.java:342 | `getPrincipal` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
+| src/pawnshop/Main.java:342 | `getRepaymentAmount` | I2: атрибут LoanAgreement і CRC Cashier!A7; підтверджено, all/verify |
+| src/pawnshop/Main.java:343 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:348 | `prepareAgreement` | class/sequence: операція prepareAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:349 | `issueFunds` | class/sequence: операція issueFunds; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:351 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:352 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:355 | `requestRedemption` | class/sequence: операція requestRedemption; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:356 | `requestExtension` | class/sequence: операція requestExtension; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:357 | `prepareAgreement` | class/sequence: операція prepareAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:358 | `issueFunds` | class/sequence: операція issueFunds; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:359 | `redeemItem` | class/sequence: операція redeemItem; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
+| src/pawnshop/Main.java:360 | `extendAgreement` | class/sequence: операція extendAgreement; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/StolenItemCheckService.java:14 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 | src/pawnshop/StolenItemCheckService.java:15 | `getId` | class/sequence: операція getId; CRC відповідного типу, таблиці вище; підтверджено, all/verify |
 
@@ -439,4 +465,8 @@
 
 ## Підсумок
 
-Вихідних UML-членів: 48; декларацій коду у зворотному переліку: 91; бізнес-викликів: 100; непорожніх CRC-клітинок обов’язків/співпраці: 67. Охоплено 5/5 джерел і 9/9 карток. У наведеному інвентарі неперевірених елементів — 0, невирішених розбіжностей — 0. Висновок про відповідність стосується навчального обсягу й погодженої деталізації I2/N1; оригінальні UML не містять додаткових getters.
+Вихідних UML-членів: 48; декларацій коду у зворотному переліку: 93; бізнес-викликів: 124; непорожніх CRC-клітинок обов’язків/співпраці: 67. Охоплено 5/5 джерел і 9/9 карток. У наведеному інвентарі неперевірених елементів — 0, невирішених розбіжностей — 0. Висновок про відповідність стосується навчального обсягу й погодженої деталізації I2/N1; оригінальні UML не містять додаткових getters.
+
+## T055 — контекст очікуваних відмов
+
+Після F1 фактично пройдено 433 перевірки. Нові verifyRefusalMessages/refusal перевіряють id, стан, суми/дати та причини негативних повідомлень, незмінність даних і відсутність фінансових імітацій. Доказ регресії до виправлення — logs/t055-red.stderr.log (код 1 через відсутній id); після виправлення — logs/t055-verify.stdout.log (код 0). Повний набір кодів та чистий PowerShell — logs/results.json, записи T055. Getters та бізнес-сигнатури збережено; два нові приватні методи Main відображено лише на діаграмі №2. Повідомлення для некоректної точності зберігає початкове число, без округлення. F1 усунено; остаточний висновок converge є окремим наступним етапом.

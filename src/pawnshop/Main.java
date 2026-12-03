@@ -41,14 +41,14 @@ public class Main {
     private BigDecimal money(String value) { return new BigDecimal(value); }
     private LocalDate date(String value) { return LocalDate.parse(value); }
     private CollateralItem createItem(String id, String description) {
-        if (createdItemIds.contains(id)) throw new IllegalStateException("Повторний id речі");
+        if (createdItemIds.contains(id)) throw new IllegalStateException("Повторний id речі; створення; id " + id);
         CollateralItem item = new CollateralItem(id, description);
         createdItemIds.add(id);
         return item;
     }
     private LoanAgreement createAgreement(CollateralItem item, BigDecimal principal,
             BigDecimal repayment, LocalDate due, IStolenItemCheck service) {
-        if (item != null && assignedItemIds.contains(item.getId())) throw new IllegalStateException("Річ уже передано договору");
+        if (item != null && assignedItemIds.contains(item.getId())) throw new IllegalStateException("Річ уже передано договору; нове оформлення; id речі " + item.getId());
         LoanAgreement agreement = new LoanAgreement("L" + (++serial), borrower, item, principal, repayment, due, service);
         assignedItemIds.add(item.getId());
         return agreement;
@@ -141,6 +141,7 @@ public class Main {
     private long occurrences(String text, String part) { return text.split(java.util.regex.Pattern.quote(part), -1).length - 1; }
 
     private void verify() {
+        verifyRefusalMessages();
         verifyItems();
         verifyAgreements();
         verifyRedemption();
@@ -151,6 +152,82 @@ public class Main {
         check(occurrences(output, ": видано ") == 3 && occurrences(output, ": повернено ") == 3
                 && occurrences(output, "погашення виконано") == 3, "По одній фінансовій імітації на успішний цикл");
         System.out.println("Усі перевірки успішні: " + checks);
+    }
+    /** Зміст відмов є контрактом: перевіряємо фактичні числа, сутність і причину. */
+    private void verifyRefusalMessages() {
+        LoanAgreement active = fresh("Active");
+        for (String value : List.of("839", "839.99", "0", "-1", "840.005")) {
+            BigDecimal payment = money(value);
+            String reason = payment.signum() <= 0 ? "Платіж має" : payment.scale() > 2 ? "Частки" : "Платіж менше";
+            String shown = payment.scale() > 2 ? value : payment.setScale(2).toPlainString();
+            refusal(active, IllegalArgumentException.class, reason,
+                    () -> borrower.requestRedemption(cashier, active, payment),
+                    "Договір " + active.getId(), "викуп", "стан Active", "платіж " + shown,
+                    "належить 840.00 грн");
+        }
+        refusal(active, IllegalArgumentException.class, "Платіж має",
+                () -> borrower.requestRedemption(cashier, active, null),
+                "Договір " + active.getId(), "викуп", "платіж не задано", "належить 840.00 грн");
+        for (String value : List.of("2026-12-15", "2026-12-14"))
+            refusal(active, IllegalArgumentException.class, "Новий строк",
+                    () -> borrower.requestExtension(cashier, active, date(value)),
+                    "Договір " + active.getId(), "продовження", "стан Active",
+                    "запитано " + value, "поточний строк 2026-12-15");
+        refusal(active, IllegalArgumentException.class, "Новий строк",
+                () -> borrower.requestExtension(cashier, active, null),
+                "Договір " + active.getId(), "продовження", "запитано не задано", "поточний строк 2026-12-15");
+        for (String state : List.of("Draft", "Ready", "Active", "Rejected", "Redeemed")) {
+            LoanAgreement agreement = fresh(state);
+            String id = "Договір " + agreement.getId();
+            if (!state.equals("Draft")) refusal(agreement, IllegalStateException.class, "Оформлення",
+                    () -> cashier.prepareAgreement(agreement), id, "оформлення", "стан " + state);
+            if (!state.equals("Ready")) refusal(agreement, IllegalStateException.class, "Видача",
+                    () -> cashier.issueFunds(agreement), id, "видача", "стан " + state);
+            if (!state.equals("Active")) {
+                refusal(agreement, IllegalStateException.class, "Викуп",
+                        () -> borrower.requestRedemption(cashier, agreement, money("839")),
+                        id, "викуп", "стан " + state, "платіж 839.00 грн", "належить 840.00 грн");
+                refusal(agreement, IllegalStateException.class, "Продовження",
+                        () -> borrower.requestExtension(cashier, agreement, date("2026-12-14")),
+                        id, "продовження", "стан " + state, "запитано 2026-12-14", "поточний строк 2026-12-15");
+            }
+        }
+        CollateralItem item = createItem("RefusalItem", "Контроль повідомлень");
+        cashier.appraiseItem(item);
+        String appraisal = capture(() -> expect(IllegalArgumentException.class, "Оцінка",
+                () -> appraiser.appraise(item, money("-1"))));
+        check(appraisal.contains("Річ RefusalItem") && appraisal.contains("оцінювання")
+                && appraisal.contains("-1.00 грн"), "Контекст відмови оцінювання");
+        String duplicate = capture(() -> expect(IllegalStateException.class, "Повторний id",
+                () -> createItem("RefusalItem", "Дублікат")));
+        check(duplicate.contains("RefusalItem"), "Контекст дубліката id");
+        String transferred = capture(() -> expect(IllegalStateException.class, "Річ уже",
+                () -> createAgreement((CollateralItem) field(active, "item"), money("800"), money("840"),
+                        date("2026-12-15"), new StolenItemCheckService(Set.of()))));
+        check(transferred.contains(((CollateralItem) field(active, "item")).getId())
+                && transferred.contains("нове оформлення"), "Контекст повторної передачі речі");
+        String terms = capture(() -> expect(IllegalArgumentException.class, "Некоректні суми",
+                () -> new LoanAgreement("RefusedTerms", borrower, item, money("1200"), money("1300"),
+                        date("2026-12-15"), new StolenItemCheckService(Set.of()))));
+        check(terms.contains("Договір RefusedTerms") && terms.contains("Річ RefusalItem")
+                && terms.contains("позика 1200.00 грн") && terms.contains("належна сума 1300.00 грн")
+                && terms.contains("2026-12-15"), "Контекст некоректних умов договору");
+        String missing = capture(() -> expect(IllegalArgumentException.class, "Касира",
+                () -> borrower.requestRedemption(null, active, money("839"))));
+        check(missing.contains("Позичальник " + borrower.getId()) && missing.contains("запит викупу")
+                && missing.contains(active.getId()), "Контекст відсутнього касира");
+        String rejected = capture(() -> fresh("Rejected"));
+        check(rejected.matches("(?s).*Очікувана відмова:.*Договір L[0-9]+.*Річ I[0-9]+.*оформлення.*стан Rejected.*"),
+                "Контекст відмови через викрадення");
+    }
+    private void refusal(LoanAgreement agreement, Class<? extends RuntimeException> type,
+                         String reason, Runnable action, String... required) {
+        List<Object> before = snapshot(agreement);
+        String output = capture(() -> expect(type, reason, action));
+        for (String token : required) check(output.contains(token), "Зміст відмови: " + token);
+        check(before.equals(snapshot(agreement)), "Контекстна відмова зберігає дані");
+        check(!output.contains(": видано ") && !output.contains("погашення виконано") && !output.contains(": повернено "),
+                "Контекстна відмова без фінансових імітацій");
     }
     private void verifyItems() {
         for (String invalid : new String[]{null, "", " ", "a b", "a\tb", "a\u00a0b"})

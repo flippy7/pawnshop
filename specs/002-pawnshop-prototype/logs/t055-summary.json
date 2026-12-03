@@ -1,0 +1,6 @@
+{
+  "checks": 433,
+  "refusal_lines": 7,
+  "codes": "all/default/verify=0, fault=1, invalid/extra=2",
+  "clean_powershell": true
+}
