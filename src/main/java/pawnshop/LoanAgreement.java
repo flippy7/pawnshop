@@ -1,5 +1,6 @@
 package pawnshop;
 
+import com.google.inject.Inject;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
@@ -14,6 +15,17 @@ public class LoanAgreement {
     private LocalDate dueDate;
     private String status;
     private final ICollateralItemStorage storage;
+    /** Незмінні сценарні значення; наявні предметні залежності задає складальник. */
+    public record Parameters(String id, Borrower borrower, CollateralItem item, BigDecimal principal,
+                             BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService) {}
+
+    /** Guice викликає цей конструктор і впроваджує реалізацію інтерфейсу сховища. */
+    @Inject
+    public LoanAgreement(Parameters parameters, ICollateralItemStorage storage) {
+        this(parameters.id(), parameters.borrower(), parameters.item(), parameters.principal(),
+                parameters.repaymentAmount(), parameters.dueDate(), parameters.checkService(), storage);
+    }
+
     public LoanAgreement(String id, Borrower borrower, CollateralItem item, BigDecimal principal,
                          BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService,
                          ICollateralItemStorage storage) {

@@ -207,14 +207,23 @@ public class PersistenceVerification {
             protected void configure() { bind(ICollateralItemStorage.class).toInstance(spy); }
         });
         var borrower = new Borrower("b", "Ім'я");
-        check(fails(() -> new AgreementModule("null", borrower, item("null-direct", "Річ", "1000"),
-                new BigDecimal("800"), new BigDecimal("840"), java.time.LocalDate.of(2026,12,15), x -> false)
-                .provideLoanAgreement(null)) instanceof IllegalArgumentException, "Сам конструктор договору відхиляє null storage");
+        check(fails(() -> new LoanAgreement(new LoanAgreement.Parameters("null", borrower,
+                item("null-direct", "Річ", "1000"), new BigDecimal("800"), new BigDecimal("840"),
+                java.time.LocalDate.of(2026,12,15), x -> false), null)) instanceof IllegalArgumentException,
+                "Сам конструктор договору відхиляє null storage");
         for (String state : List.of("Draft", "Ready", "Active", "Rejected", "Redeemed")) {
             var i = item(state, "Річ", "1000");
             var module = new AgreementModule(state, borrower, i, new BigDecimal("800"), new BigDecimal("840"),
                     java.time.LocalDate.of(2026, 12, 15), x -> state.equals("Rejected"));
             var child = rootInjector.createChildInjector(module);
+            if (state.equals("Draft")) {
+                var constructor = LoanAgreement.class.getConstructor(LoanAgreement.Parameters.class, ICollateralItemStorage.class);
+                check(constructor.isAnnotationPresent(com.google.inject.Inject.class), "Конструктор договору позначено @Inject");
+                var binding = child.getBinding(LoanAgreement.class);
+                check(binding instanceof com.google.inject.spi.ConstructorBinding<?> cb
+                        && cb.getConstructor().getMember().equals(constructor),
+                        "Guice справді використовує @Inject-конструктор договору, без provider-обходу");
+            }
             var a = child.getInstance(LoanAgreement.class);
             var other = child.getInstance(LoanAgreement.class);
             check(a != other && field(a, "storage") == spy, "Несинглтонний договір і спільний сервіс " + state);

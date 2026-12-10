@@ -50,7 +50,7 @@ HTML містить весь прочитаний набір, українськ
 
 ## Модель і перевірки
 
-Договір отримує ICollateralItemStorage через конструктор. PawnshopModule прив'язує SQLite-сервіс і надає Connection; AgreementModule створює окремий договір із незмінними сценарними аргументами через дочірній Injector. Оцінювання та перевірка викрадення передаються вручну. SQL зосереджено лише у сервісі збереження.
+Договір отримує ICollateralItemStorage через конструктор. PawnshopModule прив'язує SQLite-сервіс і надає Connection; AgreementModule прив’язує готові сценарні Parameters і LoanAgreement без scope у дочірньому Injector. Guice викликає @Inject LoanAgreement(Parameters, ICollateralItemStorage), який передає перевірки чинному конструктору. Provider створення договору відсутній. Оцінювання та перевірка викрадення передаються вручну. SQL зосереджено лише у сервісі збереження.
 
 [Класи](docs/class.mmd), [послідовність](docs/sequence.mmd), [стани](docs/state.mmd), [варіанти використання](docs/usecase.puml), [CRC](docs/crc.xlsx). [Специфікація 003](specs/003-sqlite-guice-persistence/spec.md), [завдання](specs/003-sqlite-guice-persistence/tasks.md), [приймання](specs/003-sqlite-guice-persistence/validation.md), [журнали](specs/003-sqlite-guice-persistence/logs/).
 

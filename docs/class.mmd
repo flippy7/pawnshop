@@ -51,6 +51,7 @@ class LoanAgreement {
   -LocalDate dueDate
   -String status
   -ICollateralItemStorage storage
+  +LoanAgreement(LoanAgreementParameters parameters, ICollateralItemStorage storage)
   +LoanAgreement(String id, Borrower borrower, CollateralItem item, BigDecimal principal, BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService, ICollateralItemStorage storage)
   +saveCollateralItem() void
   ~getId() String
@@ -125,11 +126,13 @@ class PawnshopModule {
 }
 class AgreementModule {
   +AgreementModule(String id, Borrower borrower, CollateralItem item, BigDecimal principal, BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService)
-  ~provideLoanAgreement(ICollateralItemStorage storage) LoanAgreement
+  -LoanAgreementParameters parameters
+  #configure() void
 }
 class Main {
   -Injector injector
   -ICollateralItemStorage storage
+  +LoanAgreement(LoanAgreementParameters parameters, ICollateralItemStorage storage)
   -List~LoanAgreement~ agreements
   +main(String[] args)$ void
   ~run(String mode) void
@@ -145,11 +148,13 @@ class CollateralHtmlReport {
 AbstractModule <|-- PawnshopModule
 AbstractModule <|-- AgreementModule
 ICollateralItemStorage <|.. SqliteCollateralItemStorage
-LoanAgreement --> ICollateralItemStorage : Constructor Injection
+LoanAgreement --> ICollateralItemStorage : Inject Constructor Injection
 SqliteCollateralItemStorage --> Connection : Constructor Injection
 PawnshopModule ..> ICollateralItemStorage : binding до SQLite singleton
 PawnshopModule ..> Connection : нестатичний Provides Singleton і закриття
-AgreementModule ..> LoanAgreement : нестатичний Provides без singleton
+AgreementModule ..> LoanAgreement : binding без scope
+AgreementModule --> LoanAgreementParameters : toInstance
+LoanAgreement ..> LoanAgreementParameters : параметри Inject-конструктора
 Main ..> PawnshopModule : ресурсний блок
 Main ..> AgreementModule : сценарні значення
 Main ..> Guice : createInjector
@@ -160,3 +165,16 @@ Main ..> CollateralHtmlReport : повний результат читання
 CollateralHtmlReport ..> CollateralItem : тільки дані прочитаних речей
 note for SqliteCollateralItemStorage "SQL і PRAGMA тільки тут: integrity_check, метадані, DDL, UPSERT, повне читання.<br/>Одна транзакція callback, commit/rollback; невизначеність закриває Connection без auto-commit."
 note for CollateralHtmlReport "SRP: екранування, порядок Unicode code points, UTF-8 HTML.<br/>Тимчасовий файл і атомарна заміна, без SQL та Guice."
+
+class LoanAgreementParameters {
+  <<record>>
+  +String id
+  +Borrower borrower
+  +CollateralItem item
+  +BigDecimal principal
+  +BigDecimal repaymentAmount
+  +LocalDate dueDate
+  +IStolenItemCheck checkService
+}
+note for LoanAgreementParameters "Вкладений record LoanAgreement.Parameters.<br/>Готові сценарні значення задає складальник, старі сервіси не мають Guice bindings."
+note for LoanAgreement "Inject-конструктор приймає Parameters і ICollateralItemStorage.<br/>Його фактично викликає Guice, без provider-створення договору."

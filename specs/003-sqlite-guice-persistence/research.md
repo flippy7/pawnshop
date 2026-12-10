@@ -17,9 +17,9 @@
 
 ## 2. Guice та сценарні аргументи
 
-**Рішення**: кореневий PawnshopModule прив'язує тільки новий storage та надає singleton Connection. Для кожного договору — AgreementModule із незмінними сценарними аргументами та дочірній Injector. Нестатичний @Provides LoanAgreement отримує storage від Guice й вручну передає всі аргументи у звичайний конструктор. Складальник викликає injector.getInstance(LoanAgreement.class).
+**Рішення**: кореневий PawnshopModule прив'язує тільки новий storage та надає singleton Connection. Для кожного договору — AgreementModule із незмінними сценарними аргументами та дочірній Injector. Модуль прив’язує LoanAgreement.Parameters через toInstance і явно LoanAgreement без scope. Guice безпосередньо викликає @Inject LoanAgreement(Parameters, ICollateralItemStorage). Складальник викликає injector.getInstance(LoanAgreement.class).
 
-**Обґрунтування**: provider дозволяє створювати об'єкти зі сценарними значеннями. Дочірні Injector мають окремі прив'язки договорів і спільний успадкований сервіс; договір не singleton. Це проєктне застосування [Guice @Provides](https://github.com/google/guice/wiki/ProvidesMethods). Constructor Injection не вимагає анотації Inject, якщо конструктор викликається provider.
+**Обґрунтування**: після уточнення користувача від 2026-12-11 потрібний фактичний виклик @Inject-конструктора доменного договору. Незмінний вкладений record об’єднує сім сценарних значень без додаткової бібліотеки й bindings старих сервісів. Дочірні Injector ізолюють ці значення та успадковують спільне сховище. Механізм відповідає [Guice Constructor Injection](https://github.com/google/guice/wiki/Injections#constructor-injection).
 
 **Розглянуті альтернативи**: bindings старих залежностей розширюють FR-008–FR-009; mutable context/ThreadLocal приховує залежності; AssistedInject додає бібліотеку; окремі з'єднання для договорів ускладнюють транзакцію; new у складальнику порушує FR-009.
 

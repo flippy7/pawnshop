@@ -53,12 +53,13 @@ sequenceDiagram
     Note over b,s: Складальник перевіряє виключне володіння річчю і створює договір.<br/>Передумови: principal додатна і не перевищує оцінку, repaymentAmount ≥ principal,<br/>коректний строк, borrower, item та checkService наявні.<br/>Інакше чернетка не створюється, подвійна передача речі заборонена.
     m->>am: new AgreementModule(id, b, i, principal, repaymentAmount, dueDate, s)
     m->>root: createChildInjector(am)
+    root->>am: configure(): Parameters toInstance, binding LoanAgreement
     root-->>m: child Injector
     m->>child: getInstance(LoanAgreement.class)
-    child->>am: provideLoanAgreement(ICollateralItemStorage storage)
+    child->>root: отримати спільний ICollateralItemStorage
     create participant l as l: LoanAgreement
-    am->>l: new LoanAgreement(id, b, i, principal, repaymentAmount, dueDate, s, storage)
-    Note over am,l: Constructor Injection, договір не singleton, storage спільний.<br/>Реєстр містить лише успішно створені договори, включно з Rejected.
+    child->>l: Inject LoanAgreement(Parameters, ICollateralItemStorage)
+    Note over child,l: Guice викликає Inject-конструктор, договір не singleton, storage спільний.<br/>Реєстр містить лише успішно створені договори, включно з Rejected.
     c->>c: prepareAgreement(l)
     c->>l: prepare()
     l->>s: isStolen(i)

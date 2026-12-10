@@ -1,0 +1,28 @@
+COMMAND: python specs/003-sqlite-guice-persistence/logs/audit.py
+warning: in the working copy of 'docs/practice3/class.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/practice3/sequence.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'specs/003-sqlite-guice-persistence/validation.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/pawnshop/AgreementModule.java', LF will be replaced by CRLF the next time Git touches it
+target/pawnshop.db
+PASS завдання T001–T035: 35/35 виконано після перевірки
+PASS локальні посилання: README.md
+PASS локальні посилання: specs/003-sqlite-guice-persistence/quickstart.md
+PASS локальні посилання: specs/003-sqlite-guice-persistence/validation.md
+PASS локальні посилання: specs/003-sqlite-guice-persistence/tasks.md
+PASS чекліст persistence.md: 30/30
+PASS чекліст requirements.md: 16/16
+PASS незмінна поведінка перенесеного типу: Appraiser
+PASS незмінна поведінка перенесеного типу: Borrower
+PASS незмінна поведінка перенесеного типу: Cashier
+PASS незмінна поведінка перенесеного типу: ICollateralAppraisal
+PASS незмінна поведінка перенесеного типу: IStolenItemCheck
+PASS незмінна поведінка перенесеного типу: PawnshopParticipant
+PASS незмінна поведінка перенесеного типу: StolenItemCheckService
+PASS 15 виробничих типів, SQL лише в сервісі, договори створює Guice через Inject-конструктор
+PASS SQL-фікстури лише у VerificationStorageService, поза тестовим сценарієм
+PASS pom.xml синтаксично коректний
+PASS git diff --check; target не відстежується; журнали 003 не ігноруються
+PASS історичні 001/002 та інші матеріали docs не змінено
+PASS pre/post hooks відсутні: .specify/extensions.yml не існує
+PASS @Inject-конструктор договору, provider-обходу немає
+EXIT CODE: 0
