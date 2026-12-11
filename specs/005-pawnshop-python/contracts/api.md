@@ -1,0 +1,3 @@
+# Контракт005
+Успадковується004/contracts/api.md та004кодбезновихмаршрутів:
+GET/api/pawnshop200:{success:true,items:[{id,description,appraisedValue}],message};POST201;PUT/api/pawnshop/{id}200;DELETE/api/pawnshop/{id}200. Длязмін{success,message}. VALIDATION400,NOT_FOUND404,FORBIDDEN409,STORAGE_ERROR500. ТочніукраїнськіповідомленняберутьсязlegacyLoanAgreement. НеправильнетілоJSON/null/масив/невідомийтипвідомогополяпередаєтьсяякпорожнійвхід;unknownполяігноруються. GETзбійнепідміняєтьсяуспішнимпорожнімсписком. IDшляхуURLdecodeвебфреймворком,bodyidнезмінний. Статичнімаршрути/іфайлівбеззмін. ТестовікейсиохоплюютькоженмаршрутплюспрямиймодельнийFORBIDDEN.
