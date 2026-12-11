@@ -1,4 +1,4 @@
-package pawnshop;
+package pawnshop.model;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -7,6 +7,17 @@ public class CollateralItem {
     private String id;
     private String description;
     private BigDecimal appraisedValue;
+    private String submittedValue;
+    private CollateralItem() {}
+    /** Необроблений вхід форми; усі правила перевіряє клас-ціле, а не контролер. */
+    public static CollateralItem submitted(String id, String description, String value) {
+        CollateralItem input = new CollateralItem();
+        input.id=id; input.description=description; input.submittedValue=value;
+        return input;
+    }
+    public String getSubmittedValue() {
+        return submittedValue != null ? submittedValue : appraisedValue == null ? null : appraisedValue.toPlainString();
+    }
     public CollateralItem(String id, String description) {
         if (id == null || id.isEmpty() || id.codePoints().anyMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c)))
             throw new IllegalArgumentException("Створення речі; id " + id + "; Некоректний ідентифікатор");

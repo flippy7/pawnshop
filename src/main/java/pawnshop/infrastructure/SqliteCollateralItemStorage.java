@@ -1,4 +1,6 @@
-package pawnshop;
+package pawnshop.infrastructure;
+
+import pawnshop.model.*;
 
 import com.google.inject.Inject;
 import java.sql.*;
@@ -116,8 +118,8 @@ public final class SqliteCollateralItemStorage implements ICollateralItemStorage
         } catch (SQLException e) { throw new IllegalStateException("Запис заставної речі " + item.getId() + " не вдався", e); }
     }
     @Override public List<CollateralItem> findAllCollateralItems() {
-        ready(); idle(); List<CollateralItem> result = new ArrayList<>();
-        try (Statement s = connection.createStatement(); ResultSet r = s.executeQuery("SELECT id,description,appraised_value FROM collateral_items")) {
+        ready(); List<CollateralItem> result = new ArrayList<>();
+        try (Statement s = connection.createStatement(); ResultSet r = s.executeQuery("SELECT id,description,appraised_value FROM collateral_items ORDER BY id COLLATE BINARY")) {
             while (r.next()) {
                 CollateralItem item = new CollateralItem(r.getString(1), r.getString(2));
                 item.setAppraisedValue(new BigDecimal(r.getString(3))); result.add(item);
@@ -126,5 +128,35 @@ public final class SqliteCollateralItemStorage implements ICollateralItemStorage
         } catch (SQLException | IllegalArgumentException | NullPointerException e) {
             throw new IllegalStateException("Повне читання заставних речей SQLite не вдалося; підтверджені дані не скасовано", e);
         }
+    }
+
+    @Override public boolean existsById(String id) {
+        ready();
+        try (PreparedStatement s=connection.prepareStatement("SELECT 1 FROM collateral_items WHERE id=?")) {
+            s.setString(1,id); try (ResultSet rows=s.executeQuery()) { return rows.next(); }
+        } catch (SQLException e) { throw new IllegalStateException("Перевірка наявності застави не вдалася",e); }
+    }
+    private void writing() {
+        ready(); if (!saving) throw new IllegalStateException("Запис дозволений лише у транзакційному кроці");
+    }
+    @Override public void insertCollateralItem(CollateralItem item) {
+        writing();
+        try (PreparedStatement s=connection.prepareStatement("INSERT INTO collateral_items(id,description,appraised_value) VALUES(?,?,?)")) {
+            s.setString(1,item.getId());s.setString(2,item.getDescription());
+            s.setString(3,item.getAppraisedValue().setScale(2,RoundingMode.UNNECESSARY).toPlainString());s.executeUpdate();
+        } catch (SQLException e) { throw new IllegalStateException("Додавання заставної речі не вдалося",e); }
+    }
+    @Override public boolean updateCollateralItem(CollateralItem item) {
+        writing();
+        try (PreparedStatement s=connection.prepareStatement("UPDATE collateral_items SET description=?,appraised_value=? WHERE id=?")) {
+            s.setString(1,item.getDescription());s.setString(2,item.getAppraisedValue().setScale(2,RoundingMode.UNNECESSARY).toPlainString());
+            s.setString(3,item.getId());return s.executeUpdate()==1;
+        } catch (SQLException e) { throw new IllegalStateException("Виправлення заставної речі не вдалося",e); }
+    }
+    @Override public boolean deleteCollateralItem(String id) {
+        writing();
+        try (PreparedStatement s=connection.prepareStatement("DELETE FROM collateral_items WHERE id=?")) {
+            s.setString(1,id);return s.executeUpdate()==1;
+        } catch (SQLException e) { throw new IllegalStateException("Видалення заставної речі не вдалося",e); }
     }
 }

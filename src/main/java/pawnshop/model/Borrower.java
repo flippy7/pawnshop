@@ -1,4 +1,4 @@
-package pawnshop;
+package pawnshop.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

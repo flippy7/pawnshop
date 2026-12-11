@@ -1,4 +1,4 @@
-package pawnshop;
+package pawnshop.model;
 
 /** Спільна ідентифікація учасників. */
 public abstract class PawnshopParticipant {

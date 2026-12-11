@@ -1,0 +1,6 @@
+COMMANDS: mmdc class; mmdc sequence; plantuml component
+Generating single mermaid chart
+Generating single mermaid chart
+Error line 8 in file: docs\component.puml
+Some diagram description contains errors
+EXIT CODE: 200

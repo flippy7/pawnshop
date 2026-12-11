@@ -1,180 +1,187 @@
 classDiagram
 direction TB
-class PawnshopParticipant {
-  <<abstract>>
-  -String id
-  -String name
-  #PawnshopParticipant(String id, String name)
-  +getId() String
-  +getRole() String*
+namespace model {
+  class PawnshopParticipant {
+    <<abstract>>
+    -String id
+    -String name
+    +getId() String
+    +getRole() String
+  }
+  class Borrower {
+    +submitItem(CollateralItem item) void
+    +requestRedemption(Cashier cashier, LoanAgreement agreement, BigDecimal payment) void
+    +requestExtension(Cashier cashier, LoanAgreement agreement, LocalDate due) void
+  }
+  class Appraiser {
+    +appraise(CollateralItem item) BigDecimal
+    +appraise(CollateralItem item, BigDecimal value) BigDecimal
+  }
+  class Cashier {
+    -ICollateralAppraisal appraisal
+    +prepareAgreement(LoanAgreement agreement) void
+    +issueFunds(LoanAgreement agreement) void
+    +redeemItem(LoanAgreement agreement, BigDecimal payment) void
+    +extendAgreement(LoanAgreement agreement, LocalDate due) void
+  }
+  class ICollateralAppraisal {
+    <<interface>>
+    +appraise(CollateralItem item) BigDecimal
+  }
+  class IStolenItemCheck {
+    <<interface>>
+    +isStolen(CollateralItem item) boolean
+  }
+  class StolenItemCheckService {
+    -Set~String~ stolenItemIds
+    +isStolen(CollateralItem item) boolean
+  }
+  class CollateralItem {
+    -String id
+    -String description
+    -BigDecimal appraisedValue
+    -String submittedValue
+    +submitted(String id, String description, String value)$ CollateralItem
+    +getId() String
+    +getDescription() String
+    +getAppraisedValue() BigDecimal
+    +setAppraisedValue(BigDecimal value) void
+  }
+  class LoanAgreement {
+    -String id
+    -Borrower borrower
+    -CollateralItem item
+    -String status
+    -ICollateralItemStorage storage
+    -List~CollateralItem~ collateralItems
+    +LoanAgreement(ICollateralItemStorage storage)
+    +initializeForWeb(String id, Borrower borrower) void
+    +listCollateralItems() OperationResult
+    +addCollateralItem(CollateralItem input) OperationResult
+    +updateCollateralItem(String pathId, CollateralItem input) OperationResult
+    +deleteCollateralItem(String id) OperationResult
+    +prepare() void
+    +activate() void
+    +redeem(BigDecimal payment) void
+    +extend(LocalDate due) void
+  }
+  class ICollateralItemStorage {
+    <<interface>>
+    +initialize() void
+    +saveCollateralItems(Runnable actions) void
+    +findAllCollateralItems() List~CollateralItem~
+    +existsById(String id) boolean
+    +insertCollateralItem(CollateralItem item) void
+    +updateCollateralItem(CollateralItem item) boolean
+    +deleteCollateralItem(String id) boolean
+  }
+  class OperationResult {
+    <<record>>
+    +boolean success
+    +FailureReason reason
+    +String message
+    +List~CollateralItem~ items
+  }
+  class FailureReason {
+    <<enumeration>>
+    VALIDATION
+    NOT_FOUND
+    FORBIDDEN
+    STORAGE_ERROR
+  }
 }
-class Borrower {
-  +Borrower(String id, String name)
-  +getRole() String
-  +submitItem(CollateralItem item) void
-  +requestRedemption(Cashier cashier, LoanAgreement agreement, BigDecimal payment) void
-  +requestExtension(Cashier cashier, LoanAgreement agreement, LocalDate newDueDate) void
+namespace view {
+  class PawnshopWebView {
+    +list(OperationResult result) ApiResponse
+    +added(OperationResult result) ApiResponse
+    +updated(OperationResult result) ApiResponse
+    +deleted(OperationResult result) ApiResponse
+  }
+  class ApiResponse {
+    <<record>>
+    +int status
+    +Object body
+  }
+  class WebPage {
+    <<HTML CSS JavaScript>>
+    +index.html
+    +script.js
+    +style.css
+  }
 }
-class Appraiser {
-  +Appraiser(String id, String name)
-  +getRole() String
-  +appraise(CollateralItem item) BigDecimal
-  +appraise(CollateralItem item, BigDecimal proposedValue) BigDecimal
+namespace controller {
+  class PawnshopController {
+    -LoanAgreement model
+    -PawnshopWebView view
+    +PawnshopController(LoanAgreement model, PawnshopWebView view)
+    +list() ApiResponse
+    +add(String id, String description, String value) ApiResponse
+    +update(String pathId, String id, String description, String value) ApiResponse
+    +delete(String id) ApiResponse
+  }
 }
-class Cashier {
-  -ICollateralAppraisal appraisal
-  +Cashier(String id, String name, ICollateralAppraisal appraisal)
-  +getRole() String
-  +appraiseItem(CollateralItem item) BigDecimal
-  +prepareAgreement(LoanAgreement agreement) void
-  +issueFunds(LoanAgreement agreement) void
-  +redeemItem(LoanAgreement agreement, BigDecimal payment) void
-  +extendAgreement(LoanAgreement agreement, LocalDate newDueDate) void
+namespace infrastructure {
+  class SqliteCollateralItemStorage {
+    -Connection connection
+    +initialize() void
+    +saveCollateralItems(Runnable actions) void
+    +findAllCollateralItems() List~CollateralItem~
+    +existsById(String id) boolean
+    +insertCollateralItem(CollateralItem item) void
+    +updateCollateralItem(CollateralItem item) boolean
+    +deleteCollateralItem(String id) boolean
+  }
+  class WebServer {
+    <<interface>>
+    +start(PawnshopController controller, int port) void
+    +awaitTermination() void
+    +port() int
+    +close() void
+  }
+  class JavalinWebServer {
+    -Javalin app
+    +start(PawnshopController controller, int port) void
+    +close() void
+  }
+  class PawnshopModule {
+    -Connection connection
+    #configure() void
+    ~provideConnection() Connection
+    +close() void
+  }
 }
-class CollateralItem {
-  -String id
-  -String description
-  -BigDecimal appraisedValue
-  +CollateralItem(String id, String description)
-  +setAppraisedValue(BigDecimal value) void
-  +getAppraisedValue() BigDecimal
-  +getId() String
-  +getDescription() String
+class Main {
+  +main(String[] args)$ void
 }
-class LoanAgreement {
-  -String id
-  -Borrower borrower
-  -CollateralItem item
-  -IStolenItemCheck checkService
-  -BigDecimal principal
-  -BigDecimal repaymentAmount
-  -LocalDate dueDate
-  -String status
-  -ICollateralItemStorage storage
-  +LoanAgreement(LoanAgreementParameters parameters, ICollateralItemStorage storage)
-  +LoanAgreement(String id, Borrower borrower, CollateralItem item, BigDecimal principal, BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService, ICollateralItemStorage storage)
-  +saveCollateralItem() void
-  ~getId() String
-  ~getPrincipal() BigDecimal
-  ~getRepaymentAmount() BigDecimal
-  ~getDueDate() LocalDate
-  +prepare() void
-  +activate() void
-  +redeem(BigDecimal payment) void
-  +extend(LocalDate newDueDate) void
-}
-class StolenItemCheckService {
-  -Set~String~ stolenItemIds
-  +StolenItemCheckService(Set~String~ stolenItemIds)
-  +isStolen(CollateralItem item) boolean
-}
-class ICollateralAppraisal {
-  <<interface>>
-  +appraise(CollateralItem item) BigDecimal
-  +appraise(CollateralItem item, BigDecimal proposedValue) BigDecimal
-}
-class IStolenItemCheck {
-  <<interface>>
-  +isStolen(CollateralItem item) boolean
-}
+class AbstractModule
 PawnshopParticipant <|-- Borrower
 PawnshopParticipant <|-- Appraiser
 PawnshopParticipant <|-- Cashier
 ICollateralAppraisal <|.. Appraiser
 IStolenItemCheck <|.. StolenItemCheckService
-Cashier "0..*" --> "1" ICollateralAppraisal : appraisal через конструктор
-LoanAgreement "0..*" --> "1" Borrower : borrower
-LoanAgreement "0..1" *-- "1" CollateralItem : виключне володіння item
-LoanAgreement "0..*" --> "1" IStolenItemCheck : checkService через конструктор
-Borrower ..> CollateralItem : подає
-Borrower ..> Cashier : ініціює викуп і продовження
-Borrower ..> LoanAgreement : параметр запиту
-Cashier ..> CollateralItem : передає оцінюванню
-Cashier ..> LoanAgreement : координує операції
-Appraiser ..> CollateralItem : записує оцінку
-ICollateralAppraisal ..> CollateralItem : параметр контракту
-StolenItemCheckService ..> CollateralItem : перевіряє ідентифікатор
-IStolenItemCheck ..> CollateralItem : параметр контракту
-note for PawnshopParticipant "final getId(): String — стабільний id, заборона перевизначення.<br/>abstract getRole(): String — спільний контракт.<br/>override getRole(): String у Borrower, Appraiser, Cashier.<br/>LSP: усі нащадки повертають роль без нових передумов."
-note for Appraiser "Перевантаження appraise(item) і appraise(item, proposedValue).<br/>Перша використовує навчальну базову оцінку, друга — явну додатну.<br/>Обидві записують і повертають вартість."
-note for Cashier "OCP: інше оцінювання через ICollateralAppraisal без зміни Cashier.<br/>DIP і DI: appraisal передано ззовні через конструктор.<br/>Консольні імітації видачі, погашення і повернення лише після успіху договору."
-note for IStolenItemCheck "ISP: окремий вузький контракт перевірки; ICollateralAppraisal — лише оцінювання.<br/>DIP: LoanAgreement використовує поведінку StolenItemCheckService через цей контракт.<br/>Прямого створення сервісу в договорі немає."
-note for LoanAgreement "Композиція: один договір володіє одним об’єктом застави; річ має 0..1 власника.<br/>Виключне володіння забезпечує складальник сценарію; подвійна передача заборонена.<br/>Викуп повертає фізичну річ, а не знищує її.<br/>Статуси: Draft, Ready, Active, Rejected, Redeemed.<br/>SRP: договір — правила і стан; Cashier — координація та фінансові імітації."
-note for CollateralItem "SRP: CollateralItem — дані й оцінка; Appraiser — визначення вартості;<br/>Borrower — ініціювання запитів; PawnshopParticipant — ідентифікація;<br/>StolenItemCheckService — локальна перевірка та її консольна імітація.<br/>Стандартні String, BigDecimal, LocalDate, Set не є модельними вузлами."
-
-class ICollateralItemStorage {
-  <<interface>>
-  +initialize() void
-  +saveCollateralItems(Runnable saveActions) void
-  +saveCollateralItem(CollateralItem item) void
-  +findAllCollateralItems() List~CollateralItem~
-}
-class SqliteCollateralItemStorage {
-  -Connection connection
-  +SqliteCollateralItemStorage(Connection connection)
-  +initialize() void
-  +saveCollateralItems(Runnable saveActions) void
-  +saveCollateralItem(CollateralItem item) void
-  +findAllCollateralItems() List~CollateralItem~
-}
-class AbstractModule
-class PawnshopModule {
-  -Connection connection
-  #configure() void
-  ~provideConnection() Connection
-  +close() void
-}
-class AgreementModule {
-  +AgreementModule(String id, Borrower borrower, CollateralItem item, BigDecimal principal, BigDecimal repaymentAmount, LocalDate dueDate, IStolenItemCheck checkService)
-  -LoanAgreementParameters parameters
-  #configure() void
-}
-class Main {
-  -Injector injector
-  -ICollateralItemStorage storage
-  +LoanAgreement(LoanAgreementParameters parameters, ICollateralItemStorage storage)
-  -List~LoanAgreement~ agreements
-  +main(String[] args)$ void
-  ~run(String mode) void
-}
-class Guice
-class Injector
-class Connection {
-  <<interface>>
-}
-class CollateralHtmlReport {
-  +writeReport(List~CollateralItem~ savedItems, Path reportPath) void
-}
-AbstractModule <|-- PawnshopModule
-AbstractModule <|-- AgreementModule
-ICollateralItemStorage <|.. SqliteCollateralItemStorage
+Cashier --> ICollateralAppraisal
+LoanAgreement --> Borrower
+LoanAgreement --> IStolenItemCheck : фінансовий конструктор
+LoanAgreement "1" *-- "0..*" CollateralItem : погоджена колекція
 LoanAgreement --> ICollateralItemStorage : Inject Constructor Injection
-SqliteCollateralItemStorage --> Connection : Constructor Injection
-PawnshopModule ..> ICollateralItemStorage : binding до SQLite singleton
-PawnshopModule ..> Connection : нестатичний Provides Singleton і закриття
-AgreementModule ..> LoanAgreement : binding без scope
-AgreementModule --> LoanAgreementParameters : toInstance
-LoanAgreement ..> LoanAgreementParameters : параметри Inject-конструктора
-Main ..> PawnshopModule : ресурсний блок
-Main ..> AgreementModule : сценарні значення
-Main ..> Guice : createInjector
-Guice ..> Injector : створює root
-Main --> Injector : createChildInjector і getInstance
-Main ..> ICollateralItemStorage : initialize та транзакційний callback
-Main ..> CollateralHtmlReport : повний результат читання
-CollateralHtmlReport ..> CollateralItem : тільки дані прочитаних речей
-note for SqliteCollateralItemStorage "SQL і PRAGMA тільки тут: integrity_check, метадані, DDL, UPSERT, повне читання.<br/>Одна транзакція callback, commit/rollback; невизначеність закриває Connection без auto-commit."
-note for CollateralHtmlReport "SRP: екранування, порядок Unicode code points, UTF-8 HTML.<br/>Тимчасовий файл і атомарна заміна, без SQL та Guice."
-
-class LoanAgreementParameters {
-  <<record>>
-  +String id
-  +Borrower borrower
-  +CollateralItem item
-  +BigDecimal principal
-  +BigDecimal repaymentAmount
-  +LocalDate dueDate
-  +IStolenItemCheck checkService
-}
-note for LoanAgreementParameters "Вкладений record LoanAgreement.Parameters.<br/>Готові сценарні значення задає складальник, старі сервіси не мають Guice bindings."
-note for LoanAgreement "Inject-конструктор приймає Parameters і ICollateralItemStorage.<br/>Його фактично викликає Guice, без provider-створення договору."
+LoanAgreement ..> OperationResult
+OperationResult --> FailureReason
+ICollateralItemStorage <|.. SqliteCollateralItemStorage
+WebServer <|.. JavalinWebServer
+AbstractModule <|-- PawnshopModule
+PawnshopModule ..> ICollateralItemStorage : binding до SQLite
+PawnshopModule ..> WebServer : binding до Javalin
+PawnshopController --> LoanAgreement : налаштований екземпляр
+PawnshopController --> PawnshopWebView
+PawnshopController ..> CollateralItem : необроблений вхід
+PawnshopWebView ..> OperationResult
+PawnshopWebView ..> ApiResponse : HTTP і DTO
+JavalinWebServer --> PawnshopController : маршрути і JSON
+WebPage ..> WebServer : fetch GET POST PUT DELETE
+Main ..> PawnshopModule : Guice.createInjector
+Main ..> LoanAgreement : getInstance та WEB-1
+Main ..> PawnshopController : new з моделлю і виглядом
+Main ..> WebServer : getInstance start 8080
+note for LoanAgreement "Усі правила R1–R6 перевіряє модель.<br/>Немає HTTP, Javalin, JSON або SQL.<br/>Колекція публікується після commit.<br/>Основна item фінансового конструктора збережена для старих предметних методів."
+note for JavalinWebServer "Єдине місце Javalin і Jackson.<br/>Адаптер застосовує готові status/body вигляду.<br/>Немає предметної валідації."
+note for Main "Отримує модель із Guice, задає чернетку WEB-1.<br/>Вигляд і контролер створює вручну.<br/>Немає консольних сценаріїв і автозаписів."

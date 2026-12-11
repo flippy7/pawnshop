@@ -1,0 +1,2 @@
+COMMAND: java -jar .tools/plantuml.jar -tsvg -o practice4 docs/component.puml
+EXIT CODE: 0

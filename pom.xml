@@ -5,13 +5,16 @@
   <dependencies>
     <dependency><groupId>com.google.inject</groupId><artifactId>guice</artifactId><version>7.0.0</version></dependency>
     <dependency><groupId>org.xerial</groupId><artifactId>sqlite-jdbc</artifactId><version>3.54.1.0</version></dependency>
+    <dependency><groupId>io.javalin</groupId><artifactId>javalin</artifactId><version>6.7.0</version></dependency>
+    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>2.18.3</version></dependency>
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-simple</artifactId><version>2.0.17</version></dependency>
   </dependencies>
   <build><plugins>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
     <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.8.0</version>
-      <configuration><executable>${java.home}/bin/java</executable><arguments><argument>-Dfile.encoding=UTF-8</argument><argument>-cp</argument><classpath/><argument>pawnshop.Main</argument></arguments></configuration>
-      <executions><execution><id>persistence-check</id><phase>test</phase><goals><goal>exec</goal></goals>
-        <configuration><classpathScope>test</classpathScope><arguments><argument>-Dfile.encoding=UTF-8</argument><argument>-cp</argument><classpath/><argument>pawnshop.PersistenceVerification</argument></arguments></configuration>
+      <configuration><executable>${java.home}/bin/java</executable><arguments><argument>-Dfile.encoding=UTF-8</argument><argument>-Dorg.slf4j.simpleLogger.defaultLogLevel=error</argument><argument>-cp</argument><classpath/><argument>pawnshop.Main</argument></arguments></configuration>
+      <executions><execution><id>mvc-check</id><phase>test</phase><goals><goal>exec</goal></goals>
+        <configuration><classpathScope>test</classpathScope><arguments><argument>-Dfile.encoding=UTF-8</argument><argument>-Dorg.slf4j.simpleLogger.defaultLogLevel=error</argument><argument>-cp</argument><classpath/><argument>pawnshop.MvcVerification</argument></arguments></configuration>
       </execution></executions>
     </plugin>
   </plugins></build>

@@ -1,0 +1,74 @@
+{
+  "passed": 17,
+  "total": 17,
+  "checks": [
+    {
+      "check": "Javalin/Jackson тільки в одному адаптері",
+      "pass": true
+    },
+    {
+      "check": "SQL лише у SQLite-сервісі",
+      "pass": true
+    },
+    {
+      "check": "Модель не залежить від HTTP/контролера/вигляду",
+      "pass": true
+    },
+    {
+      "check": "Контролер без сховища, SQL, фреймворку та валідації",
+      "pass": true
+    },
+    {
+      "check": "Вигляд має всі статуси відмов",
+      "pass": true
+    },
+    {
+      "check": "Inject-конструктор, без Singleton домену",
+      "pass": true
+    },
+    {
+      "check": "Обидва інтерфейси прив’язані Guice",
+      "pass": true
+    },
+    {
+      "check": "Модель із Injector і ручний контролер",
+      "pass": true
+    },
+    {
+      "check": "У Main немає консольних бізнес-сценаріїв",
+      "pass": true
+    },
+    {
+      "check": "JS без HTML-ін’єкції й предметних перевірок",
+      "pass": true
+    },
+    {
+      "check": "Форма без обмежень, що обходять модель",
+      "pass": true
+    },
+    {
+      "check": "Нових SQL-сервісів немає",
+      "pass": true
+    },
+    {
+      "check": "Відрендерено class",
+      "pass": true
+    },
+    {
+      "check": "Відрендерено sequence",
+      "pass": true
+    },
+    {
+      "check": "Відрендерено component",
+      "pass": true
+    },
+    {
+      "check": "Початкові 31 запис збережено після браузерної демонстрації",
+      "pass": true
+    },
+    {
+      "check": "Навчальний DEMO-004 прибрано після демонстрації",
+      "pass": true
+    }
+  ]
+}

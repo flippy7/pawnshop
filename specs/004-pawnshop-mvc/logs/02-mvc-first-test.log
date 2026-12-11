@@ -1,0 +1,102 @@
+COMMAND: mvn test
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< ua.edu.pawnshop:pawnshop >----------------------
+[INFO] Building pawnshop 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ pawnshop ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ pawnshop ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 20 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ pawnshop ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ pawnshop ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ pawnshop ---
+[INFO] 
+[INFO] --- exec:3.8.0:exec (mvc-check) @ pawnshop ---
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+PASS 1: До налаштування зміни заборонені
+PASS 2: Перша база порожня, автозаписів немає
+PASS 3: Додавання через модель
+PASS 4: Дубль відхилено
+PASS 5: Дубль не змінив кількість
+PASS 6: Некоректна оцінка: 
+PASS 7: Некоректна оцінка: 0
+PASS 8: Некоректна оцінка: -1
+PASS 9: Некоректна оцінка: abc
+PASS 10: Некоректна оцінка: 1.001
+PASS 11: Некоректна оцінка: 1e3
+PASS 12: Некоректна оцінка: NaN
+PASS 13: Пробіли в ID заборонені
+PASS 14: Роздільник шляху в ID заборонений
+PASS 15: Порожній опис відхилено моделлю
+PASS 16: Виправлення
+PASS 17: ID незмінний
+PASS 18: Невідомий ID виправлення
+PASS 19: Невідомий ID видалення
+PASS 20: Точна оцінка в БД
+PASS 21: Колекція синхронізована
+PASS 22: Заборона додавання Rejected
+PASS 23: Заборона виправлення Rejected
+PASS 24: Заборона видалення Rejected
+PASS 25: Читання доступне Rejected
+PASS 26: Заборона додавання Redeemed
+PASS 27: Заборона виправлення Redeemed
+PASS 28: Заборона видалення Redeemed
+PASS 29: Читання доступне Redeemed
+PASS 30: Порожній вхід передано моделі
+PASS 31: 400 при зміні ID
+PASS 32: 404 від вигляду
+PASS 33: 200 читання
+PASS 34: Inject на класі-цілому
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/pusto/.m2/repository/com/google/guava/guava/31.0.1-jre/guava-31.0.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+PASS 35: Модель не Singleton
+PASS 36: Guice реально викликає Inject
+PASS 37: Конкурентний дубль: один успіх
+PASS 38: Помилка транзакції не додає рядків
+PASS 39: Велика точна сума та спецсимволи
+PASS 40: HTTP GET 200
+PASS 41: JSON-відповідь
+PASS 42: Справжня HTML-сторінка
+PASS 43: CSS доступний
+PASS 44: JavaScript доступний
+PASS 45: HTTP POST 201 і українське повідомлення
+PASS 46: HTTP дубль 400
+Exception in thread "main" java.lang.AssertionError: Некоректне JSON-тіло 400: {
+	at pawnshop.MvcVerification.check(MvcVerification.java:19)
+	at pawnshop.MvcVerification.http(MvcVerification.java:107)
+	at pawnshop.MvcVerification.main(MvcVerification.java:79)
+[ERROR] Command execution failed: Process exited with an error: 1 (Exit value: 1)
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.609 s
+[INFO] Finished at: 2026-12-11T02:10:59+02:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.codehaus.mojo:exec-maven-plugin:3.8.0:exec (mvc-check) on project pawnshop: Command execution failed. Process exited with an error: 1 (Exit value: 1) -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+EXIT CODE: 1

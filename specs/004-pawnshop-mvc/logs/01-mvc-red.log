@@ -1,0 +1,1680 @@
+COMMAND: mvn test (контроль до реалізації)
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< ua.edu.pawnshop:pawnshop >----------------------
+[INFO] Building pawnshop 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24837 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+Downloading from central: https://repo.maven.apache.org/maven2/io/javalin/javalin/6.7.0/javalin-6.7.0.pom
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.18.3/jackson-databind-2.18.3.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.pom
+Progress (1): 974 B
+Progress (2): 974 B | 1.3 kB
+Progress (3): 974 B | 1.3 kB | 1.7 kB
+Progress (3): 1.0 kB | 1.3 kB | 1.7 kB
+Progress (3): 1.0 kB | 1.3 kB | 2.1 kB
+Progress (3): 2.4 kB | 1.3 kB | 2.1 kB
+Progress (3): 4.1 kB | 1.3 kB | 2.1 kB
+Progress (3): 4.1 kB | 1.3 kB | 6.9 kB
+Progress (3): 4.1 kB | 1.3 kB | 7.7 kB
+Progress (3): 5.7 kB | 1.3 kB | 7.7 kB
+Progress (3): 5.7 kB | 1.3 kB | 8.9 kB
+Progress (3): 7.8 kB | 1.3 kB | 8.9 kB
+Progress (3): 9.7 kB | 1.3 kB | 8.9 kB
+Progress (3): 11 kB | 1.3 kB | 8.9 kB 
+Progress (3): 16 kB | 1.3 kB | 8.9 kB
+Progress (3): 18 kB | 1.3 kB | 8.9 kB
+Progress (3): 19 kB | 1.3 kB | 8.9 kB
+Progress (3): 21 kB | 1.3 kB | 8.9 kB
+                                     
+Downloaded from central: https://repo.maven.apache.org/maven2/io/javalin/javalin/6.7.0/javalin-6.7.0.pom (8.9 kB at 17 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.pom (1.3 kB at 2.5 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.18.3/jackson-databind-2.18.3.pom (21 kB at 40 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.17/slf4j-parent-2.0.17.pom
+Downloading from central: https://repo.maven.apache.org/maven2/io/javalin/javalin-parent/6.7.0/javalin-parent-6.7.0.pom
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-base/2.18.3/jackson-base-2.18.3.pom
+Progress (1): 919 B
+Progress (1): 963 B
+Progress (1): 2.8 kB
+Progress (2): 2.8 kB | 1.2 kB
+Progress (2): 4.7 kB | 1.2 kB
+Progress (2): 4.7 kB | 1.3 kB
+Progress (2): 5.6 kB | 1.3 kB
+Progress (2): 8.0 kB | 1.3 kB
+Progress (2): 8.0 kB | 3.1 kB
+Progress (2): 10 kB | 3.1 kB 
+Progress (2): 12 kB | 3.1 kB
+Progress (2): 12 kB | 5.0 kB
+Progress (2): 12 kB | 7.7 kB
+Progress (2): 12 kB | 7.7 kB
+Progress (2): 12 kB | 12 kB 
+Progress (2): 12 kB | 18 kB
+Progress (2): 12 kB | 20 kB
+Progress (2): 12 kB | 25 kB
+Progress (2): 12 kB | 25 kB
+                           
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-base/2.18.3/jackson-base-2.18.3.pom (12 kB at 228 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/io/javalin/javalin-parent/6.7.0/javalin-parent-6.7.0.pom (25 kB at 431 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.18.3/jackson-bom-2.18.3.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-bom/11.0.25/jetty-bom-11.0.25.pom
+Progress (1): 926 B
+Progress (1): 1.0 kB
+Progress (1): 2.9 kB
+Progress (1): 8.4 kB
+Progress (1): 15 kB 
+Progress (1): 19 kB
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.18.3/jackson-bom-2.18.3.pom (19 kB at 346 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.18.1/jackson-parent-2.18.1.pom
+Progress (1): 1.1 kB
+Progress (1): 1.2 kB
+Progress (1): 4.5 kB
+Progress (1): 15 kB 
+Progress (1): 19 kB
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-bom/11.0.25/jetty-bom-11.0.25.pom (19 kB at 216 kB/s)
+Progress (1): 953 B
+Progress (1): 1.0 kB
+Progress (1): 3.3 kB
+Progress (1): 6.1 kB
+Progress (1): 7.4 kB
+Progress (1): 11 kB 
+Progress (1): 13 kB
+Progress (1): 13 kB
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.17/slf4j-parent-2.0.17.pom (13 kB at 77 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-server/11.0.25/websocket-jetty-server-11.0.25.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-server/11.0.25/jetty-server-11.0.25.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.pom
+Progress (1): 1.1 kB
+Progress (1): 1.1 kB
+Progress (1): 2.6 kB
+Progress (1): 4.2 kB
+Progress (1): 5.5 kB
+Progress (1): 6.7 kB
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-parent/2.18.1/jackson-parent-2.18.1.pom (6.7 kB at 136 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/61/oss-parent-61.pom
+Progress (1): 1.1 kB
+Progress (1): 1.4 kB
+Progress (1): 2.8 kB
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.pom (2.8 kB at 57 kB/s)
+Progress (1): 997 B
+Progress (1): 1.1 kB
+Progress (1): 4.8 kB
+Progress (1): 7.3 kB
+Progress (2): 7.3 kB | 1.9 kB
+Progress (2): 7.3 kB | 2.3 kB
+Progress (2): 7.3 kB | 2.8 kB
+                             
+Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.17/slf4j-bom-2.0.17.pom (7.3 kB at 133 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-server/11.0.25/jetty-server-11.0.25.pom (2.8 kB at 39 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.25/kotlin-stdlib-jdk8-1.9.25.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-project/11.0.25/jetty-project-11.0.25.pom
+Progress (1): 952 B
+Progress (1): 1.0 kB
+Progress (1): 2.7 kB
+Progress (1): 4.2 kB
+Progress (1): 5.6 kB
+Progress (1): 9.4 kB
+Progress (1): 12 kB 
+Progress (1): 13 kB
+Progress (1): 16 kB
+Progress (1): 20 kB
+Progress (1): 23 kB
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/oss-parent/61/oss-parent-61.pom (23 kB at 301 kB/s)
+Progress (1): 2.0 kB
+Progress (1): 2.1 kB
+Progress (1): 2.7 kB
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-server/11.0.25/websocket-jetty-server-11.0.25.pom (2.7 kB at 23 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.18.3/jackson-annotations-2.18.3.pom
+Progress (1): 1.3 kB
+Progress (1): 1.5 kB
+Progress (1): 1.6 kB
+                    
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-parent/11.0.25/websocket-parent-11.0.25.pom
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.25/kotlin-stdlib-jdk8-1.9.25.pom (1.6 kB at 28 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.18.3/jackson-core-2.18.3.pom
+Progress (1): 945 B
+Progress (1): 1.0 kB
+Progress (1): 2.4 kB
+Progress (1): 4.0 kB
+Progress (1): 5.7 kB
+Progress (1): 7.1 kB
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.18.3/jackson-annotations-2.18.3.pom (7.1 kB at 142 kB/s)
+Progress (1): 1.0 kB
+Progress (1): 1.1 kB
+Progress (1): 4.4 kB
+Progress (1): 6.9 kB
+Progress (1): 8.2 kB
+Progress (1): 11 kB 
+Progress (1): 13 kB
+Progress (1): 14 kB
+Progress (1): 16 kB
+Progress (1): 21 kB
+Progress (1): 25 kB
+Progress (1): 32 kB
+Progress (1): 44 kB
+Progress (1): 50 kB
+Progress (1): 57 kB
+Progress (1): 60 kB
+Progress (1): 63 kB
+Progress (1): 66 kB
+Progress (1): 69 kB
+Progress (1): 70 kB
+Progress (1): 74 kB
+Progress (1): 77 kB
+Progress (1): 80 kB
+Progress (1): 83 kB
+Progress (1): 87 kB
+Progress (1): 88 kB
+Progress (1): 94 kB
+Progress (1): 97 kB
+Progress (1): 99 kB
+Progress (1): 101 kB
+Progress (2): 101 kB | 980 B
+Progress (2): 101 kB | 1.0 kB
+Progress (2): 101 kB | 3.1 kB
+Progress (2): 101 kB | 7.2 kB
+Progress (2): 101 kB | 9.1 kB
+Progress (2): 101 kB | 10 kB 
+                            
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-project/11.0.25/jetty-project-11.0.25.pom (101 kB at 906 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.18.3/jackson-core-2.18.3.pom (10 kB at 193 kB/s)
+Progress (1): 1.6 kB
+Progress (1): 1.7 kB
+Progress (1): 1.9 kB
+                    
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.18.1/jackson-bom-2.18.1.pom
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-parent/11.0.25/websocket-parent-11.0.25.pom (1.9 kB at 21 kB/s)
+Progress (1): 933 B
+Progress (1): 1.0 kB
+Progress (1): 2.9 kB
+Progress (1): 8.4 kB
+Progress (1): 15 kB 
+Progress (1): 19 kB
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/jackson-bom/2.18.1/jackson-bom-2.18.1.pom (19 kB at 203 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/infinispan/infinispan-bom/11.0.19.Final/infinispan-bom-11.0.19.Final.pom
+Progress (1): 1.2 kB
+Progress (1): 1.2 kB
+Progress (1): 7.0 kB
+Progress (1): 7.7 kB
+Progress (1): 18 kB 
+Progress (1): 18 kB
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/org/infinispan/infinispan-bom/11.0.19.Final/infinispan-bom-11.0.19.Final.pom (18 kB at 282 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/infinispan/infinispan-build-configuration-parent/11.0.19.Final/infinispan-build-configuration-parent-11.0.19.Final.pom
+Progress (1): 1.1 kB
+Progress (1): 1.1 kB
+Progress (1): 3.4 kB
+Progress (1): 5.6 kB
+Progress (1): 7.2 kB
+Progress (1): 9.6 kB
+Progress (1): 12 kB 
+Progress (1): 14 kB
+Progress (1): 16 kB
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/org/infinispan/infinispan-build-configuration-parent/11.0.19.Final/infinispan-build-configuration-parent-11.0.19.Final.pom (16 kB at 299 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/jboss/jboss-parent/36/jboss-parent-36.pom
+Progress (1): 809 B
+Progress (1): 885 B
+Progress (1): 2.8 kB
+Progress (1): 4.7 kB
+Progress (1): 6.2 kB
+Progress (1): 8.5 kB
+Progress (1): 11 kB 
+Progress (1): 15 kB
+Progress (1): 23 kB
+Progress (1): 28 kB
+Progress (1): 31 kB
+Progress (1): 34 kB
+Progress (1): 36 kB
+Progress (1): 40 kB
+Progress (1): 50 kB
+Progress (1): 65 kB
+Progress (1): 66 kB
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jboss/jboss-parent/36/jboss-parent-36.pom (66 kB at 1.3 MB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.3/junit-bom-5.11.3.pom
+Progress (1): 908 B
+Progress (1): 980 B
+Progress (1): 4.8 kB
+Progress (1): 5.6 kB
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.3/junit-bom-5.11.3.pom (5.6 kB at 105 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-bom/9.7.1/asm-bom-9.7.1.pom
+Progress (1): 1.1 kB
+Progress (1): 3.3 kB
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/org/ow2/asm/asm-bom/9.7.1/asm-bom-9.7.1.pom (3.3 kB at 40 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/testcontainers/testcontainers-bom/1.20.3/testcontainers-bom-1.20.3.pom
+Progress (1): 1.2 kB
+Progress (1): 11 kB 
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/org/testcontainers/testcontainers-bom/1.20.3/testcontainers-bom-1.20.3.pom (11 kB at 191 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-http/11.0.25/jetty-http-11.0.25.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-io/11.0.25/jetty-io-11.0.25.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/toolchain/jetty-jakarta-servlet-api/5.0.2/jetty-jakarta-servlet-api-5.0.2.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-servlet/11.0.25/jetty-servlet-11.0.25.pom
+Progress (1): 1.1 kB
+Progress (1): 2.8 kB
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.pom (2.8 kB at 71 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.13/slf4j-parent-2.0.13.pom
+Progress (1): 953 B
+Progress (2): 953 B | 1.6 kB
+Progress (2): 3.2 kB | 1.6 kB
+Progress (2): 3.2 kB | 1.6 kB
+Progress (3): 3.2 kB | 1.6 kB | 1.9 kB
+Progress (3): 6.0 kB | 1.6 kB | 1.9 kB
+Progress (3): 8.2 kB | 1.6 kB | 1.9 kB
+Progress (3): 8.2 kB | 1.6 kB | 2.0 kB
+Progress (3): 11 kB | 1.6 kB | 2.0 kB 
+Progress (3): 13 kB | 1.6 kB | 2.0 kB
+Progress (3): 13 kB | 4.0 kB | 2.0 kB
+Progress (3): 13 kB | 4.0 kB | 2.3 kB
+Progress (4): 13 kB | 4.0 kB | 2.3 kB | 1.1 kB
+Progress (4): 13 kB | 4.0 kB | 2.3 kB | 1.2 kB
+Progress (4): 13 kB | 4.0 kB | 2.3 kB | 3.8 kB
+Progress (4): 13 kB | 4.0 kB | 2.3 kB | 7.2 kB
+Progress (4): 13 kB | 4.0 kB | 2.3 kB | 9.9 kB
+Progress (4): 13 kB | 4.0 kB | 2.3 kB | 10 kB 
+                                             
+Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/2.0.13/slf4j-parent-2.0.13.pom (13 kB at 278 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-servlet/11.0.25/jetty-servlet-11.0.25.pom (2.3 kB at 26 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-http/11.0.25/jetty-http-11.0.25.pom (4.0 kB at 42 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/toolchain/jetty-jakarta-servlet-api/5.0.2/jetty-jakarta-servlet-api-5.0.2.pom (10 kB at 103 kB/s)
+Progress (1): 1.6 kB
+Progress (1): 1.7 kB
+Progress (1): 1.8 kB
+                    
+Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.13/slf4j-bom-2.0.13.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-webapp/11.0.25/jetty-webapp-11.0.25.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-api/11.0.25/websocket-jetty-api-11.0.25.pom
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-io/11.0.25/jetty-io-11.0.25.pom (1.8 kB at 15 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/toolchain/jetty-toolchain/1.6/jetty-toolchain-1.6.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-common/11.0.25/websocket-jetty-common-11.0.25.pom
+Progress (1): 1.0 kB
+Progress (1): 1.1 kB
+Progress (1): 4.8 kB
+Progress (1): 7.3 kB
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-bom/2.0.13/slf4j-bom-2.0.13.pom (7.3 kB at 183 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-servlet/11.0.25/websocket-servlet-11.0.25.pom
+Progress (1): 1.8 kB
+Progress (1): 1.9 kB
+Progress (1): 3.6 kB
+Progress (2): 3.6 kB | 665 B
+                            
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-webapp/11.0.25/jetty-webapp-11.0.25.pom (3.6 kB at 43 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-api/11.0.25/websocket-jetty-api-11.0.25.pom (665 B at 7.6 kB/s)
+Progress (1): 1.1 kB
+Progress (1): 1.2 kB
+Progress (1): 4.3 kB
+Progress (1): 7.1 kB
+Progress (1): 8.9 kB
+Progress (1): 12 kB 
+Progress (1): 16 kB
+Progress (1): 17 kB
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/toolchain/jetty-toolchain/1.6/jetty-toolchain-1.6.pom (17 kB at 185 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.9.25/kotlin-stdlib-1.9.25.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.9.25/kotlin-stdlib-jdk7-1.9.25.pom
+Progress (1): 1.4 kB
+Progress (1): 2.0 kB
+                    
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-util/11.0.25/jetty-util-11.0.25.pom
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-common/11.0.25/websocket-jetty-common-11.0.25.pom (2.0 kB at 21 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-security/11.0.25/jetty-security-11.0.25.pom
+Progress (1): 1.4 kB
+Progress (2): 1.4 kB | 966 B
+Progress (2): 1.4 kB | 1.0 kB
+Progress (2): 1.4 kB | 2.8 kB
+                             
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-servlet/11.0.25/websocket-servlet-11.0.25.pom (1.4 kB at 13 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.9.25/kotlin-stdlib-1.9.25.pom (2.8 kB at 50 kB/s)
+Progress (1): 1.3 kB
+Progress (1): 1.4 kB
+Progress (2): 1.4 kB | 1.6 kB
+Progress (2): 1.4 kB | 1.6 kB
+Progress (2): 1.4 kB | 3.4 kB
+                             
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.9.25/kotlin-stdlib-jdk7-1.9.25.pom (1.4 kB at 22 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-xml/11.0.25/jetty-xml-11.0.25.pom
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-core-common/11.0.25/websocket-core-common-11.0.25.pom
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-util/11.0.25/jetty-util-11.0.25.pom (3.4 kB at 57 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-core-server/11.0.25/websocket-core-server-11.0.25.pom
+Progress (1): 1.6 kB
+Progress (1): 1.7 kB
+Progress (1): 2.1 kB
+Progress (2): 2.1 kB | 1.4 kB
+Progress (2): 2.1 kB | 1.8 kB
+                             
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-security/11.0.25/jetty-security-11.0.25.pom (2.1 kB at 21 kB/s)
+Progress (2): 1.8 kB | 1.5 kB
+Progress (2): 1.8 kB | 1.6 kB
+Progress (2): 1.8 kB | 2.5 kB
+                             
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-core-common/11.0.25/websocket-core-common-11.0.25.pom (1.8 kB at 27 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-xml/11.0.25/jetty-xml-11.0.25.pom (2.5 kB at 33 kB/s)
+Progress (1): 954 B
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-core-server/11.0.25/websocket-core-server-11.0.25.pom (954 B at 12 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/io/javalin/javalin/6.7.0/javalin-6.7.0.jar
+Progress (1): 1.4/795 kB
+Progress (1): 2.7/795 kB
+Progress (1): 4.1/795 kB
+Progress (1): 5.5/795 kB
+Progress (1): 6.8/795 kB
+Progress (1): 8.2/795 kB
+Progress (1): 9.6/795 kB
+Progress (1): 11/795 kB 
+Progress (1): 12/795 kB
+Progress (1): 14/795 kB
+Progress (1): 15/795 kB
+Progress (1): 16/795 kB
+Progress (1): 18/795 kB
+Progress (1): 19/795 kB
+Progress (1): 20/795 kB
+Progress (1): 22/795 kB
+Progress (1): 23/795 kB
+Progress (1): 25/795 kB
+Progress (1): 26/795 kB
+Progress (1): 30/795 kB
+Progress (1): 34/795 kB
+Progress (1): 39/795 kB
+Progress (1): 43/795 kB
+Progress (1): 47/795 kB
+Progress (1): 51/795 kB
+Progress (1): 56/795 kB
+Progress (1): 60/795 kB
+Progress (1): 64/795 kB
+Progress (1): 68/795 kB
+Progress (1): 72/795 kB
+Progress (1): 77/795 kB
+Progress (1): 81/795 kB
+Progress (1): 85/795 kB
+Progress (1): 89/795 kB
+Progress (1): 94/795 kB
+Progress (1): 98/795 kB
+Progress (1): 102/795 kB
+Progress (1): 106/795 kB
+Progress (1): 111/795 kB
+Progress (1): 115/795 kB
+Progress (1): 119/795 kB
+Progress (1): 123/795 kB
+Progress (1): 127/795 kB
+Progress (1): 132/795 kB
+Progress (1): 136/795 kB
+Progress (1): 140/795 kB
+Progress (1): 144/795 kB
+Progress (1): 147/795 kB
+Progress (1): 152/795 kB
+Progress (1): 156/795 kB
+Progress (1): 160/795 kB
+Progress (1): 164/795 kB
+Progress (1): 169/795 kB
+Progress (1): 173/795 kB
+Progress (1): 177/795 kB
+Progress (1): 181/795 kB
+Progress (1): 186/795 kB
+Progress (1): 190/795 kB
+Progress (1): 194/795 kB
+Progress (1): 210/795 kB
+Progress (1): 213/795 kB
+Progress (1): 229/795 kB
+Progress (1): 246/795 kB
+Progress (1): 262/795 kB
+Progress (1): 279/795 kB
+Progress (1): 295/795 kB
+Progress (1): 311/795 kB
+Progress (1): 328/795 kB
+Progress (1): 344/795 kB
+Progress (1): 360/795 kB
+Progress (1): 377/795 kB
+Progress (1): 393/795 kB
+Progress (1): 410/795 kB
+Progress (1): 426/795 kB
+Progress (1): 442/795 kB
+Progress (1): 459/795 kB
+Progress (1): 475/795 kB
+Progress (1): 492/795 kB
+Progress (1): 508/795 kB
+Progress (1): 524/795 kB
+Progress (1): 541/795 kB
+Progress (1): 557/795 kB
+Progress (1): 573/795 kB
+Progress (1): 590/795 kB
+Progress (1): 606/795 kB
+Progress (1): 623/795 kB
+Progress (1): 639/795 kB
+Progress (1): 655/795 kB
+Progress (1): 672/795 kB
+Progress (1): 688/795 kB
+Progress (1): 705/795 kB
+Progress (1): 721/795 kB
+Progress (1): 737/795 kB
+Progress (1): 754/795 kB
+Progress (1): 770/795 kB
+Progress (1): 786/795 kB
+Progress (1): 795 kB    
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/io/javalin/javalin/6.7.0/javalin-6.7.0.jar (795 kB at 3.9 MB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.18.3/jackson-databind-2.18.3.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-server/11.0.25/jetty-server-11.0.25.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-server/11.0.25/websocket-jetty-server-11.0.25.jar
+Progress (1): 0.9/16 kB
+Progress (1): 2.3/16 kB
+Progress (1): 3.2/16 kB
+Progress (1): 4.5/16 kB
+Progress (1): 5.9/16 kB
+Progress (1): 7.3/16 kB
+Progress (1): 8.7/16 kB
+Progress (1): 10/16 kB 
+Progress (1): 11/16 kB
+Progress (1): 13/16 kB
+Progress (1): 14/16 kB
+Progress (1): 16/16 kB
+Progress (1): 16 kB   
+                   
+Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar (16 kB at 357 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.25/kotlin-stdlib-jdk8-1.9.25.jar
+Progress (1): 0/1.7 MB
+Progress (2): 0/1.7 MB | 3.2/70 kB
+Progress (2): 0/1.7 MB | 3.2/70 kB
+Progress (2): 0/1.7 MB | 3.2/70 kB
+Progress (2): 0/1.7 MB | 3.2/70 kB
+Progress (2): 0/1.7 MB | 3.2/70 kB
+Progress (2): 0/1.7 MB | 20/70 kB 
+Progress (2): 0/1.7 MB | 20/70 kB
+Progress (2): 0/1.7 MB | 20/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 28/70 kB
+Progress (2): 0/1.7 MB | 44/70 kB
+Progress (2): 0/1.7 MB | 61/70 kB
+Progress (2): 0/1.7 MB | 70 kB   
+Progress (2): 0.1/1.7 MB | 70 kB
+                                
+Downloaded from central: https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar (70 kB at 874 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.18.3/jackson-annotations-2.18.3.jar
+Progress (1): 0.1/1.7 MB
+Progress (1): 0.1/1.7 MB
+Progress (1): 0.1/1.7 MB
+Progress (1): 0.1/1.7 MB
+Progress (1): 0.1/1.7 MB
+Progress (1): 0.1/1.7 MB
+Progress (1): 0.1/1.7 MB
+Progress (1): 0.1/1.7 MB
+Progress (1): 0.1/1.7 MB
+Progress (2): 0.1/1.7 MB | 893/967 B
+Progress (2): 0.1/1.7 MB | 967 B    
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.1/1.7 MB | 967 B
+Progress (2): 0.2/1.7 MB | 967 B
+Progress (2): 0.2/1.7 MB | 967 B
+Progress (2): 0.2/1.7 MB | 967 B
+Progress (2): 0.2/1.7 MB | 967 B
+Progress (2): 0.2/1.7 MB | 967 B
+Progress (2): 0.2/1.7 MB | 967 B
+Progress (2): 0.2/1.7 MB | 967 B
+Progress (2): 0.2/1.7 MB | 967 B
+Progress (2): 0.2/1.7 MB | 967 B
+Progress (3): 0.2/1.7 MB | 967 B | 3.8/38 kB
+Progress (3): 0.2/1.7 MB | 967 B | 8.0/38 kB
+Progress (3): 0.2/1.7 MB | 967 B | 12/38 kB 
+Progress (3): 0.2/1.7 MB | 967 B | 16/38 kB
+                                           
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.9.25/kotlin-stdlib-jdk8-1.9.25.jar (967 B at 11 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.18.3/jackson-core-2.18.3.jar
+Progress (2): 0.2/1.7 MB | 21/38 kB
+Progress (2): 0.2/1.7 MB | 21/38 kB
+Progress (2): 0.2/1.7 MB | 25/38 kB
+Progress (2): 0.2/1.7 MB | 29/38 kB
+Progress (2): 0.2/1.7 MB | 33/38 kB
+Progress (2): 0.2/1.7 MB | 38 kB   
+Progress (2): 0.2/1.7 MB | 38 kB
+Progress (2): 0.2/1.7 MB | 38 kB
+Progress (2): 0.2/1.7 MB | 38 kB
+Progress (2): 0.3/1.7 MB | 38 kB
+                                
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-server/11.0.25/websocket-jetty-server-11.0.25.jar (38 kB at 379 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-http/11.0.25/jetty-http-11.0.25.jar
+Progress (2): 0.3/1.7 MB | 3.8/800 kB
+Progress (2): 0.3/1.7 MB | 8.0/800 kB
+Progress (2): 0.3/1.7 MB | 8.2/800 kB
+Progress (2): 0.3/1.7 MB | 12/800 kB 
+Progress (2): 0.3/1.7 MB | 12/800 kB
+Progress (2): 0.3/1.7 MB | 12/800 kB
+Progress (2): 0.3/1.7 MB | 17/800 kB
+Progress (2): 0.3/1.7 MB | 21/800 kB
+Progress (2): 0.3/1.7 MB | 25/800 kB
+Progress (2): 0.3/1.7 MB | 29/800 kB
+Progress (2): 0.3/1.7 MB | 33/800 kB
+Progress (2): 0.3/1.7 MB | 37/800 kB
+Progress (3): 0.3/1.7 MB | 37/800 kB | 7.7/79 kB
+Progress (3): 0.3/1.7 MB | 37/800 kB | 16/79 kB 
+Progress (3): 0.3/1.7 MB | 37/800 kB | 25/79 kB
+Progress (3): 0.3/1.7 MB | 37/800 kB | 41/79 kB
+Progress (3): 0.3/1.7 MB | 37/800 kB | 57/79 kB
+Progress (3): 0.3/1.7 MB | 37/800 kB | 74/79 kB
+Progress (3): 0.3/1.7 MB | 37/800 kB | 79 kB   
+                                            
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.18.3/jackson-annotations-2.18.3.jar (79 kB at 577 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-io/11.0.25/jetty-io-11.0.25.jar
+Progress (2): 0.3/1.7 MB | 41/800 kB
+Progress (2): 0.3/1.7 MB | 46/800 kB
+Progress (2): 0.3/1.7 MB | 46/800 kB
+Progress (2): 0.3/1.7 MB | 50/800 kB
+Progress (2): 0.3/1.7 MB | 54/800 kB
+Progress (2): 0.3/1.7 MB | 58/800 kB
+Progress (2): 0.3/1.7 MB | 58/800 kB
+Progress (2): 0.3/1.7 MB | 58/800 kB
+Progress (2): 0.4/1.7 MB | 58/800 kB
+Progress (2): 0.4/1.7 MB | 58/800 kB
+Progress (2): 0.4/1.7 MB | 58/800 kB
+Progress (2): 0.4/1.7 MB | 58/800 kB
+Progress (2): 0.4/1.7 MB | 58/800 kB
+Progress (2): 0.4/1.7 MB | 58/800 kB
+Progress (2): 0.5/1.7 MB | 58/800 kB
+Progress (2): 0.5/1.7 MB | 58/800 kB
+Progress (2): 0.5/1.7 MB | 58/800 kB
+Progress (2): 0.5/1.7 MB | 58/800 kB
+Progress (2): 0.5/1.7 MB | 58/800 kB
+Progress (2): 0.5/1.7 MB | 63/800 kB
+Progress (2): 0.5/1.7 MB | 67/800 kB
+Progress (2): 0.5/1.7 MB | 71/800 kB
+Progress (2): 0.5/1.7 MB | 75/800 kB
+Progress (2): 0.5/1.7 MB | 80/800 kB
+Progress (2): 0.5/1.7 MB | 84/800 kB
+Progress (2): 0.5/1.7 MB | 88/800 kB
+Progress (2): 0.5/1.7 MB | 90/800 kB
+Progress (2): 0.5/1.7 MB | 94/800 kB
+Progress (2): 0.5/1.7 MB | 111/800 kB
+Progress (3): 0.5/1.7 MB | 111/800 kB | 0.9/598 kB
+Progress (3): 0.5/1.7 MB | 111/800 kB | 2.3/598 kB
+Progress (3): 0.5/1.7 MB | 111/800 kB | 3.6/598 kB
+Progress (3): 0.5/1.7 MB | 111/800 kB | 5.0/598 kB
+Progress (3): 0.5/1.7 MB | 111/800 kB | 5.0/598 kB
+Progress (3): 0.5/1.7 MB | 111/800 kB | 5.0/598 kB
+Progress (3): 0.6/1.7 MB | 111/800 kB | 5.0/598 kB
+Progress (3): 0.6/1.7 MB | 111/800 kB | 5.0/598 kB
+Progress (3): 0.6/1.7 MB | 111/800 kB | 5.0/598 kB
+Progress (3): 0.6/1.7 MB | 111/800 kB | 6.4/598 kB
+Progress (3): 0.6/1.7 MB | 111/800 kB | 7.7/598 kB
+Progress (3): 0.6/1.7 MB | 111/800 kB | 9.1/598 kB
+Progress (3): 0.6/1.7 MB | 111/800 kB | 9.1/598 kB
+Progress (3): 0.6/1.7 MB | 123/800 kB | 9.1/598 kB
+Progress (3): 0.6/1.7 MB | 123/800 kB | 9.1/598 kB
+Progress (3): 0.6/1.7 MB | 123/800 kB | 10/598 kB 
+Progress (3): 0.6/1.7 MB | 123/800 kB | 12/598 kB
+Progress (3): 0.6/1.7 MB | 123/800 kB | 13/598 kB
+Progress (3): 0.6/1.7 MB | 123/800 kB | 13/598 kB
+Progress (3): 0.6/1.7 MB | 123/800 kB | 15/598 kB
+Progress (3): 0.6/1.7 MB | 123/800 kB | 16/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 16/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 20/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 20/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 20/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 24/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 25/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 29/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 33/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 37/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 41/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 46/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 50/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 54/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 57/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 62/598 kB
+Progress (3): 0.7/1.7 MB | 123/800 kB | 62/598 kB
+Progress (3): 0.7/1.7 MB | 139/800 kB | 62/598 kB
+Progress (3): 0.7/1.7 MB | 139/800 kB | 62/598 kB
+Progress (3): 0.7/1.7 MB | 156/800 kB | 62/598 kB
+Progress (3): 0.7/1.7 MB | 172/800 kB | 62/598 kB
+Progress (3): 0.7/1.7 MB | 172/800 kB | 62/598 kB
+Progress (3): 0.7/1.7 MB | 188/800 kB | 62/598 kB
+Progress (3): 0.8/1.7 MB | 188/800 kB | 62/598 kB
+Progress (3): 0.8/1.7 MB | 205/800 kB | 62/598 kB
+Progress (3): 0.8/1.7 MB | 205/800 kB | 62/598 kB
+Progress (3): 0.8/1.7 MB | 221/800 kB | 62/598 kB
+Progress (3): 0.8/1.7 MB | 221/800 kB | 62/598 kB
+Progress (3): 0.8/1.7 MB | 221/800 kB | 62/598 kB
+Progress (3): 0.8/1.7 MB | 221/800 kB | 66/598 kB
+Progress (3): 0.8/1.7 MB | 221/800 kB | 70/598 kB
+Progress (3): 0.8/1.7 MB | 221/800 kB | 74/598 kB
+Progress (3): 0.8/1.7 MB | 238/800 kB | 74/598 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 74/598 kB | 3.8/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 74/598 kB | 8.0/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 74/598 kB | 11/274 kB 
+Progress (4): 0.8/1.7 MB | 238/800 kB | 78/598 kB | 11/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 78/598 kB | 11/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 78/598 kB | 16/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 83/598 kB | 16/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 87/598 kB | 16/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 87/598 kB | 20/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 91/598 kB | 20/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 91/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 95/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 238/800 kB | 100/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 254/800 kB | 100/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 254/800 kB | 104/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 254/800 kB | 108/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 254/800 kB | 112/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 112/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 117/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 121/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 123/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 127/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 131/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 136/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 140/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 144/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 148/598 kB | 24/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 148/598 kB | 28/274 kB
+Progress (4): 0.8/1.7 MB | 270/800 kB | 148/598 kB | 28/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 148/598 kB | 28/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 148/598 kB | 28/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 148/598 kB | 28/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 148/598 kB | 28/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 152/598 kB | 28/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 157/598 kB | 28/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 157/598 kB | 32/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 157/598 kB | 36/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 157/598 kB | 40/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 161/598 kB | 40/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 165/598 kB | 40/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 165/598 kB | 45/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 169/598 kB | 45/274 kB
+Progress (4): 0.9/1.7 MB | 270/800 kB | 169/598 kB | 49/274 kB
+Progress (4): 0.9/1.7 MB | 287/800 kB | 169/598 kB | 49/274 kB
+Progress (4): 0.9/1.7 MB | 303/800 kB | 169/598 kB | 49/274 kB
+Progress (4): 0.9/1.7 MB | 319/800 kB | 169/598 kB | 49/274 kB
+Progress (5): 0.9/1.7 MB | 319/800 kB | 169/598 kB | 49/274 kB | 8.2/222 kB
+Progress (5): 0.9/1.7 MB | 336/800 kB | 169/598 kB | 49/274 kB | 8.2/222 kB
+Progress (5): 0.9/1.7 MB | 336/800 kB | 169/598 kB | 49/274 kB | 16/222 kB 
+Progress (5): 0.9/1.7 MB | 336/800 kB | 169/598 kB | 49/274 kB | 25/222 kB
+Progress (5): 0.9/1.7 MB | 352/800 kB | 169/598 kB | 49/274 kB | 25/222 kB
+Progress (5): 0.9/1.7 MB | 352/800 kB | 169/598 kB | 49/274 kB | 41/222 kB
+Progress (5): 0.9/1.7 MB | 352/800 kB | 169/598 kB | 49/274 kB | 57/222 kB
+Progress (5): 0.9/1.7 MB | 352/800 kB | 169/598 kB | 53/274 kB | 57/222 kB
+Progress (5): 0.9/1.7 MB | 352/800 kB | 169/598 kB | 53/274 kB | 74/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 169/598 kB | 53/274 kB | 74/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 174/598 kB | 53/274 kB | 74/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 174/598 kB | 53/274 kB | 90/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 178/598 kB | 53/274 kB | 90/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 188/598 kB | 53/274 kB | 90/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 188/598 kB | 53/274 kB | 106/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 188/598 kB | 53/274 kB | 123/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 205/598 kB | 53/274 kB | 123/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 205/598 kB | 53/274 kB | 131/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 221/598 kB | 53/274 kB | 131/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 221/598 kB | 53/274 kB | 147/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 147/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 0.9/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.0/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.0/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.0/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.0/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.0/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.0/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.1/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.1/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.1/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.1/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.1/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.1/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 164/222 kB
+Progress (5): 1.1/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 180/222 kB
+Progress (5): 1.1/1.7 MB | 369/800 kB | 238/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.1/1.7 MB | 369/800 kB | 254/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 254/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 254/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 270/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 287/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 287/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 303/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 303/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 319/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 319/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 319/598 kB | 53/274 kB | 197/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 319/598 kB | 53/274 kB | 213/222 kB
+Progress (5): 1.2/1.7 MB | 369/800 kB | 319/598 kB | 53/274 kB | 222 kB    
+Progress (5): 1.2/1.7 MB | 385/800 kB | 319/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.2/1.7 MB | 385/800 kB | 336/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.2/1.7 MB | 385/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 385/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 401/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 401/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 418/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 418/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 434/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 434/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 451/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 451/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 467/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 467/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 483/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 500/800 kB | 352/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 500/800 kB | 369/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.3/1.7 MB | 500/800 kB | 385/598 kB | 53/274 kB | 222 kB
+Progress (5): 1.4/1.7 MB | 500/800 kB | 385/598 kB | 53/274 kB | 222 kB
+                                                                       
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-io/11.0.25/jetty-io-11.0.25.jar (222 kB at 680 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/toolchain/jetty-jakarta-servlet-api/5.0.2/jetty-jakarta-servlet-api-5.0.2.jar
+Progress (4): 1.4/1.7 MB | 500/800 kB | 385/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 500/800 kB | 385/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 500/800 kB | 385/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 500/800 kB | 385/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 516/800 kB | 385/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 516/800 kB | 401/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 516/800 kB | 401/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 532/800 kB | 401/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 532/800 kB | 418/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 532/800 kB | 418/598 kB | 53/274 kB
+Progress (4): 1.4/1.7 MB | 549/800 kB | 418/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 549/800 kB | 418/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 549/800 kB | 418/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 549/800 kB | 434/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 565/800 kB | 434/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 565/800 kB | 434/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 565/800 kB | 451/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 582/800 kB | 451/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 582/800 kB | 451/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 598/800 kB | 451/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 598/800 kB | 467/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 598/800 kB | 467/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 598/800 kB | 467/598 kB | 53/274 kB
+Progress (4): 1.5/1.7 MB | 598/800 kB | 483/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 598/800 kB | 483/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 598/800 kB | 483/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 614/800 kB | 483/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 614/800 kB | 483/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 614/800 kB | 500/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 614/800 kB | 500/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 614/800 kB | 500/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 631/800 kB | 500/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 631/800 kB | 516/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 631/800 kB | 516/598 kB | 53/274 kB
+Progress (4): 1.6/1.7 MB | 647/800 kB | 516/598 kB | 53/274 kB
+Progress (4): 1.7 MB | 647/800 kB | 516/598 kB | 53/274 kB    
+Progress (4): 1.7 MB | 647/800 kB | 532/598 kB | 53/274 kB
+Progress (4): 1.7 MB | 664/800 kB | 532/598 kB | 53/274 kB
+Progress (4): 1.7 MB | 680/800 kB | 532/598 kB | 53/274 kB
+Progress (4): 1.7 MB | 680/800 kB | 549/598 kB | 53/274 kB
+                                                          
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.18.3/jackson-databind-2.18.3.jar (1.7 MB at 4.4 MB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-servlet/11.0.25/jetty-servlet-11.0.25.jar
+Progress (3): 696/800 kB | 549/598 kB | 53/274 kB
+Progress (3): 696/800 kB | 565/598 kB | 53/274 kB
+Progress (3): 713/800 kB | 565/598 kB | 53/274 kB
+Progress (3): 713/800 kB | 582/598 kB | 53/274 kB
+Progress (3): 729/800 kB | 582/598 kB | 53/274 kB
+Progress (3): 745/800 kB | 582/598 kB | 53/274 kB
+Progress (3): 745/800 kB | 598/598 kB | 53/274 kB
+Progress (3): 745/800 kB | 598 kB | 53/274 kB    
+                                             
+Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.18.3/jackson-core-2.18.3.jar (598 kB at 1.5 MB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-webapp/11.0.25/jetty-webapp-11.0.25.jar
+Progress (2): 762/800 kB | 53/274 kB
+Progress (2): 778/800 kB | 53/274 kB
+Progress (2): 795/800 kB | 53/274 kB
+Progress (2): 800 kB | 53/274 kB    
+Progress (3): 800 kB | 53/274 kB | 3.2/605 kB
+                                             
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-server/11.0.25/jetty-server-11.0.25.jar (800 kB at 1.9 MB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-api/11.0.25/websocket-jetty-api-11.0.25.jar
+Progress (2): 53/274 kB | 20/605 kB
+Progress (2): 53/274 kB | 28/605 kB
+Progress (2): 53/274 kB | 44/605 kB
+Progress (2): 53/274 kB | 61/605 kB
+Progress (2): 53/274 kB | 77/605 kB
+Progress (2): 53/274 kB | 93/605 kB
+Progress (2): 53/274 kB | 110/605 kB
+Progress (2): 53/274 kB | 126/605 kB
+Progress (2): 53/274 kB | 142/605 kB
+Progress (2): 53/274 kB | 159/605 kB
+Progress (2): 53/274 kB | 175/605 kB
+Progress (2): 53/274 kB | 192/605 kB
+Progress (2): 53/274 kB | 208/605 kB
+Progress (2): 53/274 kB | 224/605 kB
+Progress (2): 53/274 kB | 241/605 kB
+Progress (2): 53/274 kB | 257/605 kB
+Progress (2): 53/274 kB | 274/605 kB
+Progress (2): 53/274 kB | 290/605 kB
+Progress (2): 53/274 kB | 306/605 kB
+Progress (2): 53/274 kB | 323/605 kB
+Progress (2): 53/274 kB | 339/605 kB
+Progress (3): 53/274 kB | 339/605 kB | 8.2/159 kB
+Progress (3): 53/274 kB | 355/605 kB | 8.2/159 kB
+Progress (3): 53/274 kB | 355/605 kB | 25/159 kB 
+Progress (3): 53/274 kB | 372/605 kB | 25/159 kB
+Progress (3): 53/274 kB | 388/605 kB | 25/159 kB
+Progress (4): 53/274 kB | 388/605 kB | 25/159 kB | 8.2/166 kB
+Progress (4): 53/274 kB | 388/605 kB | 25/159 kB | 16/166 kB 
+Progress (4): 53/274 kB | 405/605 kB | 25/159 kB | 16/166 kB
+Progress (4): 53/274 kB | 405/605 kB | 25/159 kB | 33/166 kB
+Progress (4): 53/274 kB | 405/605 kB | 41/159 kB | 33/166 kB
+Progress (4): 53/274 kB | 421/605 kB | 41/159 kB | 33/166 kB
+Progress (4): 53/274 kB | 421/605 kB | 41/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 437/605 kB | 41/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 454/605 kB | 41/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 454/605 kB | 57/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 470/605 kB | 57/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 470/605 kB | 74/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 487/605 kB | 74/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 487/605 kB | 90/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 503/605 kB | 90/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 503/605 kB | 106/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 519/605 kB | 106/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 519/605 kB | 123/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 536/605 kB | 123/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 552/605 kB | 123/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 568/605 kB | 123/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 585/605 kB | 123/159 kB | 49/166 kB
+Progress (4): 53/274 kB | 585/605 kB | 123/159 kB | 66/166 kB
+Progress (4): 53/274 kB | 601/605 kB | 123/159 kB | 66/166 kB
+Progress (4): 53/274 kB | 605 kB | 123/159 kB | 66/166 kB    
+Progress (4): 53/274 kB | 605 kB | 123/159 kB | 82/166 kB
+Progress (4): 53/274 kB | 605 kB | 139/159 kB | 82/166 kB
+Progress (4): 53/274 kB | 605 kB | 147/159 kB | 82/166 kB
+                                                         
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/toolchain/jetty-jakarta-servlet-api/5.0.2/jetty-jakarta-servlet-api-5.0.2.jar (605 kB at 1.2 MB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-common/11.0.25/websocket-jetty-common-11.0.25.jar
+Progress (3): 53/274 kB | 147/159 kB | 98/166 kB
+Progress (3): 53/274 kB | 156/159 kB | 98/166 kB
+Progress (3): 53/274 kB | 159 kB | 98/166 kB    
+                                            
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-webapp/11.0.25/jetty-webapp-11.0.25.jar (159 kB at 309 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-servlet/11.0.25/websocket-servlet-11.0.25.jar
+Progress (2): 53/274 kB | 115/166 kB
+Progress (2): 53/274 kB | 131/166 kB
+Progress (2): 53/274 kB | 147/166 kB
+Progress (2): 53/274 kB | 164/166 kB
+Progress (2): 53/274 kB | 166 kB    
+Progress (3): 53/274 kB | 166 kB | 7.7/41 kB
+Progress (3): 53/274 kB | 166 kB | 16/41 kB 
+Progress (3): 53/274 kB | 166 kB | 32/41 kB
+Progress (3): 53/274 kB | 166 kB | 41 kB   
+                                        
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-servlet/11.0.25/jetty-servlet-11.0.25.jar (166 kB at 312 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.9.25/kotlin-stdlib-1.9.25.jar
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-api/11.0.25/websocket-jetty-api-11.0.25.jar (41 kB at 77 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.9.25/kotlin-stdlib-jdk7-1.9.25.jar
+Progress (1): 57/274 kB
+Progress (1): 61/274 kB
+Progress (1): 65/274 kB
+Progress (1): 69/274 kB
+Progress (1): 73/274 kB
+Progress (1): 77/274 kB
+Progress (1): 82/274 kB
+Progress (1): 86/274 kB
+Progress (1): 90/274 kB
+Progress (1): 94/274 kB
+Progress (1): 99/274 kB
+Progress (1): 103/274 kB
+Progress (1): 107/274 kB
+Progress (1): 111/274 kB
+Progress (1): 115/274 kB
+Progress (1): 120/274 kB
+Progress (1): 126/274 kB
+Progress (1): 126/274 kB
+Progress (1): 142/274 kB
+Progress (2): 142/274 kB | 7.7/18 kB
+Progress (3): 142/274 kB | 7.7/18 kB | 961 B
+Progress (3): 142/274 kB | 16/18 kB | 961 B 
+Progress (3): 142/274 kB | 18 kB | 961 B   
+                                        
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.9.25/kotlin-stdlib-jdk7-1.9.25.jar (961 B at 1.7 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-util/11.0.25/jetty-util-11.0.25.jar
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-servlet/11.0.25/websocket-servlet-11.0.25.jar (18 kB at 31 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-security/11.0.25/jetty-security-11.0.25.jar
+Progress (2): 142/274 kB | 0/1.7 MB
+Progress (2): 142/274 kB | 0/1.7 MB
+Progress (2): 142/274 kB | 0/1.7 MB
+Progress (2): 159/274 kB | 0/1.7 MB
+Progress (2): 159/274 kB | 0/1.7 MB
+Progress (3): 159/274 kB | 0/1.7 MB | 7.7/44 kB
+Progress (3): 159/274 kB | 0/1.7 MB | 16/44 kB 
+Progress (3): 159/274 kB | 0/1.7 MB | 32/44 kB
+Progress (3): 159/274 kB | 0/1.7 MB | 44 kB   
+                                           
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-jetty-common/11.0.25/websocket-jetty-common-11.0.25.jar (44 kB at 74 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-xml/11.0.25/jetty-xml-11.0.25.jar
+Progress (2): 159/274 kB | 0.1/1.7 MB
+Progress (2): 159/274 kB | 0.1/1.7 MB
+Progress (2): 159/274 kB | 0.1/1.7 MB
+Progress (2): 159/274 kB | 0.1/1.7 MB
+Progress (2): 175/274 kB | 0.1/1.7 MB
+Progress (2): 175/274 kB | 0.1/1.7 MB
+Progress (2): 175/274 kB | 0.1/1.7 MB
+Progress (2): 175/274 kB | 0.2/1.7 MB
+Progress (2): 175/274 kB | 0.2/1.7 MB
+Progress (2): 175/274 kB | 0.2/1.7 MB
+Progress (2): 175/274 kB | 0.2/1.7 MB
+Progress (2): 192/274 kB | 0.2/1.7 MB
+Progress (2): 192/274 kB | 0.2/1.7 MB
+Progress (2): 192/274 kB | 0.2/1.7 MB
+Progress (2): 192/274 kB | 0.3/1.7 MB
+Progress (2): 192/274 kB | 0.3/1.7 MB
+Progress (2): 192/274 kB | 0.3/1.7 MB
+Progress (2): 192/274 kB | 0.3/1.7 MB
+Progress (2): 208/274 kB | 0.3/1.7 MB
+Progress (2): 208/274 kB | 0.3/1.7 MB
+Progress (2): 208/274 kB | 0.3/1.7 MB
+Progress (2): 208/274 kB | 0.4/1.7 MB
+Progress (2): 208/274 kB | 0.4/1.7 MB
+Progress (3): 208/274 kB | 0.4/1.7 MB | 7.7/74 kB
+Progress (3): 208/274 kB | 0.4/1.7 MB | 8.2/74 kB
+Progress (3): 208/274 kB | 0.4/1.7 MB | 25/74 kB 
+Progress (3): 213/274 kB | 0.4/1.7 MB | 25/74 kB
+Progress (3): 213/274 kB | 0.4/1.7 MB | 25/74 kB
+Progress (3): 213/274 kB | 0.4/1.7 MB | 41/74 kB
+Progress (4): 213/274 kB | 0.4/1.7 MB | 41/74 kB | 7.7/122 kB
+Progress (4): 213/274 kB | 0.4/1.7 MB | 41/74 kB | 8.2/122 kB
+Progress (4): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 8.2/122 kB
+Progress (4): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 25/122 kB 
+Progress (4): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 25/122 kB
+Progress (4): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 41/122 kB
+Progress (5): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 41/122 kB | 8.2/572 kB
+Progress (5): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 41/122 kB | 8.2/572 kB
+Progress (5): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 41/122 kB | 25/572 kB 
+Progress (5): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 57/122 kB | 25/572 kB
+Progress (5): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 57/122 kB | 41/572 kB
+Progress (5): 213/274 kB | 0.4/1.7 MB | 57/74 kB | 57/122 kB | 41/572 kB
+Progress (5): 213/274 kB | 0.5/1.7 MB | 57/74 kB | 57/122 kB | 41/572 kB
+Progress (5): 213/274 kB | 0.5/1.7 MB | 57/74 kB | 74/122 kB | 41/572 kB
+Progress (5): 213/274 kB | 0.5/1.7 MB | 57/74 kB | 90/122 kB | 41/572 kB
+Progress (5): 213/274 kB | 0.5/1.7 MB | 57/74 kB | 106/122 kB | 41/572 kB
+Progress (5): 213/274 kB | 0.5/1.7 MB | 57/74 kB | 122 kB | 41/572 kB    
+Progress (5): 213/274 kB | 0.5/1.7 MB | 57/74 kB | 122 kB | 57/572 kB
+Progress (5): 213/274 kB | 0.5/1.7 MB | 57/74 kB | 122 kB | 57/572 kB
+Progress (5): 213/274 kB | 0.5/1.7 MB | 57/74 kB | 122 kB | 57/572 kB
+Progress (5): 213/274 kB | 0.5/1.7 MB | 57/74 kB | 122 kB | 57/572 kB
+                                                                     
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-security/11.0.25/jetty-security-11.0.25.jar (122 kB at 173 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-core-common/11.0.25/websocket-core-common-11.0.25.jar
+Progress (4): 213/274 kB | 0.5/1.7 MB | 74/74 kB | 57/572 kB
+Progress (4): 213/274 kB | 0.5/1.7 MB | 74 kB | 57/572 kB   
+Progress (4): 229/274 kB | 0.5/1.7 MB | 74 kB | 57/572 kB
+Progress (4): 229/274 kB | 0.5/1.7 MB | 74 kB | 57/572 kB
+Progress (4): 229/274 kB | 0.5/1.7 MB | 74 kB | 74/572 kB
+Progress (4): 229/274 kB | 0.5/1.7 MB | 74 kB | 74/572 kB
+                                                         
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-xml/11.0.25/jetty-xml-11.0.25.jar (74 kB at 103 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-core-server/11.0.25/websocket-core-server-11.0.25.jar
+Progress (3): 229/274 kB | 0.5/1.7 MB | 74/572 kB
+Progress (3): 229/274 kB | 0.6/1.7 MB | 74/572 kB
+Progress (3): 229/274 kB | 0.6/1.7 MB | 74/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 74/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 90/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 90/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 90/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 106/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 123/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 123/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 139/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 139/572 kB
+Progress (3): 246/274 kB | 0.6/1.7 MB | 147/572 kB
+Progress (3): 246/274 kB | 0.7/1.7 MB | 147/572 kB
+Progress (3): 246/274 kB | 0.7/1.7 MB | 147/572 kB
+Progress (3): 246/274 kB | 0.7/1.7 MB | 164/572 kB
+Progress (3): 246/274 kB | 0.7/1.7 MB | 164/572 kB
+Progress (3): 246/274 kB | 0.7/1.7 MB | 164/572 kB
+Progress (3): 246/274 kB | 0.7/1.7 MB | 180/572 kB
+Progress (3): 262/274 kB | 0.7/1.7 MB | 180/572 kB
+Progress (3): 262/274 kB | 0.7/1.7 MB | 180/572 kB
+Progress (3): 262/274 kB | 0.7/1.7 MB | 180/572 kB
+Progress (3): 262/274 kB | 0.7/1.7 MB | 197/572 kB
+Progress (3): 262/274 kB | 0.8/1.7 MB | 197/572 kB
+Progress (3): 262/274 kB | 0.8/1.7 MB | 197/572 kB
+Progress (3): 262/274 kB | 0.8/1.7 MB | 213/572 kB
+Progress (3): 262/274 kB | 0.8/1.7 MB | 213/572 kB
+Progress (3): 262/274 kB | 0.8/1.7 MB | 229/572 kB
+Progress (3): 262/274 kB | 0.8/1.7 MB | 229/572 kB
+Progress (3): 262/274 kB | 0.8/1.7 MB | 229/572 kB
+Progress (3): 274 kB | 0.8/1.7 MB | 229/572 kB    
+Progress (3): 274 kB | 0.8/1.7 MB | 229/572 kB
+Progress (3): 274 kB | 0.8/1.7 MB | 246/572 kB
+Progress (3): 274 kB | 0.9/1.7 MB | 246/572 kB
+                                              
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-http/11.0.25/jetty-http-11.0.25.jar (274 kB at 359 kB/s)
+Progress (2): 0.9/1.7 MB | 262/572 kB
+Progress (2): 0.9/1.7 MB | 262/572 kB
+Progress (2): 0.9/1.7 MB | 262/572 kB
+Progress (2): 0.9/1.7 MB | 279/572 kB
+Progress (2): 0.9/1.7 MB | 279/572 kB
+Progress (2): 0.9/1.7 MB | 279/572 kB
+Progress (2): 0.9/1.7 MB | 295/572 kB
+Progress (2): 0.9/1.7 MB | 295/572 kB
+Progress (2): 1.0/1.7 MB | 295/572 kB
+Progress (2): 1.0/1.7 MB | 311/572 kB
+Progress (2): 1.0/1.7 MB | 311/572 kB
+Progress (2): 1.0/1.7 MB | 311/572 kB
+Progress (2): 1.0/1.7 MB | 328/572 kB
+Progress (2): 1.0/1.7 MB | 328/572 kB
+Progress (2): 1.0/1.7 MB | 328/572 kB
+Progress (2): 1.0/1.7 MB | 344/572 kB
+Progress (2): 1.0/1.7 MB | 344/572 kB
+Progress (2): 1.0/1.7 MB | 360/572 kB
+Progress (2): 1.1/1.7 MB | 360/572 kB
+Progress (2): 1.1/1.7 MB | 360/572 kB
+Progress (2): 1.1/1.7 MB | 377/572 kB
+Progress (2): 1.1/1.7 MB | 377/572 kB
+Progress (3): 1.1/1.7 MB | 377/572 kB | 8.2/195 kB
+Progress (3): 1.1/1.7 MB | 377/572 kB | 8.2/195 kB
+Progress (3): 1.1/1.7 MB | 377/572 kB | 25/195 kB 
+Progress (3): 1.1/1.7 MB | 393/572 kB | 25/195 kB
+Progress (3): 1.1/1.7 MB | 393/572 kB | 25/195 kB
+Progress (3): 1.1/1.7 MB | 393/572 kB | 41/195 kB
+Progress (3): 1.1/1.7 MB | 393/572 kB | 46/195 kB
+Progress (3): 1.1/1.7 MB | 393/572 kB | 62/195 kB
+Progress (3): 1.1/1.7 MB | 393/572 kB | 79/195 kB
+Progress (3): 1.1/1.7 MB | 393/572 kB | 90/195 kB
+Progress (3): 1.1/1.7 MB | 393/572 kB | 106/195 kB
+Progress (3): 1.1/1.7 MB | 393/572 kB | 106/195 kB
+Progress (3): 1.2/1.7 MB | 393/572 kB | 106/195 kB
+Progress (3): 1.2/1.7 MB | 393/572 kB | 123/195 kB
+Progress (3): 1.2/1.7 MB | 410/572 kB | 123/195 kB
+Progress (3): 1.2/1.7 MB | 410/572 kB | 123/195 kB
+Progress (3): 1.2/1.7 MB | 410/572 kB | 123/195 kB
+Progress (3): 1.2/1.7 MB | 426/572 kB | 123/195 kB
+Progress (3): 1.2/1.7 MB | 442/572 kB | 123/195 kB
+Progress (3): 1.2/1.7 MB | 459/572 kB | 123/195 kB
+Progress (3): 1.2/1.7 MB | 459/572 kB | 131/195 kB
+Progress (4): 1.2/1.7 MB | 459/572 kB | 131/195 kB | 3.2/65 kB
+Progress (4): 1.2/1.7 MB | 475/572 kB | 131/195 kB | 3.2/65 kB
+Progress (4): 1.2/1.7 MB | 475/572 kB | 131/195 kB | 20/65 kB 
+Progress (4): 1.2/1.7 MB | 492/572 kB | 131/195 kB | 20/65 kB
+Progress (4): 1.2/1.7 MB | 492/572 kB | 131/195 kB | 28/65 kB
+Progress (4): 1.2/1.7 MB | 492/572 kB | 147/195 kB | 28/65 kB
+Progress (4): 1.2/1.7 MB | 492/572 kB | 164/195 kB | 28/65 kB
+Progress (4): 1.2/1.7 MB | 492/572 kB | 168/195 kB | 28/65 kB
+Progress (4): 1.2/1.7 MB | 492/572 kB | 184/195 kB | 28/65 kB
+Progress (4): 1.2/1.7 MB | 492/572 kB | 195 kB | 28/65 kB    
+Progress (4): 1.2/1.7 MB | 492/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.2/1.7 MB | 492/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.2/1.7 MB | 508/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.2/1.7 MB | 508/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.2/1.7 MB | 524/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.2/1.7 MB | 524/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.2/1.7 MB | 541/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.3/1.7 MB | 541/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.3/1.7 MB | 557/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.3/1.7 MB | 557/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.3/1.7 MB | 557/572 kB | 195 kB | 44/65 kB
+Progress (4): 1.3/1.7 MB | 572 kB | 195 kB | 44/65 kB    
+Progress (4): 1.3/1.7 MB | 572 kB | 195 kB | 61/65 kB
+Progress (4): 1.3/1.7 MB | 572 kB | 195 kB | 61/65 kB
+Progress (4): 1.3/1.7 MB | 572 kB | 195 kB | 65 kB   
+Progress (4): 1.3/1.7 MB | 572 kB | 195 kB | 65 kB
+Progress (4): 1.3/1.7 MB | 572 kB | 195 kB | 65 kB
+Progress (4): 1.4/1.7 MB | 572 kB | 195 kB | 65 kB
+                                                  
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-core-common/11.0.25/websocket-core-common-11.0.25.jar (195 kB at 227 kB/s)
+Progress (3): 1.4/1.7 MB | 572 kB | 65 kB
+Progress (3): 1.4/1.7 MB | 572 kB | 65 kB
+Progress (3): 1.4/1.7 MB | 572 kB | 65 kB
+Progress (3): 1.4/1.7 MB | 572 kB | 65 kB
+Progress (3): 1.4/1.7 MB | 572 kB | 65 kB
+Progress (3): 1.4/1.7 MB | 572 kB | 65 kB
+Progress (3): 1.5/1.7 MB | 572 kB | 65 kB
+                                         
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/jetty-util/11.0.25/jetty-util-11.0.25.jar (572 kB at 661 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/eclipse/jetty/websocket/websocket-core-server/11.0.25/websocket-core-server-11.0.25.jar (65 kB at 75 kB/s)
+Progress (1): 1.5/1.7 MB
+Progress (1): 1.5/1.7 MB
+Progress (1): 1.5/1.7 MB
+Progress (1): 1.5/1.7 MB
+Progress (1): 1.5/1.7 MB
+Progress (1): 1.6/1.7 MB
+Progress (1): 1.6/1.7 MB
+Progress (1): 1.6/1.7 MB
+Progress (1): 1.6/1.7 MB
+Progress (1): 1.6/1.7 MB
+Progress (1): 1.6/1.7 MB
+Progress (1): 1.7/1.7 MB
+Progress (1): 1.7/1.7 MB
+Progress (1): 1.7/1.7 MB
+Progress (1): 1.7/1.7 MB
+Progress (1): 1.7 MB    
+                    
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.9.25/kotlin-stdlib-1.9.25.jar (1.7 MB at 1.9 MB/s)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ pawnshop ---
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ pawnshop ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug release 21] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[13,19] cannot find symbol
+  symbol:   class ICollateralItemStorage
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[14,24] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[15,47] cannot find symbol
+  symbol:   class ICollateralItemStorage
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[20,13] cannot find symbol
+  symbol:   class Borrower
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[21,13] cannot find symbol
+  symbol:   class Appraiser
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[22,13] cannot find symbol
+  symbol:   class Cashier
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[62,54] cannot find symbol
+  symbol:   class Borrower
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[62,70] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[63,72] cannot find symbol
+  symbol:   class IStolenItemCheck
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[62,13] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[79,13] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[85,43] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[86,50] cannot find symbol
+  symbol:   class IStolenItemCheck
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[85,13] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[93,13] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[156,35] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[172,28] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[260,26] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[20,37] cannot find symbol
+  symbol:   class Borrower
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[21,39] cannot find symbol
+  symbol:   class Appraiser
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[22,35] cannot find symbol
+  symbol:   class Cashier
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[38,22] cannot find symbol
+  symbol:   class PawnshopModule
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[38,50] cannot find symbol
+  symbol:   class PawnshopModule
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[40,21] cannot find symbol
+  symbol:   class ICollateralItemStorage
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[40,71] cannot find symbol
+  symbol:   class ICollateralItemStorage
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[56,62] cannot find symbol
+  symbol:   variable LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[57,14] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[58,13] cannot find symbol
+  symbol:   class CollateralHtmlReport
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[66,34] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[65,53] cannot find symbol
+  symbol:   class AgreementModule
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[81,9] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[81,35] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[88,9] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[94,9] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[97,9] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[98,21] cannot find symbol
+  symbol:   class StolenItemCheckService
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[110,14] cannot find symbol
+  symbol:   class PawnshopParticipant
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[113,9] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[117,9] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[125,9] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[195,9] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[217,13] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[232,9] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[242,40] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[243,49] cannot find symbol
+  symbol:   class StolenItemCheckService
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[244,38] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[248,49] cannot find symbol
+  symbol:   class StolenItemCheckService
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[274,9] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[292,72] cannot find symbol
+  symbol:   class Cashier
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[293,67] cannot find symbol
+  symbol:   class StolenItemCheckService
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[295,9] cannot find symbol
+  symbol:   class StolenItemCheckService
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[295,46] cannot find symbol
+  symbol:   class StolenItemCheckService
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[298,9] cannot find symbol
+  symbol:   class ICollateralAppraisal
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[298,48] cannot find symbol
+  symbol:   class ICollateralAppraisal
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[299,50] cannot find symbol
+  symbol: class CollateralItem
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[300,50] cannot find symbol
+  symbol: class CollateralItem
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[299,13] method does not override or implement a method from a supertype
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[300,13] method does not override or implement a method from a supertype
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[302,9] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[303,19] cannot find symbol
+  symbol:   class Cashier
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[308,60] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[308,49] incompatible types: cannot infer type arguments for java.util.ArrayList<>
+    reason: cannot infer type-variable(s) E
+      (argument mismatch; no instance(s) of type variable(s) E exist so that java.util.List<E> conforms to int)
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[320,14] cannot find symbol
+  symbol:   class PawnshopParticipant
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[321,38] cannot find symbol
+  symbol:   class PawnshopParticipant
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[325,9] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[326,9] cannot find symbol
+  symbol:   class IStolenItemCheck
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[326,40] cannot find symbol
+  symbol:   class StolenItemCheckService
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[338,9] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[341,9] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[341,40] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[344,13] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[345,13] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[348,9] cannot find symbol
+  symbol:   class CollateralItem
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[349,9] cannot find symbol
+  symbol:   class IStolenItemCheck
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[349,44] cannot find symbol
+  symbol:   class IStolenItemCheck
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[350,47] cannot find symbol
+  symbol: class CollateralItem
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[350,13] method does not override or implement a method from a supertype
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[352,9] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[358,13] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[364,13] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[372,9] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[388,13] cannot find symbol
+  symbol:   class LoanAgreement
+  location: class pawnshop.Main
+[INFO] 82 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.462 s
+[INFO] Finished at: 2026-12-11T02:04:33+02:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:compile (default-compile) on project pawnshop: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[13,19] cannot find symbol
+[ERROR]   symbol:   class ICollateralItemStorage
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[14,24] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[15,47] cannot find symbol
+[ERROR]   symbol:   class ICollateralItemStorage
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[20,13] cannot find symbol
+[ERROR]   symbol:   class Borrower
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[21,13] cannot find symbol
+[ERROR]   symbol:   class Appraiser
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[22,13] cannot find symbol
+[ERROR]   symbol:   class Cashier
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[62,54] cannot find symbol
+[ERROR]   symbol:   class Borrower
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[62,70] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[63,72] cannot find symbol
+[ERROR]   symbol:   class IStolenItemCheck
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[62,13] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[79,13] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[85,43] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[86,50] cannot find symbol
+[ERROR]   symbol:   class IStolenItemCheck
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[85,13] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[93,13] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[156,35] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[172,28] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[260,26] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[20,37] cannot find symbol
+[ERROR]   symbol:   class Borrower
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[21,39] cannot find symbol
+[ERROR]   symbol:   class Appraiser
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[22,35] cannot find symbol
+[ERROR]   symbol:   class Cashier
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[38,22] cannot find symbol
+[ERROR]   symbol:   class PawnshopModule
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[38,50] cannot find symbol
+[ERROR]   symbol:   class PawnshopModule
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[40,21] cannot find symbol
+[ERROR]   symbol:   class ICollateralItemStorage
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[40,71] cannot find symbol
+[ERROR]   symbol:   class ICollateralItemStorage
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[56,62] cannot find symbol
+[ERROR]   symbol:   variable LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[57,14] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[58,13] cannot find symbol
+[ERROR]   symbol:   class CollateralHtmlReport
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[66,34] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[65,53] cannot find symbol
+[ERROR]   symbol:   class AgreementModule
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[81,9] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[81,35] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[88,9] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[94,9] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[97,9] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[98,21] cannot find symbol
+[ERROR]   symbol:   class StolenItemCheckService
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[110,14] cannot find symbol
+[ERROR]   symbol:   class PawnshopParticipant
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[113,9] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[117,9] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[125,9] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[195,9] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[217,13] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[232,9] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[242,40] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[243,49] cannot find symbol
+[ERROR]   symbol:   class StolenItemCheckService
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[244,38] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[248,49] cannot find symbol
+[ERROR]   symbol:   class StolenItemCheckService
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[274,9] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[292,72] cannot find symbol
+[ERROR]   symbol:   class Cashier
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[293,67] cannot find symbol
+[ERROR]   symbol:   class StolenItemCheckService
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[295,9] cannot find symbol
+[ERROR]   symbol:   class StolenItemCheckService
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[295,46] cannot find symbol
+[ERROR]   symbol:   class StolenItemCheckService
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[298,9] cannot find symbol
+[ERROR]   symbol:   class ICollateralAppraisal
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[298,48] cannot find symbol
+[ERROR]   symbol:   class ICollateralAppraisal
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[299,50] cannot find symbol
+[ERROR]   symbol: class CollateralItem
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[300,50] cannot find symbol
+[ERROR]   symbol: class CollateralItem
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[299,13] method does not override or implement a method from a supertype
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[300,13] method does not override or implement a method from a supertype
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[302,9] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[303,19] cannot find symbol
+[ERROR]   symbol:   class Cashier
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[308,60] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[308,49] incompatible types: cannot infer type arguments for java.util.ArrayList<>
+[ERROR]     reason: cannot infer type-variable(s) E
+[ERROR]       (argument mismatch; no instance(s) of type variable(s) E exist so that java.util.List<E> conforms to int)
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[320,14] cannot find symbol
+[ERROR]   symbol:   class PawnshopParticipant
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[321,38] cannot find symbol
+[ERROR]   symbol:   class PawnshopParticipant
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[325,9] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[326,9] cannot find symbol
+[ERROR]   symbol:   class IStolenItemCheck
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[326,40] cannot find symbol
+[ERROR]   symbol:   class StolenItemCheckService
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[338,9] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[341,9] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[341,40] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[344,13] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[345,13] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[348,9] cannot find symbol
+[ERROR]   symbol:   class CollateralItem
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[349,9] cannot find symbol
+[ERROR]   symbol:   class IStolenItemCheck
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[349,44] cannot find symbol
+[ERROR]   symbol:   class IStolenItemCheck
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[350,47] cannot find symbol
+[ERROR]   symbol: class CollateralItem
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[350,13] method does not override or implement a method from a supertype
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[352,9] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[358,13] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[364,13] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[372,9] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] /C:/Users/pusto/Desktop/���/prak1/pawnshop/src/main/java/pawnshop/Main.java:[388,13] cannot find symbol
+[ERROR]   symbol:   class LoanAgreement
+[ERROR]   location: class pawnshop.Main
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+EXIT CODE: 1

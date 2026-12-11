@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ломбард — облік застави</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/" aria-label="Ломбард — головна">
+        <span class="brand-mark" aria-hidden="true">Л</span>
+        <span><strong>ЛОМБАРД</strong><small>Облік заставного майна</small></span>
+      </a>
+      <div class="session"><span class="status-dot" aria-hidden="true"></span>Робочий договір <strong>WEB-1</strong><span class="status-label">Чернетка</span></div>
+    </div>
+  </header>
+  <main>
+    <section class="page-heading" aria-labelledby="page-title">
+      <p class="eyebrow">РЕЄСТР МАЙНА</p>
+      <h1 id="page-title">Облік застави</h1>
+      <p class="subtitle">Зберігайте відомості про речі, уточнюйте оцінку та підтримуйте реєстр в актуальному стані.</p>
+    </section>
+    <div id="message" class="notice" role="status" aria-live="polite" hidden></div>
+    <div class="workspace">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-heading"><span class="section-number">01</span><h2 id="form-title">Додати заставну річ</h2></div>
+        <p class="panel-intro" id="form-intro">Заповніть відомості для нового запису.</p>
+        <form id="item-form" novalidate>
+          <fieldset id="fields">
+            <legend class="sr-only">Відомості про заставну річ</legend>
+            <label for="item-id">Ідентифікатор речі</label>
+            <input id="item-id" name="id" type="text" placeholder="Наприклад, L-001" autocomplete="off">
+            <label for="item-description">Опис речі</label>
+            <textarea id="item-description" name="description" rows="3" placeholder="Назва та характерні ознаки"></textarea>
+            <label for="item-value">Оцінка, грн</label>
+            <input id="item-value" name="appraisedValue" type="text" inputmode="decimal" placeholder="1500.00" aria-describedby="value-hint" autocomplete="off">
+            <p class="field-hint" id="value-hint">Для копійок використовуйте крапку.</p>
+            <div class="form-actions"><button id="save-button" class="button primary" type="submit">Додати річ</button><button id="cancel-button" class="button secondary" type="button" hidden>Скасувати</button></div>
+          </fieldset>
+        </form>
+        <p class="form-footnote">Зміни відображаються у реєстрі після підтвердження збереження.</p>
+      </section>
+      <section class="panel registry-panel" aria-labelledby="registry-title">
+        <div class="registry-heading"><div><span class="section-number">02</span><h2 id="registry-title">Заставні речі</h2><p id="record-count" class="record-count">Завантаження списку…</p></div><button id="refresh-button" class="button secondary compact" type="button">Оновити</button></div>
+        <div class="table-wrap" tabindex="0" aria-label="Таблиця заставних речей">
+          <table>
+            <thead><tr><th scope="col">ID</th><th scope="col">Опис речі</th><th scope="col" class="money">Оцінка, грн</th><th scope="col" class="actions-head">Дії</th></tr></thead>
+            <tbody id="items"><tr><td colspan="4" class="empty-cell">Отримуємо відомості…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="registry-footer"><span class="footer-square" aria-hidden="true"></span><span>Навчальний позичальник</span><span class="footer-state">Реєстр робочого договору</span></div>
+      </section>
+    </div>
+    <footer class="page-footer"><span>Ломбард</span><span>Точний облік. Зрозумілі рішення.</span></footer>
+  </main>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Видалити заставну річ?</h2>
+    <p>Запис <strong id="delete-id"></strong> буде видалено з реєстру.</p>
+    <div class="dialog-actions"><button id="delete-cancel" class="button secondary" type="button">Залишити</button><button id="delete-confirm" class="button danger" type="button">Видалити запис</button></div>
+  </dialog>
+</body>
+</html>

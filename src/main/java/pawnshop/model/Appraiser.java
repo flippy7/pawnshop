@@ -1,4 +1,4 @@
-package pawnshop;
+package pawnshop.model;
 
 import java.math.BigDecimal;
 /** Визначає, записує та повертає оцінку. */

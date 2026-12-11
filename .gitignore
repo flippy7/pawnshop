@@ -23,3 +23,5 @@ target/
 build/
 !specs/002-pawnshop-prototype/logs/*.log
 !specs/003-sqlite-guice-persistence/logs/*.log
+
+!specs/004-pawnshop-mvc/logs/*.log

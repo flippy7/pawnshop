@@ -1,0 +1,57 @@
+@startuml
+!pragma layout smetana
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+left to right direction
+actor "Працівник ломбарду" as User
+component "Main\nскладання і запуск" as Main
+package "view" {
+  component "index.html\nscript.js\nstyle.css" as Page
+  component "PawnshopWebView" as View
+  component "ApiResponse" as Response
+}
+package "controller" {
+  component "PawnshopController" as Controller
+}
+package "model" {
+  component "LoanAgreement\nCollateralItem\nпредметні правила" as Model
+  component "OperationResult\nFailureReason" as Result
+  interface "ICollateralItemStorage" as IStorage
+}
+package "infrastructure" {
+  interface "WebServer" as IServer
+  component "JavalinWebServer\nмаршрути і JSON" as Adapter
+  component "SqliteCollateralItemStorage\nSQL і транзакції" as Storage
+  component "PawnshopModule\nGuice bindings" as Module
+}
+node "Локальний вебсервер Jetty\n127.0.0.1:8080" as Jetty
+database "SQLite\ntarget/pawnshop.db" as DB
+User --> Page : робота зі сторінкою
+Page --> Jetty : GET / POST / PUT / DELETE
+Jetty --> Adapter : запит
+Adapter ..|> IServer
+Main --> IServer : start(controller,8080)
+Main --> Module : createInjector
+Main --> Model : getInstance і WEB-1
+Main --> Controller : new(model,view)
+Adapter --> Controller : значення запиту
+Controller --> Model : предметна операція
+Model --> IStorage
+Storage ..|> IStorage
+Storage --> DB
+Model --> Result
+Controller --> View : результат моделі
+View --> Response
+Response ..> Adapter : готові код і дані
+Module ..> IStorage : прив’язка до Storage
+Module ..> IServer : прив’язка до Adapter
+note bottom of Model
+Не знає HTTP/Javalin/JSON.
+Список речей та перевірки R1–R6.
+end note
+note bottom of Adapter
+Єдине місце вебфреймворку і JSON.
+Правила та повідомлення визначає модель.
+end note
+@enduml

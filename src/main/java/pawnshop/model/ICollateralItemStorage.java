@@ -1,4 +1,4 @@
-package pawnshop;
+package pawnshop.model;
 
 import java.util.List;
 
@@ -14,6 +14,14 @@ public interface ICollateralItemStorage {
     void saveCollateralItems(Runnable saveActions);
     /** Зберігає валідну оцінену річ лише всередині кроку, без окремого commit. */
     void saveCollateralItem(CollateralItem item);
-    /** Повертає всі незалежні об'єкти після завершення кроку або відмовляє повністю. */
+    /** Повертає незалежні об'єкти, зокрема всередині поточної транзакції; або відмовляє повністю. */
     List<CollateralItem> findAllCollateralItems();
+    /** Перевіряє наявність за точним ключем. */
+    boolean existsById(String id);
+    /** Вставляє нову оцінену річ у поточній транзакції, без перезаписування дубля. */
+    void insertCollateralItem(CollateralItem item);
+    /** Змінює лише опис і оцінку; false означає відсутній ключ. */
+    boolean updateCollateralItem(CollateralItem item);
+    /** Видаляє точний ключ; false означає відсутній запис. */
+    boolean deleteCollateralItem(String id);
 }

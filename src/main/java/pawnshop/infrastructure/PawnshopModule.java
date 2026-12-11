@@ -1,4 +1,6 @@
-package pawnshop;
+package pawnshop.infrastructure;
+
+import pawnshop.model.*;
 
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
@@ -16,6 +18,7 @@ public final class PawnshopModule extends AbstractModule implements AutoCloseabl
 
     @Override protected void configure() {
         bind(ICollateralItemStorage.class).to(SqliteCollateralItemStorage.class).in(Singleton.class);
+        bind(WebServer.class).to(JavalinWebServer.class).in(Singleton.class);
     }
 
     @Provides @Singleton
@@ -30,7 +33,7 @@ public final class PawnshopModule extends AbstractModule implements AutoCloseabl
         }
     }
 
-    @Override public void close() throws SQLException {
+    @Override public synchronized void close() throws SQLException {
         if (connection != null && !connection.isClosed()) connection.close();
     }
 }
