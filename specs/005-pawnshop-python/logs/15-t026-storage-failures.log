@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\pusto\Desktop\ооп\prak1\pawnshop\.venv-python\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\pusto\Desktop\ооп\prak1\pawnshop
+configfile: pytest.ini
+collecting ... collected 14 items / 11 deselected / 3 selected
+
+tests/test_storage.py::test_failed_rollback_closes_and_discards_uncommitted_changes[write] PASSED [ 33%]
+tests/test_storage.py::test_failed_rollback_closes_and_discards_uncommitted_changes[read] PASSED [ 66%]
+tests/test_storage.py::test_commit_raises_after_actual_confirmation_keeps_database_but_not_snapshot PASSED [100%]
+
+====================== 3 passed, 11 deselected in 0.18s =======================

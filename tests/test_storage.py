@@ -46,6 +46,82 @@ def test_uncertain_commit_closes_connection(tmp_path):
     with pytest.raises(sqlite3.ProgrammingError):connection.execute('SELECT 1')
     assert model.get_collateral_items()==()
 
+@pytest.mark.parametrize('failure_stage',['write','read'])
+def test_failed_rollback_closes_and_discards_uncommitted_changes(tmp_path,failure_stage):
+    """Помилка після INSERT та невдалий rollback: close має скасувати непідтверджене."""
+    path=tmp_path/'rollback-failure.db'
+    connection=sqlite3.connect(path,isolation_level=None)
+    calls={'insert':0,'commit':0,'rollback':0,'close':0}
+    armed=False
+
+    class FaultConnection:
+        def __getattr__(self,name):return getattr(connection,name)
+        def execute(self,statement,*args):
+            result=connection.execute(statement,*args)
+            if armed and statement.startswith('INSERT INTO'):
+                calls['insert']+=1
+                if failure_stage=='write':raise sqlite3.OperationalError('Збій запису після INSERT')
+            if armed and failure_stage=='read' and statement.startswith('SELECT id,') and connection.in_transaction:
+                raise sqlite3.OperationalError('Збій читання після INSERT')
+            return result
+        def commit(self):calls['commit']+=1;connection.commit()
+        def rollback(self):
+            calls['rollback']+=1
+            raise sqlite3.OperationalError('Rollback не виконався')
+        def close(self):calls['close']+=1;connection.close()
+
+    storage=SqliteCollateralItemStorage(FaultConnection());storage.initialize()
+    storage.save_collateral_items(lambda:storage.insert_collateral_item(valid('KEEP')))
+    model=LoanAgreement(storage);model.initialize_for_web('WEB-1',Borrower('B','Позичальник'))
+    before=model.get_collateral_items()
+    calls.update(dict.fromkeys(calls,0));armed=True
+    result=model.add_collateral_item(CollateralItem.submitted('UNCOMMITTED','Річ','100'))
+    assert result.reason==FailureReason.STORAGE_ERROR and not result.success
+    assert model.get_collateral_items()==before
+    assert storage.unusable and not storage.saving
+    assert calls=={'insert':1,'commit':0,'rollback':1,'close':1}
+    with pytest.raises(sqlite3.ProgrammingError):connection.execute('SELECT 1')
+    with pytest.raises(RuntimeError):storage.find_all_collateral_items()
+    assert model.add_collateral_item(CollateralItem.submitted('RETRY','Річ','1')).reason==FailureReason.STORAGE_ERROR
+    assert calls=={'insert':1,'commit':0,'rollback':1,'close':1}
+    with sqlite3.connect(path) as reopened:
+        assert reopened.execute('SELECT id,appraised_value FROM collateral_items ORDER BY id').fetchall()==[('KEEP','10.50')]
+
+def test_commit_raises_after_actual_confirmation_keeps_database_but_not_snapshot(tmp_path):
+    """Commit уже записав дані, але його помилка не дозволяє повідомити успіх або повторити."""
+    path=tmp_path/'confirmed-commit-failure.db'
+    connection=sqlite3.connect(path,isolation_level=None)
+    calls={'insert':0,'commit':0,'rollback':0,'close':0}
+    armed=False
+
+    class FaultConnection:
+        def __getattr__(self,name):return getattr(connection,name)
+        def execute(self,statement,*args):
+            if armed and statement.startswith('INSERT INTO'):calls['insert']+=1
+            return connection.execute(statement,*args)
+        def commit(self):
+            calls['commit']+=1;connection.commit()
+            if armed:raise sqlite3.OperationalError('Збій після фактичного commit')
+        def rollback(self):calls['rollback']+=1;connection.rollback()
+        def close(self):calls['close']+=1;connection.close()
+
+    storage=SqliteCollateralItemStorage(FaultConnection());storage.initialize()
+    storage.save_collateral_items(lambda:storage.insert_collateral_item(valid('KEEP')))
+    model=LoanAgreement(storage);model.initialize_for_web('WEB-1',Borrower('B','Позичальник'))
+    before=model.get_collateral_items()
+    calls.update(dict.fromkeys(calls,0));armed=True
+    result=model.add_collateral_item(CollateralItem.submitted('CONFIRMED','Річ','100'))
+    assert result.reason==FailureReason.STORAGE_ERROR and not result.success
+    assert model.get_collateral_items()==before
+    assert storage.unusable and not storage.saving
+    assert calls=={'insert':1,'commit':1,'rollback':1,'close':1}
+    with pytest.raises(sqlite3.ProgrammingError):connection.execute('SELECT 1')
+    with pytest.raises(RuntimeError):storage.find_all_collateral_items()
+    assert model.add_collateral_item(CollateralItem.submitted('RETRY','Річ','1')).reason==FailureReason.STORAGE_ERROR
+    assert calls=={'insert':1,'commit':1,'rollback':1,'close':1}
+    with sqlite3.connect(path) as reopened:
+        assert reopened.execute('SELECT id,appraised_value FROM collateral_items ORDER BY id').fetchall()==[('CONFIRMED','100.00'),('KEEP','10.50')]
+
 def test_concurrent_duplicate(model):
     with ThreadPoolExecutor(max_workers=2) as executor:
         results=list(executor.map(lambda _:model.add_collateral_item(CollateralItem.submitted('RACE','Річ','10')),range(2)))
