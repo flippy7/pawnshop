@@ -25,3 +25,7 @@ build/
 !specs/003-sqlite-guice-persistence/logs/*.log
 
 !specs/004-pawnshop-mvc/logs/*.log
+.venv-python/
+data/
+.pytest_cache/
+!specs/005-pawnshop-python/logs/*.log

@@ -1,86 +1,46 @@
 classDiagram
 direction TB
 namespace model {
-  class PawnshopParticipant {
-    <<abstract>>
-    -String id
-    -String name
-    +getId() String
-    +getRole() String
-  }
-  class Borrower {
-    +submitItem(CollateralItem item) void
-    +requestRedemption(Cashier cashier, LoanAgreement agreement, BigDecimal payment) void
-    +requestExtension(Cashier cashier, LoanAgreement agreement, LocalDate due) void
-  }
-  class Appraiser {
-    +appraise(CollateralItem item) BigDecimal
-    +appraise(CollateralItem item, BigDecimal value) BigDecimal
-  }
-  class Cashier {
-    -ICollateralAppraisal appraisal
-    +prepareAgreement(LoanAgreement agreement) void
-    +issueFunds(LoanAgreement agreement) void
-    +redeemItem(LoanAgreement agreement, BigDecimal payment) void
-    +extendAgreement(LoanAgreement agreement, LocalDate due) void
-  }
-  class ICollateralAppraisal {
-    <<interface>>
-    +appraise(CollateralItem item) BigDecimal
-  }
-  class IStolenItemCheck {
-    <<interface>>
-    +isStolen(CollateralItem item) boolean
-  }
-  class StolenItemCheckService {
-    -Set~String~ stolenItemIds
-    +isStolen(CollateralItem item) boolean
-  }
   class CollateralItem {
-    -String id
-    -String description
-    -BigDecimal appraisedValue
-    -String submittedValue
-    +submitted(String id, String description, String value)$ CollateralItem
-    +getId() String
-    +getDescription() String
-    +getAppraisedValue() BigDecimal
-    +setAppraisedValue(BigDecimal value) void
-  }
-  class LoanAgreement {
-    -String id
-    -Borrower borrower
-    -CollateralItem item
-    -String status
-    -ICollateralItemStorage storage
-    -List~CollateralItem~ collateralItems
-    +LoanAgreement(ICollateralItemStorage storage)
-    +initializeForWeb(String id, Borrower borrower) void
-    +listCollateralItems() OperationResult
-    +addCollateralItem(CollateralItem input) OperationResult
-    +updateCollateralItem(String pathId, CollateralItem input) OperationResult
-    +deleteCollateralItem(String id) OperationResult
-    +prepare() void
-    +activate() void
-    +redeem(BigDecimal payment) void
-    +extend(LocalDate due) void
+    +id
+    +description
+    +appraised_value
+    +submitted_value
+    +submitted(id, description, value)
+    +get_submitted_value()
+    +set_appraised_value(value)
   }
   class ICollateralItemStorage {
     <<interface>>
-    +initialize() void
-    +saveCollateralItems(Runnable actions) void
-    +findAllCollateralItems() List~CollateralItem~
-    +existsById(String id) boolean
-    +insertCollateralItem(CollateralItem item) void
-    +updateCollateralItem(CollateralItem item) boolean
-    +deleteCollateralItem(String id) boolean
+    +initialize()
+    +save_collateral_items(save_actions)
+    +save_collateral_item(item)
+    +find_all_collateral_items()
+    +exists_by_id(key)
+    +insert_collateral_item(item)
+    +update_collateral_item(item)
+    +delete_collateral_item(key)
   }
-  class OperationResult {
-    <<record>>
-    +boolean success
-    +FailureReason reason
-    +String message
-    +List~CollateralItem~ items
+  class ICollateralAppraisal {
+    <<interface>>
+    +appraise(item, proposed_value)
+  }
+  class IStolenItemCheck {
+    <<interface>>
+    +is_stolen(item)
+  }
+  class LoanAgreement {
+    +save_collateral_item()
+    +prepare()
+    +activate()
+    +redeem(payment)
+    +extend(new_due_date)
+    +initialize_for_web(id, borrower)
+    +get_collateral_items()
+    +list_collateral_items()
+    +add_collateral_item(input)
+    +update_collateral_item(path_id, input)
+    +delete_collateral_item(id)
   }
   class FailureReason {
     <<enumeration>>
@@ -89,71 +49,95 @@ namespace model {
     FORBIDDEN
     STORAGE_ERROR
   }
+  class OperationResult {
+    <<dataclass>>
+    +success
+    +reason
+    +message
+    +items
+    +ok(message, items)
+    +failed(reason, message)
+  }
+  class PawnshopParticipant {
+    <<abstract>>
+    +get_role()
+  }
+  class Borrower {
+    +get_role()
+    +submit_item(item)
+    +request_redemption(cashier, agreement, payment)
+    +request_extension(cashier, agreement, new_due_date)
+  }
+  class Appraiser {
+    +get_role()
+    +appraise(item, proposed_value)
+  }
+  class Cashier {
+    +get_role()
+    +appraise_item(item)
+    +prepare_agreement(agreement)
+    +issue_funds(agreement)
+    +redeem_item(agreement, payment)
+    +extend_agreement(agreement, new_due_date)
+  }
+  class StolenItemCheckService {
+    +is_stolen(item)
+  }
 }
 namespace view {
-  class PawnshopWebView {
-    +list(OperationResult result) ApiResponse
-    +added(OperationResult result) ApiResponse
-    +updated(OperationResult result) ApiResponse
-    +deleted(OperationResult result) ApiResponse
-  }
   class ApiResponse {
-    <<record>>
-    +int status
-    +Object body
+    <<dataclass>>
+    +status
+    +body
   }
-  class WebPage {
-    <<HTML CSS JavaScript>>
-    +index.html
-    +script.js
-    +style.css
+  class PawnshopWebView {
+    +list(result)
+    +added(result)
+    +updated(result)
+    +deleted(result)
   }
 }
 namespace controller {
   class PawnshopController {
-    -LoanAgreement model
-    -PawnshopWebView view
-    +PawnshopController(LoanAgreement model, PawnshopWebView view)
-    +list() ApiResponse
-    +add(String id, String description, String value) ApiResponse
-    +update(String pathId, String id, String description, String value) ApiResponse
-    +delete(String id) ApiResponse
+    +list()
+    +add(id, description, value)
+    +update(path_id, body_id, description, value)
+    +delete(id)
   }
 }
 namespace infrastructure {
+  class FlaskWebServer {
+    +start(controller, port)
+    +port()
+    +await_termination()
+    +close()
+  }
+  class PawnshopModule {
+    +create_model()
+    +close()
+  }
   class SqliteCollateralItemStorage {
-    -Connection connection
-    +initialize() void
-    +saveCollateralItems(Runnable actions) void
-    +findAllCollateralItems() List~CollateralItem~
-    +existsById(String id) boolean
-    +insertCollateralItem(CollateralItem item) void
-    +updateCollateralItem(CollateralItem item) boolean
-    +deleteCollateralItem(String id) boolean
+    +initialize()
+    +save_collateral_items(save_actions)
+    +save_collateral_item(item)
+    +find_all_collateral_items()
+    +exists_by_id(key)
+    +insert_collateral_item(item)
+    +update_collateral_item(item)
+    +delete_collateral_item(key)
   }
   class WebServer {
     <<interface>>
-    +start(PawnshopController controller, int port) void
-    +awaitTermination() void
-    +port() int
-    +close() void
-  }
-  class JavalinWebServer {
-    -Javalin app
-    +start(PawnshopController controller, int port) void
-    +close() void
-  }
-  class PawnshopModule {
-    -Connection connection
-    #configure() void
-    ~provideConnection() Connection
-    +close() void
+    +start(controller, port)
+    +await_termination()
+    +close()
+    +port()
   }
 }
-class Main {
-  +main(String[] args)$ void
+class PythonMain {
+  <<module>>
+  +main()
 }
-class AbstractModule
 PawnshopParticipant <|-- Borrower
 PawnshopParticipant <|-- Appraiser
 PawnshopParticipant <|-- Cashier
@@ -161,27 +145,22 @@ ICollateralAppraisal <|.. Appraiser
 IStolenItemCheck <|.. StolenItemCheckService
 Cashier --> ICollateralAppraisal
 LoanAgreement --> Borrower
-LoanAgreement --> IStolenItemCheck : фінансовий конструктор
-LoanAgreement "1" *-- "0..*" CollateralItem : погоджена колекція
-LoanAgreement --> ICollateralItemStorage : Inject Constructor Injection
+LoanAgreement --> IStolenItemCheck : фінансові методи
+LoanAgreement "1" *-- "0..*" CollateralItem
+LoanAgreement --> ICollateralItemStorage : Constructor Injection
 LoanAgreement ..> OperationResult
 OperationResult --> FailureReason
 ICollateralItemStorage <|.. SqliteCollateralItemStorage
-WebServer <|.. JavalinWebServer
-AbstractModule <|-- PawnshopModule
-PawnshopModule ..> ICollateralItemStorage : binding до SQLite
-PawnshopModule ..> WebServer : binding до Javalin
-PawnshopController --> LoanAgreement : налаштований екземпляр
+WebServer <|.. FlaskWebServer
+PawnshopController --> LoanAgreement
 PawnshopController --> PawnshopWebView
-PawnshopController ..> CollateralItem : необроблений вхід
-PawnshopWebView ..> OperationResult
-PawnshopWebView ..> ApiResponse : HTTP і DTO
-JavalinWebServer --> PawnshopController : маршрути і JSON
-WebPage ..> WebServer : fetch GET POST PUT DELETE
-Main ..> PawnshopModule : Guice.createInjector
-Main ..> LoanAgreement : getInstance та WEB-1
-Main ..> PawnshopController : new з моделлю і виглядом
-Main ..> WebServer : getInstance start 8080
-note for LoanAgreement "Усі правила R1–R6 перевіряє модель.<br/>Немає HTTP, Javalin, JSON або SQL.<br/>Колекція публікується після commit.<br/>Основна item фінансового конструктора збережена для старих предметних методів."
-note for JavalinWebServer "Єдине місце Javalin і Jackson.<br/>Адаптер застосовує готові status/body вигляду.<br/>Немає предметної валідації."
-note for Main "Отримує модель із Guice, задає чернетку WEB-1.<br/>Вигляд і контролер створює вручну.<br/>Немає консольних сценаріїв і автозаписів."
+PawnshopController ..> CollateralItem : сирий вхід
+PawnshopWebView ..> ApiResponse
+FlaskWebServer --> PawnshopController
+PawnshopModule ..> SqliteCollateralItemStorage : зв’язування
+PawnshopModule ..> FlaskWebServer : зв’язування
+PawnshopModule ..> LoanAgreement : create_model без Singleton
+PythonMain ..> PawnshopModule
+PythonMain ..> PawnshopController : та сама налаштована модель
+note for LoanAgreement "Decimal/date замість BigDecimal/LocalDate.<br/>RLock серіалізує повні операції.<br/>Без HTTP, JSON та SQL."
+note for FlaskWebServer "Єдине місце Flask/Werkzeug/JSON.<br/>Приватна адаптація сервера забезпечує ексклюзивний порт Windows."

@@ -1,0 +1,609 @@
+[ {
+  "request" : {
+    "method" : "GET",
+    "path" : "/api/pawnshop"
+  },
+  "status" : 200,
+  "body" : {
+    "message" : "Список заставних речей отримано.",
+    "success" : true,
+    "items" : [ ]
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"A1\", \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 201,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно додано."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"A1\", \"description\": \"Годинник\", \"appraisedValue\": \"2\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Річ з ідентифікатором «A1» уже існує. Вкажіть інший ID."
+  }
+}, {
+  "request" : {
+    "method" : "PUT",
+    "path" : "/api/pawnshop/A1",
+    "body" : "{\"id\": \"OTHER\", \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Ідентифікатор речі не можна змінювати: ID у запиті має збігатися з обраним рядком."
+  }
+}, {
+  "request" : {
+    "method" : "PUT",
+    "path" : "/api/pawnshop/MISSING",
+    "body" : "{\"id\": \"MISSING\", \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 404,
+  "body" : {
+    "success" : false,
+    "message" : "Заставну річ «MISSING» не знайдено."
+  }
+}, {
+  "request" : {
+    "method" : "DELETE",
+    "path" : "/api/pawnshop/MISSING"
+  },
+  "status" : 404,
+  "body" : {
+    "success" : false,
+    "message" : "Заставну річ «MISSING» не знайдено."
+  }
+}, {
+  "request" : {
+    "method" : "PUT",
+    "path" : "/api/pawnshop/A1",
+    "body" : "{\"id\": \"A1\", \"description\": \"Новий опис\", \"appraisedValue\": \"1250.50\"}"
+  },
+  "status" : 200,
+  "body" : {
+    "success" : true,
+    "message" : "Дані заставної речі успішно змінено."
+  }
+}, {
+  "request" : {
+    "method" : "GET",
+    "path" : "/api/pawnshop"
+  },
+  "status" : 200,
+  "body" : {
+    "message" : "Список заставних речей отримано.",
+    "success" : true,
+    "items" : [ {
+      "id" : "A1",
+      "description" : "Новий опис",
+      "appraisedValue" : "1250.50"
+    } ]
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \"\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": null}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \"0\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \"-1\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \"abc\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \"1.001\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \"1.000\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \"1e3\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \"NaN\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \" 10\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BAD\", \"description\": \"Годинник\", \"appraisedValue\": \"10,00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": null, \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"\", \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"A B\", \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"A/B\", \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"A\\\\B\", \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"A B\", \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"AB\", \"description\": \"Годинник\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 201,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно додано."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"U0\", \"description\": null, \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Опис заставної речі є обов’язковим."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"U1\", \"description\": \"\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Опис заставної речі є обов’язковим."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"U2\", \"description\": \" \", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Опис заставної речі є обов’язковим."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"U3\", \"description\": \"\\t\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Опис заставної речі є обов’язковим."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"U4\", \"description\": \" \", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Опис заставної речі є обов’язковим."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"U5\", \"description\": \" \", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 201,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно додано."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"U6\", \"description\": \" \", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 201,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно додано."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"U7\", \"description\": \" \", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 201,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно додано."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"U8\", \"description\": \"\", \"appraisedValue\": \"1000.00\"}"
+  },
+  "status" : 201,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно додано."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "[]"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "null"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : ""
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\":\"N\",\"description\":{},\"appraisedValue\":\"1\"}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\":42,\"description\":true,\"appraisedValue\":12.50}"
+  },
+  "status" : 201,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно додано."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\":\"NUM\",\"description\":\"Річ\",\"appraisedValue\":1.000}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "Оцінка має бути додатним числом із максимум двома знаками після крапки."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\":\"NAN\",\"description\":\"Річ\",\"appraisedValue\":NaN}"
+  },
+  "status" : 400,
+  "body" : {
+    "success" : false,
+    "message" : "ID є обов’язковим і не може містити пробілів або роздільників шляху."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"BIG\", \"description\": \"Річ\", \"appraisedValue\": \"1234567890123456789012345678901234567890.01\"}"
+  },
+  "status" : 201,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно додано."
+  }
+}, {
+  "request" : {
+    "method" : "POST",
+    "path" : "/api/pawnshop",
+    "body" : "{\"id\": \"SPECIAL\", \"description\": \"<script>alert(1)</script> & \\\"Ломбард\\\"\", \"appraisedValue\": \"5.5\"}"
+  },
+  "status" : 201,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно додано."
+  }
+}, {
+  "request" : {
+    "method" : "GET",
+    "path" : "/api/pawnshop"
+  },
+  "status" : 200,
+  "body" : {
+    "message" : "Список заставних речей отримано.",
+    "success" : true,
+    "items" : [ {
+      "id" : "42",
+      "description" : "true",
+      "appraisedValue" : "12.50"
+    }, {
+      "id" : "A1",
+      "description" : "Новий опис",
+      "appraisedValue" : "1250.50"
+    }, {
+      "id" : "AB",
+      "description" : "Годинник",
+      "appraisedValue" : "1000.00"
+    }, {
+      "id" : "BIG",
+      "description" : "Річ",
+      "appraisedValue" : "1234567890123456789012345678901234567890.01"
+    }, {
+      "id" : "SPECIAL",
+      "description" : "<script>alert(1)</script> & \"Ломбард\"",
+      "appraisedValue" : "5.50"
+    }, {
+      "id" : "U5",
+      "description" : " ",
+      "appraisedValue" : "1000.00"
+    }, {
+      "id" : "U6",
+      "description" : " ",
+      "appraisedValue" : "1000.00"
+    }, {
+      "id" : "U7",
+      "description" : " ",
+      "appraisedValue" : "1000.00"
+    }, {
+      "id" : "U8",
+      "description" : "",
+      "appraisedValue" : "1000.00"
+    } ]
+  }
+}, {
+  "request" : {
+    "method" : "DELETE",
+    "path" : "/api/pawnshop/A1"
+  },
+  "status" : 200,
+  "body" : {
+    "success" : true,
+    "message" : "Заставну річ успішно видалено."
+  }
+}, {
+  "request" : {
+    "method" : "DELETE",
+    "path" : "/api/pawnshop/A1"
+  },
+  "status" : 404,
+  "body" : {
+    "success" : false,
+    "message" : "Заставну річ «A1» не знайдено."
+  }
+}, {
+  "request" : {
+    "method" : "GET",
+    "path" : "/api/pawnshop"
+  },
+  "status" : 200,
+  "body" : {
+    "message" : "Список заставних речей отримано.",
+    "success" : true,
+    "items" : [ {
+      "id" : "42",
+      "description" : "true",
+      "appraisedValue" : "12.50"
+    }, {
+      "id" : "AB",
+      "description" : "Годинник",
+      "appraisedValue" : "1000.00"
+    }, {
+      "id" : "BIG",
+      "description" : "Річ",
+      "appraisedValue" : "1234567890123456789012345678901234567890.01"
+    }, {
+      "id" : "SPECIAL",
+      "description" : "<script>alert(1)</script> & \"Ломбард\"",
+      "appraisedValue" : "5.50"
+    }, {
+      "id" : "U5",
+      "description" : " ",
+      "appraisedValue" : "1000.00"
+    }, {
+      "id" : "U6",
+      "description" : " ",
+      "appraisedValue" : "1000.00"
+    }, {
+      "id" : "U7",
+      "description" : " ",
+      "appraisedValue" : "1000.00"
+    }, {
+      "id" : "U8",
+      "description" : "",
+      "appraisedValue" : "1000.00"
+    } ]
+  }
+} ]

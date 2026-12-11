@@ -1,76 +1,65 @@
 sequenceDiagram
-    actor user as Працівник
+    actor U as Працівник
     box view
-        participant page as index.html / script.js
+      participant P as index.html / script.js
     end
     box infrastructure
-        participant server as JavalinWebServer
+      participant S as FlaskWebServer
     end
     box controller
-        participant control as PawnshopController
+      participant C as PawnshopController
     end
     box model
-        participant model as LoanAgreement
+      participant M as LoanAgreement
     end
     box infrastructure
-        participant storage as SqliteCollateralItemStorage
+      participant D as SqliteCollateralItemStorage
+      participant DB as SQLite data/pawnshop.db
     end
-    participant db as SQLite
     box view
-        participant view as PawnshopWebView
+      participant V as PawnshopWebView
     end
-    Note over server,model: Main отримав LoanAgreement з Injector.<br/>Inject storage, WEB-1 і навчальний позичальник.<br/>Контролер отримав саме цю модель та вигляд.
-    user->>page: Відкрити реєстр
-    page->>server: GET /api/pawnshop
-    server->>control: list()
-    control->>model: listCollateralItems()
-    model->>storage: findAllCollateralItems()
-    storage->>db: SELECT всіх речей
-    db-->>model: дані через сервіс
-    model-->>control: OperationResult зі списком
-    control->>view: list(result)
-    view-->>server: ApiResponse(200, DTO)
-    server-->>page: JSON зі списком
-    page-->>user: Таблиця фактичних записів
-    user->>page: Ввести ID, опис, оцінку і натиснути Додати
-    page->>server: POST /api/pawnshop, JSON
-    server->>control: add(id, description, value)
-    control->>model: addCollateralItem(CollateralItem.submitted(...))
-    model->>model: R4 стан, R1 поля й сума
-    alt Предметна відмова до запису
-        model-->>control: OperationResult failure
-    else Вхід придатний
-        model->>storage: saveCollateralItems(callback)
-        storage->>db: begin transaction
-        model->>storage: existsById(id)
-        storage->>db: SELECT ключа
-        alt ID уже існує
-            model-->>storage: предметна відмова дубля
-            storage->>db: rollback
-            model-->>control: OperationResult VALIDATION
-        else Новий ID
-            model->>storage: insertCollateralItem(item)
-            storage->>db: параметризований INSERT
-            model->>storage: findAllCollateralItems()
-            storage->>db: SELECT знімка у транзакції
-            storage->>db: commit
-            model->>model: оновити колекцію після commit
-            model-->>control: OperationResult success
-        end
+    Note over C,M: Python main отримує model від PawnshopModule,<br/>задає WEB-1 та передає ту саму model у controller(model,view).
+    U->>P: Відкрити сторінку
+    P->>S: GET /api/pawnshop
+    S->>C: list()
+    C->>M: list_collateral_items()
+    M->>D: find_all_collateral_items()
+    D->>DB: SELECT ORDER BY id BINARY
+    DB-->>D: збережені рядки
+    D-->>M: CollateralItem[]
+    M-->>C: OperationResult
+    C->>V: list(result)
+    V-->>S: ApiResponse 200 + items
+    S-->>P: JSON
+    U->>P: Додати заставну річ
+    P->>S: POST /api/pawnshop із сирими значеннями
+    S->>C: add(id,description,value)
+    C->>M: add_collateral_item(submitted(...))
+    M->>M: R4, R1, Decimal, ID, опис
+    alt Предметна відмова
+      M-->>C: OperationResult.failed
+    else Валідний вхід
+      M->>D: save_collateral_items(callback)
+      D->>DB: BEGIN
+      M->>D: exists_by_id(id)
+      D->>DB: SELECT за точним id
+      alt Дубль R2
+        M-->>D: RuleFailure
+        D->>DB: ROLLBACK
+        M-->>C: VALIDATION, без змін
+      else Новий запис
+        M->>D: insert_collateral_item(item)
+        D->>DB: INSERT
+        M->>D: find_all_collateral_items()
+        D->>DB: SELECT нового набору
+        D->>DB: COMMIT
+        M->>M: опублікувати колекцію
+        M-->>C: успішний OperationResult
+      end
     end
-    control->>view: added(result)
-    view-->>control: ApiResponse(status, message)
-    control-->>server: готова відповідь
-    server-->>page: JSON і HTTP-код від вигляду
-    Note over model,view: Модель повертає причину, а не HTTP.<br/>Вигляд: успіх201, невалідні400, відсутній404,<br/>заборона409, сховище500.
-    page->>server: GET /api/pawnshop після відповіді
-    server->>control: list()
-    control->>model: listCollateralItems()
-    model->>storage: findAllCollateralItems()
-    storage->>db: SELECT
-    model-->>control: OperationResult
-    control->>view: list(result)
-    view-->>server: ApiResponse
-    server-->>page: свіжий список JSON
-    page-->>user: Повідомлення сервера й актуальна таблиця
-    Note over page,db: PUT виконує R3 незмінності ID та R5 існування, потім UPDATE.<br/>DELETE виконує R4/R5/R6 і DELETE.<br/>Зміни та знімок атомарні, збої до commit відкочуються.<br/>Невизначений commit закриває з’єднання і не видається за успіх.
+    C->>V: added(result)
+    V-->>S: ApiResponse 201 або 400/409/500
+    S-->>P: JSON із повідомленням
+    P->>S: повторний GET /api/pawnshop
+    Note over P,DB: PUT і DELETE йдуть тим самим шляхом,<br/>R3 незмінний ID, R5 відсутність, R6 видалення.<br/>Помилка до commit відкочується, невизначений commit не дає успіху.

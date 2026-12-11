@@ -1,0 +1,11 @@
+Вебсервер «Ломбард» запущено: http://localhost:8080/
+127.0.0.1 - - [11/Dec/2026 03:07:48] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 03:07:48] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 03:07:48] "GET /script.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 03:07:48] "GET /api/pawnshop HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 03:08:17] "POST /api/pawnshop HTTP/1.1" 201 -
+127.0.0.1 - - [11/Dec/2026 03:08:17] "GET /api/pawnshop HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 03:08:36] "PUT /api/pawnshop/PY-001 HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 03:08:36] "GET /api/pawnshop HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 03:08:43] "POST /api/pawnshop HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 03:08:43] "GET /api/pawnshop HTTP/1.1" 200 -

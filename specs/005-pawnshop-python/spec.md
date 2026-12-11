@@ -65,7 +65,8 @@ docs/state.mmd містив старі camelCase і твердження про 
 | OperationResult — обов’язки коду004 | pawnshop/model/operation_result.py | tests/test_model.py |
 | FailureReason — обов’язки коду004 | pawnshop/model/operation_result.py | tests/test_model.py |
 | PawnshopController — обов’язки коду004 | pawnshop/controller/pawnshop_controller.py | tests/test_http.py |
-| PawnshopWebView/ApiResponse — обов’язки коду004 | pawnshop/view/pawnshop_web_view.py | tests/test_http.py |
+| PawnshopWebView — DTO та статуси004 | pawnshop/view/pawnshop_web_view.py | tests/test_http.py |
+| ApiResponse — відповідь вигляду004 | pawnshop/view/pawnshop_web_view.py | tests/test_http.py |
 | SqliteCollateralItemStorage — обов’язки коду004 | pawnshop/infrastructure/sqlite_collateral_item_storage.py | tests/test_storage.py |
 | WebServer — обов’язки коду004 | pawnshop/infrastructure/web_server.py | tests/test_http.py |
 | JavalinWebServer→FlaskWebServer — обов’язки коду004 | pawnshop/infrastructure/flask_web_server.py | tests/test_http.py |

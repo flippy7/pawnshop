@@ -1,0 +1,4 @@
+ImportError while loading conftest 'C:\Users\pusto\Desktop\ооп\prak1\pawnshop\tests\conftest.py'.
+tests\conftest.py:4: in <module>
+    from pawnshop.infrastructure.sqlite_collateral_item_storage import SqliteCollateralItemStorage
+E   ModuleNotFoundError: No module named 'pawnshop'

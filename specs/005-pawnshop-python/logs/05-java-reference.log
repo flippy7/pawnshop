@@ -1,0 +1,14 @@
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/pusto/.m2/repository/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Exception in thread "main" io.javalin.util.JavalinException: Static resource directory with path: '/public' does not exist. Depending on your setup, empty folders might not get copied to classpath.
+	at io.javalin.jetty.ConfigurableHandler.getResourceBase(JettyResourceHandler.kt:139)
+	at io.javalin.jetty.ConfigurableHandler.<init>(JettyResourceHandler.kt:107)
+	at io.javalin.jetty.JettyResourceHandler.init(JettyResourceHandler.kt:37)
+	at io.javalin.jetty.JettyServer.start(JettyServer.kt:123)
+	at io.javalin.Javalin.start(Javalin.java:109)
+	at pawnshop.infrastructure.JavalinWebServer.start(JavalinWebServer.java:39)
+	at ReferenceFixture.main(ReferenceFixture.java:20)

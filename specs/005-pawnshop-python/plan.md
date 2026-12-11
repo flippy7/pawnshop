@@ -1,30 +1,31 @@
-# План005 — Python MVC «Ломбард»
-Гілка individual;11.12.2026;[специфікація](spec.md). Джерело поведінки legacy-java,задача004. Мета — еквівалентність, без розширення функцій.
+# План005 — перенесення «Ломбарду» на Python
+
+Гілка individual. Дата11.12.2026. [Специфікація](spec.md). Джерело поведінки — задача004 та незмінний код legacy-java/.
 
 ## Технічний контекст
-Python3.14.0 (установлений),Flask3.1.3,pytest9.2.0;sqlite3/Decimal/date стандартні. Фіксовані залежності requirements.txt та requirements-dev.txt. Windows,локальнийHTTP127.0.0.1:8080,одинконтекстWEB-1. SQLite data/pawnshop.db,ті самі триTEXTколонки. Один RLock моделі захищає повні операції спільного sqlite3.Connection(check_same_thread=False,isolation_level=None). Залежності черезконструктори,ручнийкоріньPawnshopModule,безSingletonдомену. Явних цілей продуктивності немає;навчальний локальнийCRUD.
+Python3.14.0, Flask3.1.3, pytest9.2.0; sqlite3, Decimal, date, threading — стандартна бібліотека. Прямі залежності зафіксовані у requirements, повне перевірене оточення — requirements-lock.txt. Windows, локальний вебзастосунок127.0.0.1:8080, один робочий контекст WEB-1. SQLite data/pawnshop.db, ті самі три TEXT-колонки. Вимірювання продуктивності не є метою роботи.
 
-## Перевірка конституції до/після проєктування
-Усі12 принципів пройдено:Iмінімумзалежностей;IIодинобов’язок;IIIлокальнийсервербезавтосценаріїв;IVpip/pytest;VABCіConstructorInjection;VIsnake_case/українська;VIIтекстовіUML;VIIIукраїнськініспецифікації;IXMVCбезFlaskпозадаптером;XSQLусервісі;XIfrozenстатика;XIIєдинийадаптерFlask. АрхівзахищенийSHA256і.gitattributes -textдлябайтовоїстабільностіGitcheckout.
+## Перевірка конституції до й після проєктування
+Усі12 принципів виконуються: мінімальні залежності; одна відповідальність класу; локальні операції без автозаписів; запуск і pytest без Java; ABC та Constructor Injection; snake_case й українські пояснення; текстові UML; українська специфікація; поділ MVC; SQL лише в сервісі; незмінний офіційний стиль; один вебадаптер. Архів і статика захищені SHA256 та .gitattributes -text, щоб Git не змінював переведення рядків.
 
 ## Структура
-legacy-java/src,pom.xml — незмінний еталон.
-pawnshop/model/{contracts,participants,collateral_item,loan_agreement,operation_result}.py — усі класи/правила; допоміжні функції Unicode/Decimal у collateral_item.py,не нові сутності.
-pawnshop/controller/pawnshop_controller.py — координація.
-pawnshop/view/pawnshop_web_view.py — ApiResponse/DTO/статуси.
-pawnshop/infrastructure/{sqlite_collateral_item_storage,web_server,flask_web_server,pawnshop_module}.py — чинні реалізації й композиція.
-pawnshop/__main__.py — точка входу;public/ — три незмінні файли.
-tests/{test_model,test_financial,test_fake_storage,test_storage,test_http,test_composition,test_integrity}.py.
-docs/ — актуальні class/sequence/state,crc.md,component;individual/ — SVG/докази.
+- legacy-java/src/ і pom.xml — незмінний еталон004.
+- pawnshop/model/ — contracts.py, participants.py, collateral_item.py, loan_agreement.py, operation_result.py.
+- pawnshop/controller/pawnshop_controller.py — тонкий контролер.
+- pawnshop/view/pawnshop_web_view.py — ApiResponse, PawnshopWebView; public/ — статика.
+- pawnshop/infrastructure/ — sqlite_collateral_item_storage.py, web_server.py, flask_web_server.py, pawnshop_module.py.
+- pawnshop/__main__.py — складання й запуск.
+- tests/ — модель, фінансові методи, fake-сервіс, SQLite, HTTP, композиція та незмінність файлів.
+- docs/ — class.mmd, sequence.mmd, state.mmd, crc.md, component.puml; individual/ — зображення й скріни.
 
-## Фази й рішення
-1. Стабільний архів/статика,requirements/venv; тести пишуться перед реалізацією, початковий збій зберігається.
-2. Перенесення домену зDecimal/date і точними повідомленнями. Старий фінансовий конструктор — необов’язкові keyword-параметри того самого LoanAgreement; вебконструктор приймає лишеstorage. JavaCharacter predicates відтворюються явно,не черезstrip().
-3. SQLite перевіряє integrity/schema/PRIMARY KEY BINARY,без ремонту. Транзакція BEGIN→action→find_all→commit; snapshotпублікує модель. Rollbackнезмінність,uncertaincommitзакриваєconnectionі500безповтору.
-4. FlaskWebServer єдинийімпортFlask/Werkzeug/JSON. json.loads(parse_int=str,parse_float=str) зберігає лексичнітокени;числа/bool відтворюютьJacksoncoercion,об’єкт/масивувідомомуполідаєпорожнійDTO. NaN/Infinityвідхиляються. Viewвизначаєстатуси.
-5. make_serverіфоновийпотік дозволяютьstart/await/closeтаport0втестах;OSError/SystemExitприbindперетворюютьсявкерованувідмову. Mainfinallyзакриваєсервер/БД. Контролервручнудістаетусамуналаштованумодель.
-6. Тести безJava: fake-storage/реальнаSQLite/HTTP/контракти/хеші. ОкремийодноразовийеталонJavaможегенеруватипаритетніфікстури,алеpytestнепотребуєJDK. Реальнізапити,перезапуск,зайнятийпорт,rollback/commit/конкуренція.
-7. UML/CRC/README/повніжурнали,перевіркатаблицівідповідності,локальнийconverge. СкріниWordіфінальнийIDEскрінвідокремленівreport-checklist,нециклічніумовиреалізації.
+## Рішення й послідовність
+1. Перевірити архів і залежності; написати тести перед реалізацією та зберегти початковий реальний збій.
+2. Зберегти всі предметні класи й повідомлення. LoanAgreement отримує storage через конструктор; фінансовий конструктор відтворюється іменованими параметрами того самого класу. Decimal використовує локальну точність, сумісну з BigDecimal; дати — date. Окремі функції відтворюють Java isBlank/isWhitespace замість Python strip/isspace.
+3. У чинному SQLite-сервісі перевірити integrity/schema/BINARY PRIMARY KEY, без автоматичного ремонту. Використати connection(check_same_thread=False,isolation_level=None); повні операції моделі захистити RLock. BEGIN → зміна → читання → commit; колекція публікується після commit. Невизначений commit/невдалий rollback закриває з’єднання, автоматичного повтору немає.
+4. FlaskWebServer — єдине місце Flask/Werkzeug/JSON. Сирий JSON читається з parse_int=str/parse_float=str для точних числових токенів; bool перетворюється на текст як Jackson. Неправильне тіло або складне значення відомого поля дає порожній DTO та відмову моделі. View визначає код і тіло відповіді.
+5. Керований Werkzeug-сервер працює у фоновому потоці, підтримує start/await_termination/close та порт0 у тестах. Внутрішня адаптація вимикає повторне зайняття порту у Windows. Main закриває ресурси, передає контролеру саме налаштовану модель з PawnshopModule. Нової предметної сутності ця адаптація не створює.
+6. pytest не потребує Java або робочої БД. Тимчасові SQLite й fake-сервіс перевіряють правила та збої; реальні HTTP — маршрути/статику/зайнятий порт/перезапуск. Окрема одноразова Java-фіксація створює49 еталонних відповідей; Python-тести читають готовий JSON без JDK.
+7. Оновити UML/CRC/README, перевірити кожний рядок таблиці відповідності, зберегти повні журнали й виконати локальний converge. Скріни, фінальний IDE-знімок і Word ведуться окремим report-checklist, без циклічних завдань реалізації.
 
-## Складність
-НемаєORM,DIконтейнера,новихтаблиць,UIзалежностейабопереробкисторінки. RLockпотрібендляодногоconnection;локальнийDecimalcontextдляBigDecimalпаритету;абстракціїнаявнівJava.
+## Обґрунтування складності
+Додаткові ORM, DI-контейнер або UI-бібліотеки не потрібні. Наявні інтерфейси залишаються абстракціями; корінь композиції ручний. Приватна адаптація Werkzeug потрібна для перевіреної відмови на зайнятому порту Windows. Рішення не розширюють бізнес-функції004.

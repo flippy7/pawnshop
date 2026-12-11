@@ -21,19 +21,19 @@ package "model" {
 }
 package "infrastructure" {
   interface "WebServer" as IServer
-  component "JavalinWebServer\nмаршрути і JSON" as Adapter
+  component "FlaskWebServer\nмаршрути і JSON" as Adapter
   component "SqliteCollateralItemStorage\nSQL і транзакції" as Storage
-  component "PawnshopModule\nGuice bindings" as Module
+  component "PawnshopModule\nручний корінь композиції" as Module
 }
-node "Локальний вебсервер Jetty\n127.0.0.1:8080" as Jetty
-database "SQLite\ntarget/pawnshop.db" as DB
+node "Локальний вебсервер Werkzeug\n127.0.0.1:8080" as Werkzeug
+database "SQLite\ndata/pawnshop.db" as DB
 User --> Page : робота зі сторінкою
-Page --> Jetty : GET / POST / PUT / DELETE
-Jetty --> Adapter : запит
+Page --> Werkzeug : GET / POST / PUT / DELETE
+Werkzeug --> Adapter : запит
 Adapter ..|> IServer
 Main --> IServer : start(controller,8080)
-Main --> Module : createInjector
-Main --> Model : getInstance і WEB-1
+Main --> Module : створити модуль
+Main --> Model : create_model і WEB-1
 Main --> Controller : new(model,view)
 Adapter --> Controller : значення запиту
 Controller --> Model : предметна операція
@@ -47,7 +47,7 @@ Response ..> Adapter : готові код і дані
 Module ..> IStorage : прив’язка до Storage
 Module ..> IServer : прив’язка до Adapter
 note bottom of Model
-Не знає HTTP/Javalin/JSON.
+Не знає HTTP/Flask/JSON.
 Список речей та перевірки R1–R6.
 end note
 note bottom of Adapter

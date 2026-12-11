@@ -1,66 +1,41 @@
-# Навчальна система «Ломбард» — MVC
+# «Ломбард» — Python MVC
 
-Гілка `mvc`, практична №4: локальний облік заставних речей із серверною перевіркою правил. HTML/CSS/JavaScript працюють через Javalin і файлову SQLite. Реальні фінансові операції не виконуються.
+Індивідуальне завдання, рівень практичної№4 на15балів. Гілка individual, задача005, еталон — Java004 у legacy-java/. Python-версія зберігає класи, R1–R6, маршрути, українські повідомлення й незмінну вебсторінку офіційного стилю. Реальні платежі не виконуються.
 
-## Збирання й запуск
-
-Потрібні JDK 21+ (перевірено з 25.0.4) та Maven 3.10.2 у PATH. Команди PowerShell — з кореня репозиторію, поряд із pom.xml:
-
+## Встановлення, тести й запуск
+Потрібен Python3.14 (перевірено3.14.0); команди PowerShell із кореня репозиторію:
 ```powershell
-[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-$OutputEncoding = [Console]::OutputEncoding
-$env:JAVA_TOOL_OPTIONS = '-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8'
-mvn verify
-if ($LASTEXITCODE -ne 0) { throw 'Перевірки не пройдено' }
-mvn exec:exec
+py -3.14 -m venv .venv-python
+.venv-python/Scripts/python -m pip install -r requirements-dev.txt
+.venv-python/Scripts/python -m pytest -q
+.venv-python/Scripts/python -m pawnshop
 ```
+Адреса: http://localhost:8080/. Зупинка — Ctrl+C. Порт8080 має бути вільним. JDK/Maven для встановлення, тестів і запуску Python не потрібні. Flask3.1.3 та pytest9.2.0 зафіксовані у requirements; перевірений повний набір залежностей — requirements-lock.txt. Для роботи без тестів достатньо requirements.txt. Після встановлення виконання локальне, без CDN або зовнішнього сервера БД.
 
-Відкрийте http://localhost:8080/. Сервер працює до Ctrl+C; відсутність нового запрошення термінала під час роботи нормальна. Зупинка звільняє порт і з’єднання. Якщо порт зайнятий або база пошкоджена/несумісна, запуск завершується з діагностикою й ненульовим кодом.
+## Дані й поведінка
+SQLite: data/pawnshop.db, чинна таблиця collateral_items(id,description,appraised_value), усі три колонки TEXT. data/ виключена зGit. На першому запуску список порожній; WEB-1/«Навчальний позичальник» — контекст у пам’яті без автозаписів. Перезапуск без видалення data/ зберігає дані. Не видаляйте data/, щоб не втратити записи. Архівна Java-база вtarget/ не використовується й не змінюється.
 
-Перше збирання завантажує Guice 7.0.0, SQLite JDBC 3.54.1.0, Javalin 6.7.0, Jackson 2.18.3 та slf4j-simple 2.0.17. Після завантаження залежностей можна використовувати `mvn -o verify` та `mvn -o exec:exec`. Виконання локальне, CSS без CDN і додаткових бібліотек.
-
-`mvn clean verify` також перевірено, але **clean видаляє target разом із target/pawnshop.db**. Для збереження даних повторюйте verify/запуск без clean; перед чистим збиранням зупиніть сервер і скопіюйте БД поза target. Перевірки використовують тимчасові БД та вільні порти, робочих записів не змінюють.
-
-## Дані й правила
-
-База `target/pawnshop.db`, єдина таблиця `collateral_items`: `id`, `description`, `appraised_value` (TEXT, точні десяткові суми). Нова база порожня; наявні записи читаються без перезаписування. Навчальна чернетка WEB-1 з позичальником «Навчальний позичальник» задається в пам’яті й не додає речей автоматично. Один робочий договір містить список речей, окремої таблиці договорів немає.
-
-- R1: ID, опис і оцінка обов’язкові; ID без пробілів і роздільників шляху; оцінка додатна, максимум два десяткові знаки після крапки.
-- R2: ID унікальний; дубль відхиляється без перезаписування.
-- R3: ID незмінний; PUT містить той самий ID, що й шлях.
-- R4: неналаштований, відхилений Rejected або завершений Redeemed договір забороняє зміни; чернетка/Ready/Active дозволяє.
-- R5: зміна/видалення відсутнього запису дає відмову.
-- R6: видалення наявної речі дозволене за R4.
-
-Правила перевіряє LoanAgreement, включно з прямими HTTP-запитами в обхід сторінки. Зміна й читання відбуваються в одній транзакції; колекція публікується після commit. Збій до commit за успішного rollback зберігає попередні дані. Невизначений commit або невдалий rollback закриває з’єднання, не повторює запит автоматично: спочатку окремо перевірте SQLite, усуньте причину й перезапустіть без clean.
-
-## Маршрути
-
-| Метод і шлях | Призначення | Успіх |
+| Метод | Шлях | Успіх |
 | --- | --- | --- |
-| GET /api/pawnshop | Повний список із SQLite | 200 |
-| POST /api/pawnshop | Додати річ | 201 |
-| PUT /api/pawnshop/{id} | Змінити опис і оцінку | 200 |
-| DELETE /api/pawnshop/{id} | Видалити річ | 200 |
+| GET | /api/pawnshop | 200, список |
+| POST | /api/pawnshop | 201 |
+| PUT | /api/pawnshop/{id} | 200 |
+| DELETE | /api/pawnshop/{id} | 200 |
 
-Тіло POST/PUT: `{"id":"L-001","description":"Годинник","appraisedValue":"1500.00"}`. Сума передається текстом для збереження точності. Відмови: 400 — валідація/дубль/неправильний JSON; 404 — відсутній запис; 409 — заборона стану; 500 — збій сховища. Українське повідомлення показується на сторінці. Після запиту зміни клієнт повторно виконує GET.
+POST/PUT: `{"id":"L-001","description":"Годинник","appraisedValue":"1500.00"}`. Сума — текст, не float. Відмови400 — правило/дубль/неправильнеJSON,404 — відсутній запис,409 — заборонений стан,500 — збій сховища. GET повертає success/items/message, зміни — success/message. Після дії сторінка повторно читає список.
 
-## Відповідальності
+R1: ID,опис,оцінка обов’язкові; ID без пробілів/роздільників шляху; оцінка додатна з максимум двома знаками. R2: ID унікальний. R3: ID незмінний, PUT body/path збігаються. R4: неналаштований/Rejected/Redeemed забороняє зміни; Draft/Ready/Active дозволяє. R5: відсутня річ не змінюється. R6: видалення наявної речі дозволене заR4.
 
-| Частина | Класи й файли |
-| --- | --- |
-| model | LoanAgreement: колекція й правила; CollateralItem: річ; ICollateralItemStorage: абстракція сховища; OperationResult/FailureReason: результат без HTTP; збережені предметні учасники |
-| controller | PawnshopController: отримує модель і вигляд через конструктор, лише делегує |
-| view | PawnshopWebView/ApiResponse: DTO та HTTP-коди; public/index.html, script.js, style.css: інтерфейс |
-| infrastructure | SqliteCollateralItemStorage: весь SQL; WebServer/JavalinWebServer: локальний HTTP/JSON; PawnshopModule: Guice bindings і Connection |
-| Main | Отримує модель й сервер з Injector, задає чернетку, вручну створює контролер і запускає сервер |
+## Архітектура й залежності
+model — LoanAgreement, CollateralItem, учасники, ABC-контракти, OperationResult/FailureReason; controller — PawnshopController; view — PawnshopWebView/ApiResponse і public/. infrastructure — SQLite-сервіс, WebServer/FlaskWebServer і PawnshopModule.
 
-Guice фактично викликає `@Inject LoanAgreement(ICollateralItemStorage storage)`; домен не Singleton. Один екземпляр моделі серіалізує операції над спільним з’єднанням. Javalin/Jackson імпортує лише JavalinWebServer. Офіційний стиль: синьо-сірий, рамки, заголовки із зарубками, окремі повідомлення успіху/відмови; адаптивна таблиця має власне прокручування.
+PawnshopModule — єдиний корінь композиції: sqlite3.Connection → SqliteCollateralItemStorage → LoanAgreement через конструктор; WebServer → FlaskWebServer. Main налаштовує WEB-1 і вручну передає ту саму модель та вигляд контролеру. Модель не Singleton. SQL лише у SQLite-сервісі; Flask/Werkzeug/JSON лише в адаптері; ніякої валідації в контролері/JS. Внутрішня адаптація Werkzeug вимикає повторне зайняття порту уWindows.
 
-## Перевірки й матеріали
+Модель серіалізує повні операції RLock. Зміна й читання — одна транзакція, колекція публікується післяcommit. Помилка доcommit за успішногоrollback відновлює попередні дані. Невизначенийcommit/невдалийrollback закриває з’єднання без повтору: спочатку окремо перевіртеSQLite, усуньте причину й перезапустіть. Пошкоджена/несумісна база автоматично не ремонтується.
 
-`mvn test`/`mvn verify` запускають MvcVerification: **76** явних перевірок зі справжніми SQLite й HTTP (CRUD, R1–R6, точність, збої, конкуренція, перезапуск, зайнятий порт, @Inject, збережені фінансові правила). Це не вимірювання покриття коду. Архівні перевірки попередньої консолі лежать у src/test/practice3/ й не входять у цей результат. Застарілі CLI-сценарії й генератор CollateralHtmlReport видалені.
+## Перевірка перенесення
+pytest використовує тимчасовіSQLite та fake-сховище безSQLite, реальні HTTP на вільних портах, усі R1–R6, збої, конкуренцію, restart, фінансові методи й SHA256.49 еталонних відповідей Java збережено в tests/fixtures/java-http-reference.json; поточний Python проходить їх безJava. Порівнюються коди та JSON-значення, а не несуттєві відступи/порядок ключів. Статика й27 Java-файлів захищені хешами та .gitattributes -text. Історичні433/76 перевірок не оголошуються тестамиPython.
 
-[Специфікація](specs/004-pawnshop-mvc/spec.md), [повний промпт](specs/004-pawnshop-mvc/specify-prompt.md), [план](specs/004-pawnshop-mvc/plan.md), [завдання](specs/004-pawnshop-mvc/tasks.md), [приймання](specs/004-pawnshop-mvc/validation.md), [повні журнали](specs/004-pawnshop-mvc/logs/).
+[Специфікація й таблиця відповідності](specs/005-pawnshop-python/spec.md), [промпт](specs/005-pawnshop-python/specify-prompt.md), [план](specs/005-pawnshop-python/plan.md), [завдання](specs/005-pawnshop-python/tasks.md), [приймання](specs/005-pawnshop-python/validation.md), [повні журнали](specs/005-pawnshop-python/logs/).
 
-[Класи](docs/class.mmd), [послідовність](docs/sequence.mmd), [компоненти](docs/component.puml), [SVG і скріни](docs/practice4/). Історичні діаграми станів/сценаріїв у docs описують фінансові методи попередніх робіт. Попередня автономна версія збережена в гілці di.
+[Класи](docs/class.mmd), [послідовність](docs/sequence.mmd), [стани](docs/state.mmd), [CRC](docs/crc.md), [компоненти](docs/component.puml), [зображення й скріни](docs/individual/). Фінансові методи збережено, але консольні бізнес-сценарії під час запуску вебсервера не виконуються.

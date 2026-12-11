@@ -1,0 +1,93 @@
+..............................FF..........FF............................ [ 54%]
+...........................................................              [100%]
+================================== FAILURES ===================================
+____________________ test_java_reference_49_cases[sqlite] _____________________
+
+server = <pawnshop.infrastructure.flask_web_server.FlaskWebServer object at 0x0000020A30B83110>
+
+    def test_java_reference_49_cases(server):
+>       cases=json.loads((Path(__file__).parent/'fixtures/java-http-reference.json').read_text(encoding='utf-8'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_http.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python314\Lib\pathlib\__init__.py:792: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/pusto/Desktop/ооп/prak1/pawnshop/tests/fixtures/java-http-reference.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\pusto\\Desktop\\ооп\\prak1\\pawnshop\\tests\\fixtures\\java-http-reference.json'
+
+C:\Python314\Lib\pathlib\__init__.py:776: FileNotFoundError
+_____________________ test_java_reference_49_cases[fake] ______________________
+
+server = <pawnshop.infrastructure.flask_web_server.FlaskWebServer object at 0x0000020A30CF9450>
+
+    def test_java_reference_49_cases(server):
+>       cases=json.loads((Path(__file__).parent/'fixtures/java-http-reference.json').read_text(encoding='utf-8'))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_http.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python314\Lib\pathlib\__init__.py:792: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/pusto/Desktop/ооп/prak1/pawnshop/tests/fixtures/java-http-reference.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\pusto\\Desktop\\ооп\\prak1\\pawnshop\\tests\\fixtures\\java-http-reference.json'
+
+C:\Python314\Lib\pathlib\__init__.py:776: FileNotFoundError
+___________________ test_occupied_port_and_shutdown[sqlite] ___________________
+
+server = <pawnshop.infrastructure.flask_web_server.FlaskWebServer object at 0x0000020A30CE1470>
+
+    def test_occupied_port_and_shutdown(server):
+        second=FlaskWebServer()
+>       with pytest.raises(RuntimeError):second.start(None,server.port())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RuntimeError
+
+tests\test_http.py:53: Failed
+____________________ test_occupied_port_and_shutdown[fake] ____________________
+
+server = <pawnshop.infrastructure.flask_web_server.FlaskWebServer object at 0x0000020A30C13950>
+
+    def test_occupied_port_and_shutdown(server):
+        second=FlaskWebServer()
+>       with pytest.raises(RuntimeError):second.start(None,server.port())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RuntimeError
+
+tests\test_http.py:53: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_http.py::test_java_reference_49_cases[sqlite] - FileNotFoun...
+FAILED tests/test_http.py::test_java_reference_49_cases[fake] - FileNotFoundE...
+FAILED tests/test_http.py::test_occupied_port_and_shutdown[sqlite] - Failed: ...
+FAILED tests/test_http.py::test_occupied_port_and_shutdown[fake] - Failed: DI...
+4 failed, 127 passed in 9.75s

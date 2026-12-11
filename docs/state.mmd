@@ -12,14 +12,14 @@ stateDiagram-v2
     state "Договір активний (Active)" as Active
     state "Відмова (Rejected)" as Rejected
     state "Річ викуплена (Redeemed)" as Redeemed
-    [*] --> Submitted: submitItem [опис непорожній]
-    Submitted --> Appraised: appraiseItem → appraise [вартість > 0] / записати оцінку
-    Appraised --> Draft: LoanAgreement(...) [коректні умови і залежності, річ вільна]
-    Draft --> Ready: prepareAgreement → prepare → isStolen [false] / завершити оформлення
-    Draft --> Rejected: prepareAgreement → prepare → isStolen [true] / відмовити без видачі
-    Ready --> Active: issueFunds → activate [0 < principal ≤ оцінки] / консольна імітація видачі
-    Active --> Active: requestExtension → extendAgreement → extend [нова дата пізніша] / оновити строк
-    Active --> Redeemed: requestRedemption → redeemItem → redeem [payment ≥ repaymentAmount] / імітувати погашення і повернення
+    [*] --> Submitted: submit_item [опис непорожній]
+    Submitted --> Appraised: appraise_item → appraise [вартість > 0] / записати оцінку
+    Appraised --> Draft: LoanAgreement(...) [коректні умови і залежності]
+    Draft --> Ready: prepare_agreement → prepare → is_stolen [false] / завершити оформлення
+    Draft --> Rejected: prepare_agreement → prepare → is_stolen [true] / відмовити без видачі
+    Ready --> Active: issue_funds → activate [0 < principal ≤ оцінки] / консольна імітація видачі
+    Active --> Active: request_extension → extend_agreement → extend [нова дата пізніша] / оновити строк
+    Active --> Redeemed: request_redemption → redeem_item → redeem [payment ≥ repayment_amount] / імітувати погашення і повернення
     Rejected --> [*]: звернення завершено відмовою
     Redeemed --> [*]: звернення завершено викупом
     note left of Submitted
@@ -29,17 +29,17 @@ stateDiagram-v2
         Оцінка ≤ 0 не переводить у Appraised.
     end note
     note left of Draft
-        Чернетка потребує оцінки, 0 < principal ≤ оцінки,
-        repaymentAmount ≥ principal і коректного строку.
-        Без borrower, item, appraisal чи checkService
+        Фінансовий конструктор потребує оцінки, 0 < principal ≤ оцінки,
+        repayment_amount ≥ principal і коректного строку.
+        Без borrower, item чи check_service для фінансових методів
         відповідна операція не виконується.
-        Подвійне володіння річчю заборонене складальником.
+        Фінансовий контекст зберігає основну річ; WEB-1 має окрему колекцію.
         Незавершена перевірка залишає Draft, видача заборонена.
         Перевірка лише локальна з консольною імітацією.
     end note
     note right of Active
         Продовження можливе багато разів без повторної виплати.
-        payment < repaymentAmount → відмова, річ не повертається.
+        payment < repayment_amount → відмова, річ не повертається.
         Нова дата ≤ поточної → відмова без зміни строку.
         Повторна activate → відмова без видачі.
         Відхилені дії не змінюють стан і не імітують платіж.
@@ -49,4 +49,11 @@ stateDiagram-v2
         Повторні redeem, extend, activate відхиляються.
         Викуп не знищує фізичну річ.
         Нове звернення — окремий життєвий цикл.
+    end note
+
+    note right of Draft
+        Вебчернетка WEB-1 створюється без основної речі.
+        initialize_for_web задає позичальника й читає колекцію.
+        CRUD не змінює фінансового стану договору.
+        Rejected/Redeemed забороняють зміни колекції.
     end note
